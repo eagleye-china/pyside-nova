@@ -30,12 +30,12 @@ Quasar 是 Vue 生态的组件框架；pyside-nova 是 **PySide6 / Qt Quick 生�
 **English**
 
 ```markdown
-# PySide-Nova
+# pyside-nova
 
-> Inspired by Quasar, PySide-Nova takes its component philosophy further in the PySide ecosystem.
-> 受 Quasar 启发，PySide-Nova 在 PySide 生态中将其组件理念推进一步。
+> Inspired by Quasar, pyside-nova takes its component philosophy further in the PySide ecosystem.
+> 受 Quasar 启发，pyside-nova 在 PySide 生态中将其组件理念推进一步。
 
-PySide-Nova is a component library for PySide, inspired by the Vue Quasar framework.
+pyside-nova is a component library for PySide, inspired by the Vue Quasar framework.
 It borrows Quasar's component-driven ideas while adapting them to Python desktop
 development — with a cleaner API, better ergonomics, and a maintainable foundation.
 
@@ -47,8 +47,8 @@ Inspired by Quasar, built for PySide.
 ```markdown
 # pyside-nova
 
-> 受 Quasar 启发，PySide-Nova 在 PySide 生态中将其组件理念推进一步。
-> Inspired by Quasar, PySide-Nova takes its component philosophy further in the PySide ecosystem.
+> 受 Quasar 启发，pyside-nova 在 PySide 生态中将其组件理念推进一步。
+> Inspired by Quasar, pyside-nova takes its component philosophy further in the PySide ecosystem.
 
 pyside-nova 是面向 PySide 的组件库，灵感来自 Vue 生态的 Quasar。它借鉴 Quasar 的组件驱动
 理念，并针对 Python 桌面开发重新适配——更干净的 API、更顺手的开发体验、可长期维护的底座。
@@ -78,7 +78,7 @@ pyside-nova 是面向 PySide 的组件库，灵感来自 Vue 生态的 Quasar。
 | 典故层 | 文案层 | 事实层 |
 |---|---|---|
 | 蓝草（源） | Quasar · Inspired by | Vue 生态组件框架，MIT，本库理念来源 |
-| 青（承） | PySide-Nova · takes its component philosophy further | PySide6 / Qt Quick 独立组件库，借鉴理念而重新适配 |
+| 青（承） | pyside-nova · takes its component philosophy further | PySide6 / Qt Quick 独立组件库，借鉴理念而重新适配 |
 | 青于蓝（进） | cleaner API · better ergonomics · maintainable foundation | 令牌体系 / 预判布局壳 / 冻结门禁 / 60 张三态图 |
 
 一句话：**「青出于蓝」= Inspired by 的中文母题，「胜于蓝」= takes its component philosophy further 的典故说法**。同义同源，不是两套口径。
@@ -97,8 +97,8 @@ pyside-nova 是面向 PySide 的组件库，灵感来自 Vue 生态的 Quasar。
 ### 3.3 典故版文案（品牌传播专用）
 
 ```markdown
-> Drawing from Quasar, PySide-Nova is bluer than the indigo.
-> 受 Quasar 启发，PySide-Nova 青出于蓝而胜于蓝。
+> Drawing from Quasar, pyside-nova is bluer than the indigo.
+> 受 Quasar 启发，pyside-nova 青出于蓝而胜于蓝。
 ```
 
 > ⚠️ 边界：典故版仅用于明确的品牌传播场合；README 首屏与所有技术文档一律 §1 推荐版。
@@ -164,8 +164,8 @@ pyside-nova 是面向 PySide 的组件库，灵感来自 Vue 生态的 Quasar。
 
 ## 8. 品牌 tagline 口径改判（CSA 2026-11-26 16:37 拍板 · **现行**）
 
-> **触发**：CSA 贴 PyPI 1.2.3 页面截图，指出首屏 `Inspired by Quasar, PySide-Nova takes its component philosophy further…`
-> **「不够霸气」**，指令「**还换回 PySide-Nova 是 Qt Quick 世界的 Quasar，但需要把 QML 加上，
+> **触发**：CSA 贴 PyPI 1.2.3 页面截图，指出首屏 `Inspired by Quasar, pyside-nova takes its component philosophy further…`
+> **「不够霸气」**，指令「**还换回 pyside-nova 是 Qt Quick 世界的 Quasar，但需要把 QML 加上，
 > 因为大家可能对 QML 更熟悉**」，并问「加在哪儿合适？」。
 > **小诺建议 / CSA 拍板**：三案取 **A 案 —— QML 进主标语本体，Qt Quick 退到紧随其后的技术定位行，
 > `Inspired by` 降为致谢行**。
@@ -176,7 +176,7 @@ pyside-nova 是面向 PySide 的组件库，灵感来自 Vue 生态的 Quasar。
 
 | 层 | 作用 | 现行文案 | 约束 |
 |---|---|---|---|
-| **品牌 tagline 层** | 第一眼的气势与品类认知 | `PySide-Nova is the Quasar of the QML world.` / `PySide-Nova，QML 世界的 Quasar。` | 等比**比喻句**，允许；`QML` 为主词（大众最熟、最好搜） |
+| **品牌 tagline 层** | 第一眼的气势与品类认知 | `pyside-nova is the Quasar of the QML world.` / `pyside-nova，QML 世界的 Quasar。` | 等比**比喻句**，允许；`QML` 为主词（大众最熟、最好搜） |
 | **技术定位层** | 说清底层框架与宿主 | `An enterprise-grade, cross-platform Qt Quick component library for PySide6.` | `Qt Quick` 在此保留，不丢技术底座；不塞进主句以免括注削弱气势 |
 | **关系声明层** | 说清与 Quasar 的真实关系 | `Inspired by Quasar · Built on Qt Quick for PySide6.` / `受 Quasar 启发 · 基于 Qt Quick，为 PySide6 而生。` | **仍守 §0 口径**：`Derived from` / `fork` / `port` / `源自` 一律禁用；致谢不删 |
 
@@ -196,8 +196,8 @@ pyside-nova 是面向 PySide 的组件库，灵感来自 Vue 生态的 Quasar。
 **English（`README.md` 首屏 / 官网首屏）**
 
 ````markdown
-> **PySide-Nova is the Quasar of the QML world.**
-> **PySide-Nova，QML 世界的 Quasar。**
+> **pyside-nova is the Quasar of the QML world.**
+> **pyside-nova，QML 世界的 Quasar。**
 
 **An enterprise-grade, cross-platform Qt Quick component library for PySide6.**
 *Inspired by Quasar · Built on Qt Quick for PySide6.*
@@ -206,8 +206,8 @@ pyside-nova 是面向 PySide 的组件库，灵感来自 Vue 生态的 Quasar。
 **中文（`README_zh.md` 首屏）**
 
 ````markdown
-> **PySide-Nova，QML 世界的 Quasar。**
-> **PySide-Nova is the Quasar of the QML world.**
+> **pyside-nova，QML 世界的 Quasar。**
+> **pyside-nova is the Quasar of the QML world.**
 
 **面向 PySide6 的企业级全端 Qt Quick 组件库。**
 *受 Quasar 启发 · 基于 Qt Quick，为 PySide6 而生。*
@@ -216,10 +216,10 @@ pyside-nova 是面向 PySide 的组件库，灵感来自 Vue 生态的 Quasar。
 **PyPI `description`（`pyproject.toml`）**
 
 ````text
-PySide-Nova is the Quasar of the QML world — an enterprise-grade Qt Quick component library for PySide6.
+pyside-nova is the Quasar of the QML world — an enterprise-grade Qt Quick component library for PySide6.
 ````
 
-**站点首页（`docs/index.md`）**：徽标下方副标题 `PySide-Nova，QML 世界的 Quasar。` /
+**站点首页（`docs/index.md`）**：徽标下方副标题 `pyside-nova，QML 世界的 Quasar。` /
 `受 Quasar 启发 · 基于 Qt Quick，为 PySide6 而生`。
 
 ### 8.4 边界与发布

@@ -297,9 +297,9 @@ CSA 指令「**先做 v2.0 物理重构，立项和兼容层一起**」即本节
 
 ## 一、 核心对齐：Quasar 理念的 QML 级复现
 
-我们将 Quasar 的四大核心优势，逐一映射到 PySide-Nova 的架构中：
+我们将 Quasar 的四大核心优势，逐一映射到 pyside-nova 的架构中：
 
-| Quasar 核心理念 | Vue/JS 实现方式 | PySide-Nova (QML) 实现方式 | 架构收益 |
+| Quasar 核心理念 | Vue/JS 实现方式 | pyside-nova (QML) 实现方式 | 架构收益 |
 | :--- | :--- | :--- | :--- |
 | **1. QLayout (预判布局)** | `<q-layout view="hHh LpR fFf">` + `<slot>` | `Prescient` 模块 + `Prescript` 范式约束 | 脱离从零写 `Row/Column` 的泥沼，一套骨架自适应多端。 |
 | **2. 模块化 (Tree-shaking)** | `import { QBtn } from 'quasar'` | 独立 `qmldir` 与按需 `import Nova.Controls.Action` | 避免全量加载，极大提升桌面端冷启动速度。 |

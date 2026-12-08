@@ -428,7 +428,7 @@
 |   |       └─ run.py
 |   └─ gallery_launch.py
 ├─ lacks/
-|   ├─ PySide-Nova-对标Quasar官方应用扩展9项-企业级旗舰版封版方案-v1.1.0.md
+|   ├─ pyside-nova-对标Quasar官方应用扩展9项-企业级旗舰版封版方案-v1.1.0.md
 |   └─ pyside-nova-缺失组件清单-vs-Quasar2.36.0.md
 ├─ parity/
 |   ├─ archive/

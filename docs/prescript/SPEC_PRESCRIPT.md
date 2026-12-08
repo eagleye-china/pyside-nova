@@ -34,12 +34,12 @@
 
 ### 3.1 一句定义
 
-> **Prescript 是 PySide-Nova 独创的编程范式，专门面向 Prescient Layout Shell（预判式布局壳），通过预置槽位、预设契约和业务注入完成全端 GUI 编排。**
+> **Prescript 是 pyside-nova 独创的编程范式，专门面向 Prescient Layout Shell（预判式布局壳），通过预置槽位、预设契约和业务注入完成全端 GUI 编排。**
 
 ### 3.2 段落定义
 
 > **Prescript**  
-> Prescript 是 PySide-Nova 独创的编程范式，专门面向 Prescient Layout Shell（预判式布局壳）。开发者不再从零堆砌基础控件，而是遵循壳的契约与槽位规范，向预制布局壳注入业务内容，快速搭建符合四性标准的全端 GUI。Prescript 对标 Quasar 的模板式开发思想，但进一步强调“预判槽位 + 契约注入 + CARF 封版”的工程闭环，并依托 Qt/QML 实现桌面、移动、工业大屏的统一编排。
+> Prescript 是 pyside-nova 独创的编程范式，专门面向 Prescient Layout Shell（预判式布局壳）。开发者不再从零堆砌基础控件，而是遵循壳的契约与槽位规范，向预制布局壳注入业务内容，快速搭建符合四性标准的全端 GUI。Prescript 对标 Quasar 的模板式开发思想，但进一步强调“预判槽位 + 契约注入 + CARF 封版”的工程闭环，并依托 Qt/QML 实现桌面、移动、工业大屏的统一编排。
 
 ### 3.3 术语卡定义
 

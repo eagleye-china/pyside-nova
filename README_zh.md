@@ -4,8 +4,8 @@
 
 # pyside-nova
 
-> **PySide-Nova，QML 世界的 Quasar。**
-> **PySide-Nova is the Quasar of the QML world.**
+> **pyside-nova，QML 世界的 Quasar。**
+> **pyside-nova is the Quasar of the QML world.**
 
 **面向 PySide6 的企业级全端 Qt Quick 组件库。**
 *受 Quasar 启发 · 基于 Qt Quick，为 PySide6 而生。*

@@ -1,4 +1,4 @@
-# PySide-Nova 对标 Quasar 官方应用扩展（9 项）· 企业级旗舰版封版方案
+# pyside-nova 对标 Quasar 官方应用扩展（9 项）· 企业级旗舰版封版方案
 
 > **版本**：v1.1.0　**状态**：封版评审稿（清单口径修订版，替代 v1.0.0）  
 > **对标对象**：Quasar **官方应用扩展（Official App Extensions，`@quasar/*`）** 待补齐 **9 项**  

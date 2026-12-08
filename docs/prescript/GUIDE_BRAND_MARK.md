@@ -23,7 +23,7 @@
 | 徽标元素 | 对应事实 | 数量 |
 |---|---|---|
 | 上弧铭文 `CONCEIVE · ACHIEVE · REFINE · FREEZE` | CARF 四阶段（母法卷首 / 组合宪法第 9 章 CC-1~CC-8） | 4 词 |
-| 下弧 `PYSIDE-NOVA · FLAGSHIP SEAL · v1.2.4` | 品牌 + 封版身份 + **当前包版本** | 1 行 |
+| 下弧 `pyside-nova · FLAGSHIP SEAL · v1.2.4` | 品牌 + 封版身份 + **当前包版本** | 1 行 |
 | 外环刻度 | 组合根容器 | **20** |
 | 其中 4 枚加粗长刻度 | 正交方位锚点（视觉稳定） | 4 |
 | 青色菱形点 | 六维天花板（功能 / 质量 / 观感 / 友好度 / 四性） | **6** |
@@ -71,7 +71,7 @@ CSA 贴出历代 14 枚徽标后拍板双轨制。鎏金版逐项继承 `nova-fl
 - **鎏金外环**（`goldRing` 六段渐变 + 投影）、深空蓝径向底盘（`navy`）、左右装饰菱形、金缎带——全部沿用祖先 defs，不另造材质。
 - **四长芒主星 + 45° 副星 + 白芯 + 轨道电子**——沿用祖先星系构型；主星填充由祖先金色 `starGrad` 改为家族 **青→蓝 `novaStar`**，实现「青出于蓝」与全套组件同源。
 - **双轨道**：金色实线椭圆（`rotate(-22)`，致敬 Quasar）+ 青色虚线椭圆（`rotate(38)`，Aurora 轨道）。
-- **新增**：上弧 CARF 四词铭文、20 金点（20 组合根）、下弧拆两段 `PYSIDE-NOVA` / `SEALED · v1.2.3`、缎带「旗舰封版」。
+- **新增**：上弧 CARF 四词铭文、20 金点（20 组合根）、下弧拆两段 `pyside-nova` / `SEALED · v1.2.3`、缎带「旗舰封版」。
 
 **迭代记录（史料不圆场）**：初版下弧单段长文案被金缎带遮挡；依次尝试缩弧半径、字号 15/13、startOffset 24/76 → 最终定为字号 13、offset 16%/84% 两段，Chrome 复拍完整可读。
 
@@ -117,7 +117,7 @@ CSA 贴出历代 14 枚徽标后拍板双轨制。鎏金版逐项继承 `nova-fl
 - `scripts/sync_brand_version.py` 一次性把 3 枚源 SVG + 3 份站点副本共 **5 处版本字样**同步为 `v1.2.3`。
 - 复验：6 个 SVG 全部通过 `ElementTree.parse`；`sync_brand_version.py --check` 通过（幂等）。
 - **Chrome 复拍（14:48）**：`scripts/render_brand_previews.py` 产出 3 张带版本后缀的现行实拍
-  `*_v1.2.3.png`；目视确认上弧 CARF 四词、下弧 `PYSIDE-NOVA · FLAGSHIP SEAL · v1.2.3`、
+  `*_v1.2.3.png`；目视确认上弧 CARF 四词、下弧 `pyside-nova · FLAGSHIP SEAL · v1.2.3`、
   缎带 `SEALED · v1.2.3` 全部可读无裁切，鎏金版下弧两段未被金缎带遮挡。
   14:21 首版 5 张 PNG（刻 `API 1.2`）按史料不圆场原样保留。
 

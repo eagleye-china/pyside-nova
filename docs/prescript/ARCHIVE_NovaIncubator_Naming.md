@@ -74,12 +74,12 @@ PRESCRIPT1.md 冻的是三层，NovaIncubator 封版在其上增加两层，形�
 
 ### 4.1 一句定义
 
-> **诺瓦应用孵化器（NovaIncubator）是 PySide-Nova 企业级旗舰版的应用孵化系统，以预构范式（Prescript）为开发方式、以预判布局壳（Prescient Layout Shell）为骨架载体，从七件组合组件（NovaDesk / NovaMobile / NovaFlexLayout / NovaAgent / NovaDE / NovaCopilot / NovaOrbit）中按配方选型，快速孵出符合四性标准、经 CARF 封版的企业级应用。**
+> **诺瓦应用孵化器（NovaIncubator）是 pyside-nova 企业级旗舰版的应用孵化系统，以预构范式（Prescript）为开发方式、以预判布局壳（Prescient Layout Shell）为骨架载体，从七件组合组件（NovaDesk / NovaMobile / NovaFlexLayout / NovaAgent / NovaDE / NovaCopilot / NovaOrbit）中按配方选型，快速孵出符合四性标准、经 CARF 封版的企业级应用。**
 
 ### 4.2 段落定义
 
 > **诺瓦应用孵化器（NovaIncubator）**
-> 诺瓦应用孵化器（NovaIncubator）是 PySide-Nova 企业级旗舰版的应用孵化系统，承接预构范式（Prescript）与预判布局壳（Prescient Layout Shell）的封版成果，向上组织七件组合组件、向下对接 CARF 品质流水线。孵化器以**配方（Recipe）** 为选型单位，把端载体（NovaDesk / NovaMobile / NovaFlexLayout）、智能实体（NovaAgent / NovaDE / NovaCopilot）、意图轨道呈现面（NovaOrbit）组合为可交付应用；开发过程严格遵循 Prescript 的壳先于页、槽位即边界、契约即接口三原则，交付过程严格经 CARF 四阶段验收。孵化器不替代范式，不替代流水线，只解决"从封版范式到可交付应用"的最后一公里。
+> 诺瓦应用孵化器（NovaIncubator）是 pyside-nova 企业级旗舰版的应用孵化系统，承接预构范式（Prescript）与预判布局壳（Prescient Layout Shell）的封版成果，向上组织七件组合组件、向下对接 CARF 品质流水线。孵化器以**配方（Recipe）** 为选型单位，把端载体（NovaDesk / NovaMobile / NovaFlexLayout）、智能实体（NovaAgent / NovaDE / NovaCopilot）、意图轨道呈现面（NovaOrbit）组合为可交付应用；开发过程严格遵循 Prescript 的壳先于页、槽位即边界、契约即接口三原则，交付过程严格经 CARF 四阶段验收。孵化器不替代范式，不替代流水线，只解决"从封版范式到可交付应用"的最后一公里。
 
 ### 4.3 术语卡定义
 

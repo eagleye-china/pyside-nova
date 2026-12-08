@@ -2,10 +2,10 @@
 
 <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/icons/pyside-nova-logo-sealed.svg" alt="pyside-nova flagship seal · CARF · v1.16.0" width="200" />
 
-# PySide-Nova
+# pyside-nova
 
-> **PySide-Nova is the Quasar of the QML world.**
-> **PySide-Nova，QML 世界的 Quasar。**
+> **pyside-nova is the Quasar of the QML world.**
+> **pyside-nova，QML 世界的 Quasar。**
 
 **An enterprise-grade, cross-platform Qt Quick component library for PySide6.**
 *Inspired by Quasar · Built on Qt Quick for PySide6.*

@@ -3,7 +3,7 @@
 <p align="center">
   <img src="assets/brand/pyside-nova-logo-sealed.svg" alt="pyside-nova 企业级旗舰封版徽标 · CARF · v1.3.0" width="260" />
   <br/><br/>
-  <strong>PySide-Nova，QML 世界的 Quasar。</strong><br/>
+  <strong>pyside-nova，QML 世界的 Quasar。</strong><br/>
   <em>受 Quasar 启发 · 基于 Qt Quick，为 PySide6 而生</em>
 </p>
 

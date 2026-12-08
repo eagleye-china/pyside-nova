@@ -57,7 +57,7 @@
 
     <g font-family="Inter, 'SF Pro Text', 'Segoe UI', sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#0F1E3D">
       <text text-anchor="middle"><textPath href="#arcTop" startOffset="50%">CONCEIVE · ACHIEVE · REFINE · FREEZE</textPath></text>
-      <text text-anchor="middle" fill="#3E5A8C"><textPath href="#arcBottom" startOffset="50%">PYSIDE-NOVA · FLAGSHIP SEAL · v1.18.0</textPath></text>
+      <text text-anchor="middle" fill="#3E5A8C"><textPath href="#arcBottom" startOffset="50%">pyside-nova · FLAGSHIP SEAL · v1.18.0</textPath></text>
     </g>
 
     <g transform="translate(256,238)" fill="#2EE6D6">
