@@ -3,6 +3,21 @@
 > 用途：本文件是项目状态的**唯一事实源**；`scripts/gen_prompt.py` 会把它全文内联进
 > `PROMPT.md`，新会话粘贴 PROMPT.md 即可 100% 恢复上下文。
 >
+
+> **🆕 更新于 2026-12-09 18:5x · T71 · orbit 版本门禁放宽并推送（伙伴「先 push 到 pyside_orbit，gate 放宽到 major.minor」；下方 T70 及更早为史料、逐字不回改）**
+>
+> **① 现状**：T70 成果已在 `origin/main` = `50aef30`（会话间已提交推送），工作树干净；本次只新增 gate 放宽一项。**② 实现**：`gen_api_freeze.py` 新增唯一派生点 `api_version_of()` / `api_minor()`（与 nova T69 同实现），`_about()` 改走前者；`check_all.py` 判据 `pkg == apiVersion` → `api_minor(pkg) == api_minor(api)`，项名改「版本对齐（major.minor）」；新增 `tests/test_api_freeze_version_gate.py` **5 条**（含反向锁「不得改回全等 / 不得删成空校验」）。**③ 不放宽成空校验**：「冻结面一致」仍逐字比对磁盘 json 与现场 build。**④ 发版指引**：发 patch 前重跑生成器（仅更新产物 `packageVersion`），升 minor 才重签。**⑤ 复核**：`gen_api_freeze --check` PASS（`644cf64d96dfb13b` / 15 类型零漂移）· `check_all` 58/58 · pytest 229 → 234 passed · ruff 净。**⑥ 发布**：commit `038cff2` 已 push（`50aef30..038cff2 main -> main`）；remote 校正为小写 `pyside-orbit.git`。**零**升版 / tag / PyPI，`__about__` 仍 0.3.0；本仓（nova）本次零改动。
+
+> **🆕 更新于 2026-12-09 18:0x · T70 · PySide6 地板 6.12.0 + NovaStore 落地 orbit（伙伴「PySide6>=6.12.0定下来了，修改PySide6>=6.8的出处，然后按节奏实施」；下方 T69 及更早为史料、逐字不回改）**
+> **① 地板（23 处）**：本仓与 orbit 的 `pyproject` 同步 `PySide6>=6.12.0`；README 中英（badge `Qt%20Quick%206.12+`）、CONTRIBUTING 两份投影、`NovaMarkdown.md`/`NovaTable.current.md`、`WHITEPAPER.md`、3 个示例运行说明、2 条 `pyproject` 断言；`gen_apidocs` 重跑（AI 包指纹 `5f80fbe4c951ae83` 不变：只算类型面）。保留 4 处非地板声明（`ROADMAP` 的 Qt 6.8/6.12 对标范围 ×2、`STORE.md` 的 6.8–6.11 说明、`datagrid/proxy.py` 的实测注记）。**② 实施落在 orbit**：`pyside_orbit.store` 12 源文件、63 条新测试（P0 合同 8 / P1 核心 30 / P2 治理 13 / P3 持久化 12），`check_all` **58/58**、pytest **229 passed**、`examples/store/cart` 离屏 **6/6**。**③ 关键修正**：`patch` 收尾必须**两段式**（补发叶子 + 再补发每个 computed 的 `xxxChanged`）—— 只补叶子时 QML 的 computed 绑定定格，V2.0 方案 §3.2 只写了前半段，已回写其 §0.5 并加合同测试。**④ 本仓判据**：`test_nova_markdown` + `test_nova_table` **38 passed**；冻结面与 API 零变化（**161 / `e3806f07d68ef65d`**），本轮不碰 QML。**⑤ 挂账**：本仓地板变更归 **1.19.1**（1.19.0 已发 PyPI，项目页 long_description 不可回溯）；orbit 0.4.0 待发（`__about__` 仍 0.3.0，发版须先放宽 gate 为 major.minor 相等）。**零** commit / push / tag / PyPI。
+
+> **🆕 更新于 2026-12-09 17:1x · T69-校准 · 文档残影排查（1.19.0 发布后；零代码、零冻结面改动）**（伙伴「再全局搜一遍有没有类似残影」）
+>
+> **① 口径**：只修「现行文档把已退场的 14 件描述成仍在本库」的失真；史料（CHANGELOG 旧条目、本文件旧段、`api/nova-api-1.18.0.json` 及更早、迁移指引页）逐字保留。
+> **② 修净 8 类**：①英文 `README.md` 停在 1.16.0（157/23/20/91/478）→ 1.19.0 / **161 / 12 / 116 / 679**，13 壳表格行移除、补 2 行 App-Extension 与迁移说明，徽标矩阵 13 行保留并注明实现已在 orbit；②`README_zh.md` 同步（版本行/指纹/门禁 10-30/壳表/目录树）；③`docs/index.md` 停在 1.3.0（147/21/`9966483d`）→ 全量校准；④`mkdocs.yml` nav 仍列 11 个已删 `components/Nova*.md`（`--strict` 隐患）→ 删净并补 `NovaWindow` / `NovaMediaPlayer` / `MIGRATED_TO_ORBIT`；⑤`docs/COMPONENT_LIST.md` 两条 App-Extension 描述仍写「只余 13 个转发壳」→ 重生成（T69 时漏跑 `gen_component_list`）；⑥`NovaTable.current.md` 对比表 `pyside_nova.datagrid` → `pyside_orbit.datagrid`；⑦`LAW_NovaOrbit.md` / `LAW_NovaIncubator.md` 加 T69 校准注（原文不回改）；⑧`project_structure.txt` 加快照说明、orbit `check_a11y.py` docstring 校正。
+> **③ 复核**：nova static **3/3** · `audit_v2_compat` 五检 PASS（AI 包 `5f80fbe4c951ae83` 零污染）· 治理五重 PASS · `mkdocs build --strict` **rc=0** · 定向 pytest **81 passed** · pyside-orbit `check_all` **55/55**。
+> **④ 边界**：本段为 1.19.0 发布后的工作树增量（归下次发版）；**PyPI 上 1.19.0 项目页仍是旧 README 文案**，因 long_description 随包发布、无法回溯修改。零 commit / push / tag / PyPI。
+>
 > **🆕 更新于 2026-12-09 16:2x · T69（本回合任务号）· pyside-nova 1.19.0：删除 14 个 `@orbit-forward` 转发展开件 + 冻结面改「按 minor 签、按 patch 发」**（伙伴「1.删除pyside-nova库迁移的14个组件，2.nova 按 1.19.0 发版，放宽 gate 的 apiVersion」明示；下方 15:3x T68 及更早为史料，逐字不回改）
 >
 > **① 退场面（破坏性，已登记）**：13 个提升组合壳（SetupWizard / Desktop / Mobile / FlexLayout / Chat / Agent / DE / Copilot / AIReport / Orbit / Incubator / Kiosk / Smart）+ `Nova.Controls.NovaDataGrid` 不再由 nova 导出。实现早在 pyside-orbit（`Nova.Orbit`），本轮把 nova 侧薄壳、`@orbit-forward` 解析分支、a11y 回读、`init_nova` 的 orbit 软接入、`pyside_nova.datagrid` 转发 shim 一并删除（退场不留残影）。迁移：`import Nova.Orbit 1.0` / `init_orbit` / `pyside_orbit.datagrid`；指引见 `docs/controls/NovaDataGrid.md`、`NovaAIReport.md`。

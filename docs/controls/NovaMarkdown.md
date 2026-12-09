@@ -1,7 +1,7 @@
 # NovaMarkdown · Markdown 文档渲染器
 
 > **模块** `Nova.Controls` · **a11y** `semantic`（`Accessible.StaticText`）· **pyside-nova 1.11.0** ·
-> **API 冻结指纹** `9742de8638251876` · **零第三方依赖**（全库唯一依赖仍是 `PySide6>=6.8`）·
+> **API 冻结指纹** `9742de8638251876` · **零第三方依赖**（全库唯一依赖仍是 `PySide6>=6.12.0`）·
 > 公共签名以 `api/nova-api-1.11.0.json` 冻结面为准
 >
 > **史料（1.4.0 初版，不回改）**：指纹 `37fbbe9ab5806a2a` / `api/nova-api-1.4.0.json`；
@@ -28,7 +28,7 @@
 |---|---|
 | `version = "0.1.0"`、声称「API 已冻结，可直接发布」 | 本库当前 `1.4.0`，冻结面已运行多个版本周期 |
 | `nova/` Python 包、`nova/markdown/{config,parser,bridge}.py`、`main.py`、`Main.qml` | 本库是 **5 个 qmldir 模块**的纯 QML 库，无 `nova/` 包、无 Python 解析器 |
-| 依赖 `markdown-it-py` / `mdit-py-plugins` / `Pygments` / `linkify-it-py` | 本库 `pyproject.toml` **唯一依赖 `PySide6>=6.8`** |
+| 依赖 `markdown-it-py` / `mdit-py-plugins` / `Pygments` / `linkify-it-py` | 本库 `pyproject.toml` **唯一依赖 `PySide6>=6.12.0`** |
 | `WebEngineView` + `QWebChannel` + `QtWebEngineQuick.initialize()` | 本库不引入 QtWebEngine，也不允许 QML `import QtQuick.Controls` 走 WebEngine 路径 |
 | 手写 `ToolBar` / `SplitView` / `ListView` / `THEMES` CSS 字典 | 违反「库组件优先、零手搓」与「`NovaTheme` 是主题唯一事实源」 |
 | `config` / `bridge` / `loading` / `theme` / `renderFailed` 等 QML 属性 | 本组件未实现、未导出，不进冻结面 |

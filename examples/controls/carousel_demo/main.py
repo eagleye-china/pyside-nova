@@ -2,7 +2,7 @@
 """NovaCarousel 轮播组件独立演示启动器。
 
 运行：python examples/carousel_demo/main.py
-依赖：conda pyside6_nova 环境（含 PySide6 6.8+ 与编辑态 pyside_nova）。
+依赖：conda pyside6_nova 环境（含 PySide6 6.12+ 与编辑态 pyside_nova）。
 """
 import sys
 from pathlib import Path

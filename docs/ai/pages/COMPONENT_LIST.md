@@ -194,13 +194,13 @@
 | 152 | **NovaCompare** | 双栏对比壳：中缝分隔 + 等宽双面板 + 控制栏 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | 代码 / 配置 diff 工具 | decorative（装饰） | 11/1/1 | `Nova/Composite/NovaCompare.qml` |
 | 153 | **NovaDrawerPanel** | 侧边滑出面板壳：单色系侧缘轨 + 抽象短条 + 非模态临时面板（区别于常驻 Sidebar） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Nova 增强 / 无对应 | decorative（装饰） | 12/1/1 | `Nova/Composite/NovaDrawerPanel.qml` |
 | 154 | **NovaDualSide** | 双侧边工作台壳：左导航 + 中央画布 + 右属性，两侧独立折叠 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；两侧宽度归零 + 恒定锚链（CC-5） | Qt Designer / VSCode 三栏布局 | decorative（装饰） | 12/2/2 | `Nova/Composite/NovaDualSide.qml` |
-| 155 | **NovaMediaPlayer** | T60（2026-12-09）物理上移至 Composite/ 父目录：与 10 个布局原语同层， LayoutShell/ 只余 13 个 @orbit-forward 转发壳。模块 URI 与公共面零变化 | Quasar QMediaPlayer 官方应用扩展 | decorative（装饰） | 14/8/7 | `Nova/Composite/NovaMediaPlayer.qml` |
+| 155 | **NovaMediaPlayer** | T60（2026-12-09）物理上移至 Composite/ 父目录：与 10 个布局原语同层， LayoutShell/ 现只余 10 原语 + 2 应用扩展（13 个转发展开件已于 1.19.0 退场） | Quasar QMediaPlayer 官方应用扩展 | decorative（装饰） | 14/8/7 | `Nova/Composite/NovaMediaPlayer.qml` |
 | 156 | **NovaModal** | 模态弹窗壳：单色系顶条 + 抽象短条 + 浮起卡片 + 遮罩，ESC / 点遮罩关闭 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QDialog | decorative（装饰） | 11/1/1 | `Nova/Composite/NovaModal.qml` |
 | 157 | **NovaSidebar** | 侧边导航工作台壳：单色系品牌渐变轨 + 浮起侧栏卡 + 五槽骨架 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5，消除 visible 三元跳变） | Quasar QLayout + QDrawer | decorative（装饰） | 14/1/1 | `Nova/Composite/NovaSidebar.qml` |
 | 158 | **NovaTabShell** | 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QTabs | decorative（装饰） | 8/3/0 | `Nova/Composite/NovaTabShell.qml` |
 | 159 | **NovaThreeColumn** | 三栏工作台壳：目录树 / 中列表 / 详情，三级深度色阶 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | 资源管理器布局 | decorative（装饰） | 13/1/0 | `Nova/Composite/NovaThreeColumn.qml` |
 | 160 | **NovaTopNavigation** | 顶部导航工作台壳：胶囊导航台 + 悬浮下拉 + 主内容 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QLayout header 导航 | decorative（装饰） | 11/1/1 | `Nova/Composite/NovaTopNavigation.qml` |
-| 161 | **NovaWindow** | T60（2026-12-09）物理上移至 Composite/ 父目录：与 10 个布局原语同层， LayoutShell/ 只余 13 个 @orbit-forward 转发壳。模块 URI 与公共面零变化 | Quasar QWindow 官方应用扩展 | decorative（装饰） | 9/3/3 | `Nova/Composite/NovaWindow.qml` |
+| 161 | **NovaWindow** | T60（2026-12-09）物理上移至 Composite/ 父目录：与 10 个布局原语同层， LayoutShell/ 现只余 10 原语 + 2 应用扩展（13 个转发展开件已于 1.19.0 退场） | Quasar QWindow 官方应用扩展 | decorative（装饰） | 9/3/3 | `Nova/Composite/NovaWindow.qml` |
 
 ---
 

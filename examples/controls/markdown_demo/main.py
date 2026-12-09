@@ -15,7 +15,7 @@
   用 NovaMarkdown 渲染 NovaMarkdown 自己的使用文档。
 * 只依赖 PySide6 与 pyside_nova，与组件「零第三方依赖」口径一致。
 
-依赖：conda ``pyside6_nova`` 环境（PySide6 6.8+ 与编辑态 pyside_nova）。
+依赖：conda ``pyside6_nova`` 环境（PySide6 6.12+ 与编辑态 pyside_nova）。
 """
 from __future__ import annotations
 

@@ -1310,7 +1310,7 @@ pyside-nova：面向 PySide6 的企业级 QML 组件库，QML 元素 Quasar 生�
 ## 快照指纹
 
 - 快照版本：unknown（2026-12-09）
-- 内容指纹：`fa4e653b69f1`
-- git HEAD：5385648
-- 生成时间：2026-12-09 16:49（星期三）
+- 内容指纹：`38bef4e2e3cb`
+- git HEAD：572711a
+- 生成时间：2026-12-09 17:10（星期三）
 - 生成器：`scripts/gen_prompt.py`（PROMPT.md 勿手改，改快照后重新生成）

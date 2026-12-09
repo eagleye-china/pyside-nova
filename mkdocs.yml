@@ -88,7 +88,7 @@ markdown_extensions:
 nav:
   - 首页: index.md
   - 画廊预览: GALLERY.md
-  - 组合根容器（20 项）:
+  - 布局壳（12 项：10 原语 + 2 应用扩展）:
       - 总览: components/index.md
       - NovaSidebar: components/NovaSidebar.md
       - NovaTopNavigation: components/NovaTopNavigation.md
@@ -99,18 +99,10 @@ nav:
       - NovaCardGrid: components/NovaCardGrid.md
       - NovaModal: components/NovaModal.md
       - NovaDrawerPanel: components/NovaDrawerPanel.md
-      - NovaSetupWizard: components/NovaSetupWizard.md
       - NovaBlankPage: components/NovaBlankPage.md
-      - NovaDesktop: components/NovaDesktop.md
-      - NovaMobile: components/NovaMobile.md
-      - NovaFlexLayout: components/NovaFlexLayout.md
-      - NovaChat: components/NovaChat.md
-      - NovaAgent: components/NovaAgent.md
-      - NovaDE: components/NovaDE.md
-      - NovaCopilot: components/NovaCopilot.md
-      - NovaOrbit: components/NovaOrbit.md
-      - NovaIncubator: components/NovaIncubator.md
-      - NovaAIReport: components/NovaAIReport.md
+      - NovaWindow: components/NovaWindow.md
+      - NovaMediaPlayer: components/NovaMediaPlayer.md
+      - 已迁 pyside-orbit 的 13 个组合壳（迁移指引）: components/MIGRATED_TO_ORBIT.md
   - 组件分类与架构分层:
       - 组件分类实用指南（现行）: prescript/GUIDE_CLASSIFICATION.md
       - 基础组件域分类与依赖纪律（现行）: prescript/GUIDE_COMPONENT_DOMAINS.md
@@ -130,7 +122,7 @@ nav:
       - 旗舰组件库白皮书: prescript/WHITEPAPER.md
       - Prescient Layout Shell 封版规范: prescript/SPEC_FREEZE.md
   - 天花板台账:
-      - CARF-R 组合 20/20 销号台账: prescript/AUDIT_CEILING.md
+      - CARF-R 布局原语 10/10 销号台账（13 组合壳转 pyside-orbit 门禁）: prescript/AUDIT_CEILING.md
       - CARF-R 基础组件 15/15 销号台账: CEILING_AUDIT_FOUNDATIONS.md
   - 装配态图（60 张）:
       - 三态装配图索引: components/showcase.md
@@ -148,7 +140,7 @@ nav:
   - 体系:
       - 企业级旗舰封版徽标规范（现行）: prescript/GUIDE_BRAND_MARK.md
       - 架构说明: ARCHITECTURE.md
-      - 组件清单（147 项）: COMPONENT_LIST.md
+      - 组件清单（161 项）: COMPONENT_LIST.md
       - NovaMarkdown 使用文档: controls/NovaMarkdown.md
       - NovaDataGrid 使用文档: controls/NovaDataGrid.md
       - NovaAIReport 使用文档: controls/NovaAIReport.md

@@ -6,6 +6,8 @@
 > | **版本** | `Enterprise Flagship v1.0-FINAL` |
 > | **封版日期** | `2026-11-26` |
 > | **封版状态** | `FINAL` |
+>
+> **T69 校准（12-09 · pyside-nova 1.19.0）**：本文立法时点写的 `Nova.Composite.LayoutShell.<T>` 已于 1.19.0 退场，该类型的实现与导出现由 `pyside-orbit` 的 `Nova.Orbit.<T>` 提供；下文 URI / 路径按「史料不圆场」逐字保留，迁移写法（旧名→新名全量对照）见 `docs/components/MIGRATED_TO_ORBIT.md`。
 > | **术语对仗** | NovaOrbit · 意图轨道工作台 ／ Intent Orbit Workspace |
 > | **组件序号** | 第 **19** 个组合根容器（`Nova.Composite.LayoutShell`） |
 > | **并入批次** | 1.1.0（未发布批次）· 整批**单次重签**冻结面：142→143 类型 ／ 18→19 组合根 ／ a11y `decorative` 82→83 |

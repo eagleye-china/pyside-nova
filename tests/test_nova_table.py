@@ -273,7 +273,7 @@ def test_a11y_registered_as_interactive_table():
 
 def test_zero_third_party_dependency():
     text = PYPROJECT.read_text(encoding="utf-8")
-    assert 'dependencies = ["PySide6>=6.8"]' in text
+    assert 'dependencies = ["PySide6>=6.12.0"]' in text
     for banned in ("markdown-it-py", "PyQt", "QtWebEngine", "pandas", "numpy"):
         assert banned not in text
 

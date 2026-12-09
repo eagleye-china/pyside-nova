@@ -4,6 +4,36 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 > **📌 现行版本：1.19.0**（API 1.19.0 · 161 公共类型 · 冻结指纹 `e3806f07d68ef65d`）—— 1.19.0 是 **CSA 明示的破坏性退场清理**（14 个 orbit 转发展开件删除，按 minor 发布并登记已知破坏面）；commit / push / tag / PyPI 仍由 CSA 执行。
+## [Unreleased] — 12-09 17:1x · 文档残影排查 + 依赖地板校准（1.19.0 发布后工作树，不改冻结面）
+
+> 1.19.0 发布后，对「已退场的 14 件」做了一次全库残影排查：凡现行文档仍把已删类型描述成「仍在本库导出 / 可 import / 只余 13 个转发壳」的，一律修净；史料（CHANGELOG 旧条目、SESSION_HANDOFF 旧段、`api/nova-api-1.18.0.json` 及更早、迁移指引页）逐字保留。
+
+### 🐛 Fixed
+- **英文 `README.md` 停在 1.16.0**：157 类型 / LayoutShell 23 / 「The 23 Prescient Layout Shells」/ 91 controls / 20 组合根 / 478 tests 全部校准为 **1.19.0 / 161 / 12 / 116 / 12 / 679**；13 个已迁壳的表格行从「本库壳表」移除，改为 2 行 App-Extension 面板 + 一段「13 壳已迁 `pyside-orbit`」说明；徽标矩阵 13 行保留（资产仍在本库生成与分发）并加同款说明。
+- **中文 `README_zh.md`**：版本行 1.16.0 → 1.19.0、157/23 → 161/12、指纹 → `e3806f07d68ef65d`、门禁 23/23+69/69 → **10/10+30/30**、壳表删 13 行补 2 行、`（23 项）`→`（12 项）`、目录树与模块契约链接同步。
+- **`docs/index.md`（站点首页）停在 1.3.0**：版本段 / 指纹 `9966483dda5a53c4` → `e3806f07d68ef65d` /「147 个导出类型 · LayoutShell 21」→「161 · 12」/ `pip install pyside-nova==1.3.0` → `==1.19.0` / 指南概述 146→161、91→116。
+- **`mkdocs.yml` nav 悬空**：仍列 11 个已删的 `components/Nova*.md`（会 `--strict` 报警）→ 删净，补 `NovaWindow` /`NovaMediaPlayer` / `MIGRATED_TO_ORBIT` 三条；分区标题「组合根容器（20 项）」→「布局壳（12 项：10 原语 + 2 应用扩展）」。
+- **`docs/COMPONENT_LIST.md`**：T69 时只跑了 `gen_apidocs` 未跑 `gen_component_list`，两条 App-Extension 描述仍写「LayoutShell/ 只余 13 个 @orbit-forward 转发壳」→ 重生成（161 类型，`docs/ai/pages/` 副本同步）。
+- **`docs/controls/NovaTable.current.md`**：NovaTable ↔ NovaDataGrid 对比表的数据层仍写 `pyside_nova.datagrid`（已删）→ `pyside_orbit.datagrid`（1.19.0 起）。
+- **`docs/prescript/LAW_NovaOrbit.md` / `LAW_NovaIncubator.md`**：立法时点写的 `Nova.Composite.LayoutShell.<T>` 已失效 →顶部加 T69 校准注（原文逐字保留，注中给出 `Nova.Orbit.<T>` 与迁移页指向）。
+- **`project_structure.txt`**：1380 行目录树快照停在 `api/…1.11.0` 时点 → 顶部加快照说明（不谎称现行，权威指向 `COMPONENT_LIST.md` 与 `nova-api-1.19.0.json`）。
+- **`pyside-orbit/scripts/check_a11y.py`**：docstring 仍称「nova 侧同名薄转发壳不挂 Accessible」→ 改为「转发壳与 shim 已于 1.19.0 退场，本库是唯一实现与语义事实源」。
+
+### 🔧 Changed
+- **依赖地板 `PySide6>=6.8` → `PySide6>=6.12.0`**（CSA 明示「6.12.0 定下来了」）：`pyproject.toml` 与
+  **23 处**活文档/示例声明同步（README 中英、CONTRIBUTING 与站点投影、`docs/controls/NovaMarkdown.md` /
+  `NovaTable.current.md`、`docs/prescript/WHITEPAPER.md`、3 个示例的运行说明、2 条 `pyproject` 断言）。
+  原因：`pyside-orbit` 0.4.0 新增的 `pyside_orbit.store` 依赖 `PySide6.QtQmlFeatures`（6.12 新增，
+  PYSIDE-3302），本库与其同栈发布，地板必须一致。API 冻结面 **零变化**（161 类型 / `e3806f07d68ef65d`），
+  本轮不改任何 QML 或 Python 公共成员。
+- `docs/ai/pages/README_zh.md` 等生成物由 `gen_apidocs` 重跑同步（AI 包指纹 `5f80fbe4c951ae83` 不变：
+  该指纹只算 API 类型面，不含文档正文）。
+- 保留未改的两处 `6.8`：`docs/ROADMAP.md` 的「Qt Quick Controls（Qt 6.8/6.12）官方类型清单」是对标范围描述，
+  `pyside_orbit/datagrid/proxy.py` 的「`invalidate()` 在 6.8~6.12 实测」是技术注记，均非地板声明。
+
+### ✅ 复核
+- nova static **3/3 PASS** · `audit_v2_compat` 五检 PASS（AI 包 `5f80fbe4c951ae83` 零污染）· 治理五重 PASS（metrics=19 / anchors=9）· `mkdocs build --strict` **rc=0** · 定向 pytest **81 + 38 passed** · pyside-orbit `check_all` **58/58 ALL GREEN**（pytest **229 passed**）。
+- **零** commit / push / tag / PyPI（1.19.0 已发布，本段为发布后工作树增量，归入下次发版）。
 **🆕 12-09 T69 · pyside-nova 1.19.0：删除 14 个 `@orbit-forward` 转发展开件 + 冻结面改「按 minor 签、按 patch 发」**（CSA 明示「删除迁移的 14 个组件，nova 按 1.19.0 发版，放宽 gate 的 apiVersion」）
 
 **一、退场面（破坏性，已知并登记）**：13 个提升组合壳（`NovaSetupWizard` / `NovaDesktop` / `NovaMobile` / `NovaFlexLayout` / `NovaChat` / `NovaAgent` / `NovaDE` / `NovaCopilot` / `NovaAIReport` / `NovaOrbit` / `NovaIncubator` / `NovaKiosk` / `NovaSmart`，位于 `Nova.Composite.LayoutShell`）与 `Nova.Controls.NovaDataGrid` 自本版起**不再由 pyside-nova 导出**——它们在 T55/T56/T58 已把实现迁入 `pyside-orbit`（模块 `Nova.Orbit`），nova 侧只剩同名薄壳。**能力零损失**：14 个类型在 `pyside-orbit` 冻结面（0.3.0 · `Nova.Orbit.*`，`NovaDataGrid` 61/17/15）里逐成员保留，迁移只需改 import：`import Nova.Composite.LayoutShell` / `import Nova.Controls` → `import Nova.Orbit 1.0`；`init_nova` → `init_orbit`；`pyside_nova.datagrid` → `pyside_orbit.datagrid`。指引见 `docs/controls/NovaDataGrid.md` / `NovaAIReport.md` 与 `tests/test_t69_orbit_retired.py`。

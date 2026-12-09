@@ -21,7 +21,7 @@ pip install -e ".[dev]"
 pytest -q          # 32 项冒烟测试应全绿
 ```
 
-- Python 3.10–3.13；PySide6 ≥ 6.8（建议与最新 Qt 6.12.x 对齐）
+- Python 3.10–3.13；PySide6 ≥ 6.12.0
 - Windows 为主开发环境（CI 矩阵同时覆盖 Linux）
 
 ## 2. 项目布局（src layout，冻结）

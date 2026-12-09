@@ -9,7 +9,7 @@
 ## 运行
 
 ```bash
-# conda pyside6_nova 环境（PySide6 6.8+ 与编辑态 pyside_nova）
+# conda pyside6_nova 环境（PySide6 6.12+ 与编辑态 pyside_nova）
 python examples/controls/markdown_demo/main.py
 
 # 追加自己的 Markdown 文档（可重复 --doc）

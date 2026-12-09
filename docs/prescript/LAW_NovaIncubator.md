@@ -6,6 +6,8 @@
 > | **版本** | `Enterprise Flagship v1.0-FINAL` |
 > | **封版日期** | `2026-11-26` |
 > | **封版状态** | `FINAL` |
+>
+> **T69 校准（12-09 · pyside-nova 1.19.0）**：本文立法时点写的 `Nova.Composite.LayoutShell.<T>` 已于 1.19.0 退场，该类型的实现与导出现由 `pyside-orbit` 的 `Nova.Orbit.<T>` 提供；下文 URI / 路径按「史料不圆场」逐字保留，迁移写法（旧名→新名全量对照）见 `docs/components/MIGRATED_TO_ORBIT.md`。
 > | **术语对仗** | NovaIncubator · 诺瓦应用孵化器 ／ Application Incubation Workbench |
 > | **组件序号** | 第 **20** 个组合根容器（`Nova.Composite.LayoutShell`）· **本库最后一个组合组件** |
 > | **并入批次** | 1.2.0（未发布批次）· 整批**单次重签**：143→144 类型 ／ 19→20 组合根 ／ a11y `decorative` 83→84 · 指纹 **`68b34a408489b6a8`**（由 `gen_api_freeze.py` 签署；旧 143 类型成员 0 漂移，仅新增 `NovaIncubator`） |

@@ -98,7 +98,7 @@ def test_zero_third_party_dependency():
                       "nova/markdown", "import QtQuick.Controls"):
         assert forbidden not in src, f"出现外部依赖路线：{forbidden}"
     tom = PYPROJECT.read_text(encoding="utf-8")
-    assert 'dependencies = ["PySide6>=6.8"]' in tom
+    assert 'dependencies = ["PySide6>=6.12.0"]' in tom
 
 
 def test_uses_library_components_and_theme_tokens():

@@ -1,7 +1,7 @@
 # NovaTable 使用文档（1.9.0 现行）
 
 > **模块** `Nova.Controls` · **a11y** `interactive`（`Accessible.Table`）· **pyside-nova 1.9.0** ·
-> **API 冻结指纹** `b15a4be38c000c59` · **零第三方依赖**（全库唯一依赖仍是 `PySide6>=6.8`）·
+> **API 冻结指纹** `b15a4be38c000c59` · **零第三方依赖**（全库唯一依赖仍是 `PySide6>=6.12.0`）·
 > 公共签名以 `api/nova-api-1.9.0.json` 冻结面为准 · **77 props / 14 signals / 21 methods**。
 >
 > **史料（不回改）**：同目录 `docs/controls/NovaTable.md` 是 1.5.0 之前的
@@ -115,9 +115,9 @@ QML 无 CSS 解析。本版以 `tableStyleToken` / `tableHeaderStyleToken` / `ro
 
 | | `NovaTable`（本页） | `NovaDataGrid`（1.5.0 起） |
 |---|---|---|
-| 数据输入 | 纯 QML `rows` / `columns` | Python `pyside_nova.datagrid` 模型 + 代理链 |
+| 数据输入 | 纯 QML `rows` / `columns` | Python `pyside_orbit.datagrid` 模型 + 代理链（1.19.0 起） |
 | 渲染 | `Repeater` + `ListView` 虚拟滚动 | `TableView` + `HorizontalHeaderView` 真虚拟化 |
-| 依赖 | 纯 QML、零 Python | 仍仅 `PySide6>=6.8`，但需 Python 侧装配 |
+| 依赖 | 纯 QML、零 Python | 仍仅 `PySide6>=6.12.0`，但需 Python 侧装配 |
 | 选中 / 展开 | **受控**（只 emit 意图，宿主写回） | 组件内 `ItemSelectionModel` 就地选中 |
 | 插槽 | 1.9.0 完整插槽体系 | 1.8.0 完整插槽体系 + 分组树 / 编辑器 |
 | 适用 | 数据已在 QML 侧、零 Python 接入、轻量表格 | 数据来自 Python / 数据库、行量大、需内联编辑 |

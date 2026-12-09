@@ -1,18 +1,18 @@
 # pyside-nova 文档站首页
 
 <p align="center">
-  <img src="assets/brand/pyside-nova-logo-sealed.svg" alt="pyside-nova 企业级旗舰封版徽标 · CARF · v1.3.0" width="260" />
+  <img src="assets/brand/pyside-nova-logo-sealed.svg" alt="pyside-nova 企业级旗舰封版徽标 · CARF · v1.19.0" width="260" />
   <br/><br/>
   <strong>pyside-nova，QML 世界的 Quasar。</strong><br/>
   <em>受 Quasar 启发 · 基于 Qt Quick，为 PySide6 而生</em>
 </p>
 
 **pyside-nova** 是面向 **PySide6 / QML** 的企业级 UI 组件库，对标 [Quasar Framework](https://quasar.dev)（v2.35.5 基线逐项对账），
-当前版本 **1.3.0**（本地完成待 CSA 发布）（1.2.3 之上的 patch 升级：Quasar 品牌 tagline 换回霸气版 + QML 进主标语，**公共 API 零漂移**；**1.2.3**（品牌徽标双轨制落地 + PyPI README 绝对链接修正）与 **1.2.2**（PyPI 元数据 / 双语 README 呈现修正）均已由 CSA 发布至 PyPI；功能主体为 1.0.0 GA 之上的 additive minor——共 **5 项组合根** NovaAgent / NovaDE / NovaCopilot / NovaOrbit / **NovaIncubator（第 20 个、本库最后一个组合组件）** · **144 个导出类型** · **20 个组合根容器 20/20 天花板销号** · 15 项 GA 签名逐字不变 · API 冻结指纹 `4f882374ad52262b` 整批单次重签 · API 契约 `1.2.0` 不变；**1.2.3 已由 CSA 发布至 PyPI（2026-11-26 15:00）**，**1.2.4 已由 CSA 发布至 PyPI（2026-11-26 17:36，LATEST RELEASE）**）。
+当前版本 **1.19.0**（2026-12-09 · 已发布 PyPI + tag `v1.19.0`）：**破坏性退场（T69）** —— 13 个提升组合壳 + `NovaDataGrid` 连同其 Python 转发 shim 自本库删除，实现与导出现只在 `pyside-orbit`（`import Nova.Orbit 1.0`）；**161 个导出类型** · 10 个布局原语 + 2 个应用扩展面板 **10/10** 天花板销号 · API 冻结指纹 `e3806f07d68ef65d` 整批单次重签 · 发版口径改为「按 minor 签、按 patch 发」。1.18.0 及更早沿革见 `CHANGELOG.md`。
 
 > **最高方法论 CARF** — Conceive · Achieve · Refine · Freeze（构想 · 实现 · 打磨 · 封版，终抵巅峰）。
 > 六维天花板（**功能 / 质量 / 观感 / 友好度 / 四性**：鲁棒性 · 坚实性 · 艺术性 · 预判性）逐项销号；
-> 公共 API 冻结指纹 `9966483dda5a53c4`（1.11.0 additive 重签：`NovaTable` 对标 Quasar QTable 打磨；1.8.0 `89d5d3cdd7f94cf0` / 1.7.0 `157ab2b1d77ea9f9` 为史料），147 类型；旧 146 类型逐字不变，15 项 GA 公共签名零漂移。
+> 公共 API 冻结指纹 `e3806f07d68ef65d`（1.19.0 T69 退场重签，161 类型；1.18.0 / 175 / `d52b85b61bfc505f` 与更早为史料）；13 个提升组合壳的契约以 `pyside-orbit` 冻结面 `orbit-api-0.3.0.json` 为准。
 
 ```python
 import sys
@@ -30,7 +30,7 @@ engine.load("main.qml")    # QML 里: import Nova.Controls
 
 | 能力 | 说明 |
 |---|---|
-| **147 个导出类型** | Controls 93 · Behaviors 13 · Services 16 · Design 4 · **Composite.LayoutShell 21**（15 GA + 3 AI 智能组合根 + 1 意图轨道呈现层 + 1 应用孵化器工作台 + 1 智能报表工作台），全部登记 a11y 契约 |
+| **161 个导出类型** | Controls 116 · Behaviors 13 · Services 16 · Design 4 · **Composite.LayoutShell 12**（10 布局原语 + 2 应用扩展面板），全部登记 a11y 契约；13 个提升组合壳（Desktop / Chat / AIReport …）已迁 `pyside-orbit` |
 | **21 个组合根容器** | 主导航 4 / 多栏工作台 3 / 浮层容器 2 / 独立页壳 2 / 多端根壳 3 / AI 对话主窗口 1 / **AI 智能组合根 3**（NovaAgent · NovaDE · NovaCopilot）/ **意图轨道呈现层 1**（NovaOrbit）/ **应用孵化器工作台 1**（NovaIncubator · 收官件），九类 21/21 封版 |
 | **组合态一致性契约** | CC-1~CC-8 入宪（组合宪法 1.0.0 第 9 章）；一律 `property alias` 槽位、只 emit 不自写宿主状态 |
 | **六维天花板 21/21** | CARF-R 全量销号：63 张三态装配图 + `audit_ceiling.py` 21/21 PASS + 极端非法入参稳态几何 + RTL / reducedMotion |
@@ -43,8 +43,8 @@ engine.load("main.qml")    # QML 里: import Nova.Controls
 
 ## 文档导航
 
-- **[组件分类与架构分层实用指南](prescript/GUIDE_CLASSIFICATION.md)** —— 五模块 146 类型 / 五层概念体系映射 / 20 组合根九类台账 / 按场景选型速查
-- **[基础组件域分类与依赖纪律实用指南](prescript/GUIDE_COMPONENT_DOMAINS.md)** —— Controls 七域 91 + Behaviors 三域 13 = 104 基础类型十域台账 / 单向依赖机检守护 / 概念域 ≠ 模块 URI
+- **[组件分类与架构分层实用指南](prescript/GUIDE_CLASSIFICATION.md)** —— 五模块 161 类型 / 五层概念体系映射 / 布局壳九类台账 / 按场景选型速查
+- **[基础组件域分类与依赖纪律实用指南](prescript/GUIDE_COMPONENT_DOMAINS.md)** —— Controls 七域 116 + Behaviors 三域 13 = 129 基础类型十域台账 / 单向依赖机检守护 / 概念域 ≠ 模块 URI
 - **[Quasar 工程化理念对齐与架构演进实用指南](prescript/GUIDE_QUASAR_ALIGNMENT.md)** —— 四大理念 × 1.2.0 逐项对齐 / 命令式服务 `show()` 真实用法速查 / 设计令牌与槽位范式正确引用 / v2.0 已立项（见下条 §5.1）
 - **[v2.0 物理重构立项书 · 双轨兼容规范](prescript/SPEC_V2_COMPAT.md)** —— RFC + Qt 七形态实测 / **M1 就绪态（零物理视图）** / 宪法第 9·13 章合规论证 / M1~M4 分批迁移路线图 / 兼容层 C1~C5 机检
 - **[企业级旗舰封版徽标规范](prescript/GUIDE_BRAND_MARK.md)** —— 双轨制：克制矢量派（库标 / 站点 / README）+ 鎏金纪念版（宣传封面）；三枚徽标预览 + 升版 SOP（徽标刻当前包版本，每次升版含 patch 同步修正 SVG 版本号）
@@ -61,7 +61,7 @@ engine.load("main.qml")    # QML 里: import Nova.Controls
 ## 一分钟跑通画廊
 
 ```bash
-pip install pyside-nova==1.3.0
+pip install pyside-nova==1.19.0
 # 克隆仓库后：
 python examples/gallery_launch.py    # 24 页组件画廊（明暗主题 / 断点 / i18n / RTL）
 ```

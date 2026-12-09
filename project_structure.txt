@@ -1,3 +1,5 @@
+[快照说明] 本文件为 2026-11 时点的目录树快照，不随版本自动更新；现行权威清单请读 docs/COMPONENT_LIST.md（生成物）与 api/nova-api-1.19.0.json（冻结面）。
+
 ﻿pyside-nova/
 ├─ api/
 |   ├─ component-domains-1.10.0.json

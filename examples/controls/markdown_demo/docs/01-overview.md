@@ -32,7 +32,7 @@ init_nova(engine)
 engine.load("main.qml")
 ```
 
-> 全库唯一依赖仍是 `PySide6>=6.8`。渲染内核是 Qt 自带的 `Text.MarkdownText`（md4c），
+> 全库唯一依赖仍是 `PySide6>=6.12.0`。渲染内核是 Qt 自带的 `Text.MarkdownText`（md4c），
 > 没有 `markdown-it-py`、没有 `Pygments`、没有 WebEngine，也没有任何 Python 解析器。
 
 ## 能力矩阵
