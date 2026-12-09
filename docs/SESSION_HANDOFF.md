@@ -4,6 +4,10 @@
 > `PROMPT.md`，新会话粘贴 PROMPT.md 即可 100% 恢复上下文。
 >
 
+> **🆕 更新于 2026-12-09 19:4x · T72 · 开发环境升级 PySide6 6.12.1（地板不变）+ 投影重生成（伙伴「修正PySide6最新版是6.12.1开发升级到最新版？」；下方 T71 及更早为史料、逐字不回改）**
+>
+> **① 环境**：`pyside6_nova` 升至 **PySide6 6.12.1 / Qt 6.12.1**（6.12 LTS 首个 patch，12-01，500+ 修复 + 安全补丁、无新特性）；`pip check` 无破损、9 个 Qt 模块全可导入。**地板 `PySide6>=6.12.0` 不动** —— 最低兼容线已覆盖 6.12.1，抬到 `>=6.12.1` 会无理由排除 6.12.0 用户。**② 实测**：P0 八条 QtQmlFeatures 合同测试 **8/8 PASS**（六条硬事实未漂移）· orbit 234 passed / 58 项 / cart 6/6 / 原型 9/9 · 本仓 `check_api_freeze` 161 类型 `e3806f07d68ef65d` 零漂移、38 passed、`audit_v2_compat` 五检 PASS、`mkdocs --strict` rc=0。**③ 文档**：两仓新增 `docs/QT_COMPATIBILITY.md`（验证矩阵唯一事实源）、README 中英加口径注、本仓 nav 挂页；`gen_apidocs` 与 `gen_prompt` 重跑（顺带修掉 T71 段进快照后 PROMPT.md 投影过期）。**④ 史料**：所有 `6.12.0` 实测记录（SPEC_V2_COMPAT / CHANGELOG T70 / resources_rc.py / 本快照深处「环境约定」行）逐字不回改，由本段覆盖为现行。**⑤ 坑位 96**：pip 升级遇 `~` 残留会删 `PySide6/__init__.py` → `DLL load failed`，须 `--force-reinstall --no-deps PySide6_Essentials==6.12.1`。**零**升版 / tag / PyPI。
+
 > **🆕 更新于 2026-12-09 18:5x · T71 · orbit 版本门禁放宽并推送（伙伴「先 push 到 pyside_orbit，gate 放宽到 major.minor」；下方 T70 及更早为史料、逐字不回改）**
 >
 > **① 现状**：T70 成果已在 `origin/main` = `50aef30`（会话间已提交推送），工作树干净；本次只新增 gate 放宽一项。**② 实现**：`gen_api_freeze.py` 新增唯一派生点 `api_version_of()` / `api_minor()`（与 nova T69 同实现），`_about()` 改走前者；`check_all.py` 判据 `pkg == apiVersion` → `api_minor(pkg) == api_minor(api)`，项名改「版本对齐（major.minor）」；新增 `tests/test_api_freeze_version_gate.py` **5 条**（含反向锁「不得改回全等 / 不得删成空校验」）。**③ 不放宽成空校验**：「冻结面一致」仍逐字比对磁盘 json 与现场 build。**④ 发版指引**：发 patch 前重跑生成器（仅更新产物 `packageVersion`），升 minor 才重签。**⑤ 复核**：`gen_api_freeze --check` PASS（`644cf64d96dfb13b` / 15 类型零漂移）· `check_all` 58/58 · pytest 229 → 234 passed · ruff 净。**⑥ 发布**：commit `038cff2` 已 push（`50aef30..038cff2 main -> main`）；remote 校正为小写 `pyside-orbit.git`。**零**升版 / tag / PyPI，`__about__` 仍 0.3.0；本仓（nova）本次零改动。

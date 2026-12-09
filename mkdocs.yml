@@ -87,6 +87,7 @@ markdown_extensions:
 
 nav:
   - 首页: index.md
+  - PySide6 版本验证矩阵: QT_COMPATIBILITY.md
   - 画廊预览: GALLERY.md
   - 布局壳（12 项：10 原语 + 2 应用扩展）:
       - 总览: components/index.md

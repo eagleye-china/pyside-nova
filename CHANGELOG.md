@@ -4,6 +4,33 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 > **📌 现行版本：1.19.0**（API 1.19.0 · 161 公共类型 · 冻结指纹 `e3806f07d68ef65d`）—— 1.19.0 是 **CSA 明示的破坏性退场清理**（14 个 orbit 转发展开件删除，按 minor 发布并登记已知破坏面）；commit / push / tag / PyPI 仍由 CSA 执行。
+## [Unreleased] — 12-09 19:4x · 开发环境升级 PySide6 6.12.1（地板不变）
+
+> 伙伴「修正PySide6最新版是6.12.1开发升级到最新版？」→ 选定「升环境·地板不动」。
+> 6.12.1 为 Qt 6.12 LTS 首个 patch（2026-12-01，500+ 修复 + 安全补丁，**无新特性**）。
+
+### 🔧 Changed
+- **本机 `pyside6_nova` 环境**：PySide6 / Addons / Essentials / shiboken6 **6.12.0 → 6.12.1**，
+  Pdf / WebEngine `6.12.0.140 → 6.12.1.140`，Qt `6.12.1`；`pip check` 无破损、9 个 Qt 模块全部可导入。
+- **地板 `PySide6>=6.12.0` 不动**：最低兼容线，6.12.1 天然满足；`QtQmlFeatures` 自 6.12.0 起提供，
+  抬到 `>=6.12.1` 会无理由排除 6.12.0 用户。详见新增 `docs/QT_COMPATIBILITY.md`。
+- 门面：README 中英各加一行「验证版本 6.12.1 / 地板仍 6.12.0」；`mkdocs.yml` nav 挂新页；
+  `docs/ai/pages/*` 由 `gen_apidocs` 重跑；`PROMPT.md` 由 `gen_prompt` 重生成
+  （顺带修掉 T71 段进快照后未重生成造成的投影过期）。
+- **史料性 `6.12.0` 逐字不回改**：`SPEC_V2_COMPAT.md` 实测标题、CHANGELOG 的 T70 段与
+  「Verified（Qt 6.12.0 关键坑位沉淀）」、`resources_rc.py` 的 RCC 注释、快照深处「环境约定」行。
+
+### ✅ 6.12.1 实测复核
+- `check_api_freeze` **PASS**（161 类型 / `e3806f07d68ef65d` 零漂移）· 定向 pytest **38 passed** ·
+  `audit_v2_compat` **五检 PASS**（AI 包 `5f80fbe4c951ae83` 零污染）· `mkdocs build --strict` **rc=0**。
+- 本仓零 QML / 零冻结面 / 零版本改动（`__about__` 仍 `1.19.0`）。
+
+### ⚠️ 坑位 96（升级实录）
+`pip install -U PySide6==6.12.1` 在带 `~yside6_essentials-*.dist-info` 残留的环境里，
+卸载元包 6.12.0 会删掉 `PySide6/__init__.py`，而 pip 判定 Essentials 已满足便不重装 →
+`import PySide6.QtCore` 报 `DLL load failed`。修法：`pip install --force-reinstall --no-deps PySide6_Essentials==6.12.1`，
+并把 `~` 残留目录改名归档（不删除）。
+
 ## [Unreleased] — 12-09 17:1x · 文档残影排查 + 依赖地板校准（1.19.0 发布后工作树，不改冻结面）
 
 > 1.19.0 发布后，对「已退场的 14 件」做了一次全库残影排查：凡现行文档仍把已删类型描述成「仍在本库导出 / 可 import / 只余 13 个转发壳」的，一律修净；史料（CHANGELOG 旧条目、SESSION_HANDOFF 旧段、`api/nova-api-1.18.0.json` 及更早、迁移指引页）逐字保留。

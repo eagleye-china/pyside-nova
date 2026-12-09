@@ -36,6 +36,8 @@
 | **公共 QML 类型** | **161** —— Controls 116 · Behaviors 13 · Services 16 · Design 4 · Composite.LayoutShell **12** |
 | **API 冻结** | 161 类型 · 指纹 `e3806f07d68ef65d`（1.19.0 T69 退场重签；1.18.0 / 175 / `d52b85b61bfc505f`（T68 按缩进定层重签）及更早为史料，零回改） |
 | **运行环境** | Python ≥ 3.10 · PySide6 ≥ 6.12.0 · Windows / macOS / Linux |
+
+> 开发与 CI 验证版本：**PySide6 6.12.1**（6.12 LTS 首个 patch）；最低兼容地板仍为 `PySide6>=6.12.0`。详见 [版本验证矩阵](docs/QT_COMPATIBILITY.md)。
 | **质量门禁** | 静态 3/3 PASS · qmllint 0 error · 天花板机检 **10/10** 实例化 + **30/30** 极端非法入参 + RTL **10/10**（10 个 Quasar 布局原语；2 个应用扩展面板由 `test_appext9` 守）· 全库 pytest 分片运行（实收 **679** 例） |
 
 - **旗舰四性**：鲁棒性 Robustness · 健壮性 Solidity · 艺术性 Aesthetics · 前置预判性 Prescience

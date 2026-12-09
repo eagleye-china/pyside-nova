@@ -38,6 +38,8 @@ stable, industrial-grade interfaces.
 | **Public QML types** | **161** — Controls 116 · Behaviors 13 · Services 16 · Design 4 · Composite.LayoutShell **12** |
 | **API freeze** | 161 types · fingerprint `e3806f07d68ef65d` (1.19.0 T69 retirement re-sign; 1.18.0 / 175 / `d52b85b61bfc505f` — T68 indent-tiered re-sign — and all earlier versions retained as history, never rewritten) |
 | **Runtime** | Python ≥ 3.10 · PySide6 ≥ 6.12.0 · Windows / macOS / Linux |
+
+> Verified on **PySide6 6.12.1** (Qt 6.12 LTS first patch); the runtime floor remains `PySide6>=6.12.0`. See [the verification matrix](docs/QT_COMPATIBILITY.md).
 | **Quality gates** | static 3/3 PASS · qmllint 0 error · ceiling audit **10/10** instantiation + **30/30** illegal-input + RTL **10/10** (the 10 Quasar layout primitives; the 2 App-Extension panels are covered by `test_appext9`) · full-library pytest sharded (679 cases collected, see §"Engineering & release gates") |
 
 - **Flagship Standard**: Robustness · Solidity · Aesthetics · Prescience
