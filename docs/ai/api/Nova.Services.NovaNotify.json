@@ -262,14 +262,6 @@
   {
    "name": "_watchWindow",
    "params": ""
-  },
-  {
-   "name": "onWidthChanged",
-   "params": ""
-  },
-  {
-   "name": "onHeightChanged",
-   "params": ""
   }
  ]
 }

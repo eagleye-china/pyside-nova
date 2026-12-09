@@ -211,54 +211,6 @@
    "default": ": vertical",
    "doc": null,
    "line": 64
-  },
-  {
-   "name": "st",
-   "type": "var",
-   "readonly": true,
-   "default": ": root._steps[index]",
-   "doc": null,
-   "line": 237
-  },
-  {
-   "name": "active",
-   "type": "bool",
-   "readonly": true,
-   "default": ": index === root.currentIndex",
-   "doc": null,
-   "line": 238
-  },
-  {
-   "name": "dotC",
-   "type": "color",
-   "readonly": true,
-   "default": ": {",
-   "doc": null,
-   "line": 241
-  },
-  {
-   "name": "icon",
-   "type": "string",
-   "readonly": true,
-   "default": ": {",
-   "doc": null,
-   "line": 249
-  },
-  {
-   "name": "usePrefix",
-   "type": "bool",
-   "readonly": true,
-   "default": ": icon === \"\"",
-   "doc": null,
-   "line": 256
-  },
-  {
-   "name": "navOk",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root.headerNav && st.headerNav",
-   "doc": null,
-   "line": 258
   }
  ],
  "signals": [
@@ -323,18 +275,6 @@
   {
    "name": "_qcolor",
    "params": "s"
-  },
-  {
-   "name": "headRowX",
-   "params": "i, w"
-  },
-  {
-   "name": "headStackY",
-   "params": "i"
-  },
-  {
-   "name": "_anchorNav",
-   "params": ""
   }
  ]
 }

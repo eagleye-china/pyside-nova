@@ -1,16 +1,16 @@
 # scripts/audit_ceiling.py
-# 组合根容器天花板机检（CARF-R / CC-7）：21 项静态契约扫描 + 字面量实例化 + 极端非法入参稳态几何
-"""21/21 天花板逐项销号的机检入口。
+# 组合根容器天花板机检（CARF-R / CC-7）：10 项静态契约扫描 + 字面量实例化 + 极端非法入参稳态几何
+"""10/10（本库侧）天花板逐项销号的机检入口。
 
 法源：母法卷首 CARF 宣言 · 组合宪法 1.0.0 第 9 章 CC-1~CC-8
       · docs/prescript/AUDIT_CEILING.md（逐项销号台账）
 
 覆盖：
   1. 静态机检表：组合上下文 / 单一分隔源 / 主色系 / 动效令牌 / RTL / 恒定锚链 / 槽位宿主
-  2. 无头实例化：21 组合组件字面量 + 21 独立 showcase + Gallery = 43/43
+  2. 无头实例化：10 组件字面量 + 10 原语 demo + Gallery = 21/21（T69 后 13 个提升壳归 orbit）
   3. 极端非法入参：每项注入全部数值属性的 -999 / 999999 / undefined 三组，
      等待 Behavior 收敛后遍历对象树，确认稳态几何非负且有限
-  4. RTL 21/21 实例化（NovaI18n.setLocale("ar")）
+  4. RTL 10/10 实例化（NovaI18n.setLocale("ar")）
   5. reducedMotion：NovaMotion.duration(300) 300 → 0
   6. 文档相对链接断链扫描
 
@@ -39,14 +39,19 @@ ROOT = Path(__file__).resolve().parent.parent
 QMLDIR = ROOT / "src" / "pyside_nova" / "qml" / "Nova" / "Composite" / "LayoutShell"
 EXAMPLES = ROOT / "examples" / "layout_shell"
 
-
 def _qml_files() -> dict:
-    """从 qmldir 解析 {类型名: 真实路径}；1.2.0 起组合根按九类物理子目录归档。"""
+    """从 qmldir 解析 {类型名: 真实路径}；1.2.0 起组合根按九类物理子目录归档。
+
+    T69（1.19.0）：13 个转发壳已删，本模块只余 10 原语 + 2 App Extensions，
+    表内每一项都有真实物理文件；13 个提升壳的同类机检在 pyside-orbit 侧。
+    """
     out = {}
     for ln in (QMLDIR / "qmldir").read_text(encoding="utf-8").splitlines():
         parts = ln.strip().split()
-        if len(parts) >= 3 and parts[1].startswith("1."):
-            out[parts[0]] = QMLDIR / parts[2]
+        if len(parts) < 3 or not parts[1].startswith("1."):
+            continue
+        path = QMLDIR / parts[2]
+        out[parts[0]] = path
     return out
 
 
@@ -65,22 +70,20 @@ def _latest_freeze(root: Path = ROOT) -> Path:
 
 API = _latest_freeze()
 
+# 天花板契约（CC-1 组合上下文 / NovaMotion 动效 / LayoutMirroring RTL）只适用于 10 个
+# Quasar Layout 对标原语。13 个提升组合壳的实现与机检在 pyside-orbit；NovaWindow /
+# NovaMediaPlayer 是 App Extensions 面板，契约由 test_appext9.py 与 appext9 demo 守。
 NAMES = [
-    "NovaChat", "NovaDesktop", "NovaMobile", "NovaFlexLayout",
-    "NovaSidebar", "NovaTopNavigation", "NovaDualSide",
-    "NovaTabShell", "NovaThreeColumn", "NovaCompare", "NovaCardGrid",
-    "NovaModal", "NovaDrawerPanel", "NovaSetupWizard", "NovaBlankPage",
-    "NovaAgent", "NovaDE", "NovaCopilot", "NovaOrbit", "NovaIncubator",
-    "NovaAIReport",  # 1.5.0 additive 第 21 组合根（智能报表工作台）
-    "NovaKiosk",     # 1.15.0 additive 第 22 组合根（通用 Kiosk 一体机壳）
-    "NovaSmart",     # 1.16.0 封版第 23 组合根（卓越智慧工厂认知底座舞台壳 · 零具体 HMI 信息）
+    "NovaSidebar", "NovaTopNavigation", "NovaDualSide", "NovaTabShell",
+    "NovaThreeColumn", "NovaCompare", "NovaCardGrid", "NovaModal",
+    "NovaDrawerPanel", "NovaBlankPage",
 ]
+
+# T56 跨库迁移（2026-12-09）：13 组合壳的实现 + 11 个专属 demo 迁入 pyside-orbit。
+# T69（1.19.0）：nova 侧转发壳已删，本库只保 10 个原语 demo；13 个提升壳的机检由 orbit 门禁守。
 EXAMPLE_DIRS = [
-    "chat", "desktop", "mobile", "flex_layout", "sidebar", "top_navigation",
-    "dual_side", "tab_shell", "three_column", "compare", "card_grid",
-    "modal", "drawer_panel", "setup_wizard", "blank_page",
-    "agent", "de", "copilot", "orbit", "incubator",
-    "ai_report",
+    "sidebar", "top_navigation", "dual_side", "tab_shell", "three_column",
+    "compare", "card_grid", "modal", "drawer_panel", "blank_page",
 ]
 
 _PROBE = b"""
@@ -111,7 +114,11 @@ def _strip_comments(src: str) -> str:
     全量扫描真实 QML 文本，检测强度不降低（真实占位文案依旧会被判 FAIL）。
     """
     src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
-    return re.sub(r"(?m)^[ \t]*//.*$", "", src)
+    src = re.sub(r"(?m)^[ \t]*//.*$", "", src)
+    # 行尾注释同样要剥（T56 由迁移暴露的存量缺陷：原正则只认行首，`代码  // 说明`
+    # 形式的行尾注释被当成可见文案扫描，NovaSmart 的「能力域占位，默认空」遭误判）。
+    # 只认「空白 + //」，因此 `https://` 之类协议串与前缀紧邻的 // 不受影响。
+    return re.sub(r"[ \t]//[^\n]*", "", src)
 
 
 def static_audit() -> list[dict]:
@@ -200,7 +207,7 @@ def dynamic_audit(engine) -> dict:
     failures = []
     _injected = None  # 坑位 77：setContextProperty 注入需保留 Python 强引用至机检结束
 
-    # ① 21 组件字面量实例化
+    # ① 10 原语字面量实例化（T69 起 13 个提升壳只在 pyside-orbit 侧实例化）
     for name in NAMES:
         try:
             _create(engine, f"import QtQuick\nimport Nova.Composite.LayoutShell 1.0\n{name} {{ width: 1024; height: 720 }}")
@@ -208,7 +215,7 @@ def dynamic_audit(engine) -> dict:
         except Exception as exc:  # noqa: BLE001
             failures.append(f"instantiate {name}: {exc}")
 
-    # ② 21 独立 showcase + Gallery
+    # ② 10 个原语 demo + Gallery（11 个提升 demo 已归 orbit）
     for d in EXAMPLE_DIRS:
         try:
             if d == "ai_report":
@@ -246,7 +253,7 @@ def dynamic_audit(engine) -> dict:
                 failures.append(f"illegal {name} {bad}: {exc}")
         result["illegal"][name] = cases
 
-    # ④ RTL 21/21
+    # ④ RTL 10/10
     probe_comp = QQmlComponent(engine)
     probe_comp.setData(_PROBE, QUrl("qrc:/ceiling-probe.qml"))
     probe = probe_comp.create()
@@ -305,11 +312,11 @@ def main() -> int:
     init_nova(engine)
 
     print("=" * 78)
-    print("pyside-nova · 21/21 天花板机检（CARF-R / CC-7）")
+    print(f"pyside-nova · {len(NAMES)}/{len(NAMES)} 天花板机检（CARF-R / CC-7）")
     print("=" * 78)
 
     rows = static_audit()
-    print("\n[1] 静态机检表（21 项 CC 契约信号）")
+    print(f"\n[1] 静态机检表（{len(NAMES)} 项 CC 契约信号）")
     print(f"{'组件':<20}{'CC-1':<6}{'动效':<6}{'RTL':<5}{'锚链三元':<9}{'撞色':<6}{'硬编码':<7}{'低实心':<8}{'Behavior':<10}{'槽位':<5}")
     static_fail = []
     for r in rows:
@@ -343,7 +350,7 @@ def main() -> int:
     if failures:
         print(f"结论：FAIL · {len(failures)} 项待销号")
         return 1
-    print("结论：PASS · 21/21 六维天花板机检全绿（CARF-R 销号条件达成）")
+    print(f"结论：PASS · {len(NAMES)}/{len(NAMES)} 六维天花板机检全绿（CARF-R 销号条件达成）")
     return 0
 
 

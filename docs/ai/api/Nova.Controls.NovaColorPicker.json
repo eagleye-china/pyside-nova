@@ -173,10 +173,6 @@
    "params": "r, g, b"
   },
   {
-   "name": "h2",
-   "params": "v"
-  },
-  {
    "name": "_hsv2rgb",
    "params": "h, s, v"
   },
@@ -207,18 +203,6 @@
   {
    "name": "currentHex",
    "params": ""
-  },
-  {
-   "name": "on_HueChanged",
-   "params": ""
-  },
-  {
-   "name": "apply",
-   "params": "m"
-  },
-  {
-   "name": "apply",
-   "params": "m"
   }
  ]
 }

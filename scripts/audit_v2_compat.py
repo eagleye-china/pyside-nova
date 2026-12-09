@@ -23,6 +23,7 @@ CSA 2026-11-26 10:44 指令「Controls 下新建的 Foundation 去掉」后，M1
 from __future__ import annotations
 
 import json
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -90,7 +91,8 @@ def main() -> int:
             if key not in frozen:
                 errs.append(f"C1 冻结面出现新导出类型（被改）：{key}")
                 continue
-            expect = f"Nova/{layer}/{file}"
+            # T60：与 gen_api_freeze 同口径规范化（qmldir 里可能是 ../X.qml）
+            expect = f"Nova/{posixpath.normpath(f'{layer}/{file}')}"
             if expect != frozen[key]["file"]:
                 errs.append(f"C1 {key} 物理路径与冻结清单不符：{expect} ≠ {frozen[key]['file']}")
             if not (qd.parent / file).exists():

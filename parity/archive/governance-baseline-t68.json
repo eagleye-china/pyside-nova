@@ -1,0 +1,66 @@
+{
+  "schema": "nova-governance-baseline/1",
+  "task": "T44 / S4 治理链产品化（T68 重锚）",
+  "recorded_at": "2026-12-09T15:30:30+08:00",
+  "metrics": {
+    "name_coverage": 0.565271,
+    "usage_covered": 459,
+    "behavior_frozen_global": 0.058824,
+    "behavior_frozen_applicable": 1.0,
+    "behavior_explainability": 1.0,
+    "behavior_frozen_count": 6,
+    "test_frozen": 0.024945,
+    "p0_test_frozen": 0.080357,
+    "d1_explainability": 1.0,
+    "matrix_aligned": 45,
+    "matrix_mapped": 939,
+    "matrix_na": 237,
+    "zero_orphan_rate": 1.0,
+    "d1_semantic_equivalent": 115,
+    "d1_framework_exempt": 41,
+    "matrix_gap": 820,
+    "d1_true_gap": 109,
+    "behavior_no_render_target": 90,
+    "usage_true_gap_candidate": 14
+  },
+  "sets": {
+    "behavior_frozen_members": [
+      "borderlessMode",
+      "filledMode",
+      "loadingState",
+      "outlinedMode",
+      "squareBorders",
+      "standoutMode"
+    ]
+  },
+  "freeze": {
+    "version": "1.18.0",
+    "types": 175,
+    "fingerprint": "d52b85b61bfc505f"
+  },
+  "signatures": {
+    "usage_matrix": "30b31ffc3f8b0304572f3505311f1d555894089cd760db836ced9a44b549c1bc",
+    "matrix": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
+    "behavior_matrix": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+    "d1_adjudication": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+    "usage_gaps": "0079773cd11048a93cf650c89e74b89618238073c2d6ecef2b85f86410dd0daf",
+    "breadth": "8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d"
+  },
+  "signature": "b52d88f12964d115946a9ff4a312ef4945952d2226e002f8607d890e4b379bad",
+  "note": "棘轮基线本体：首轮 --apply 由现盘首轮现读值固化，此后不回改。口径变更须 CSA 明示 + calibration 注记，以独立议题更新；禁止为凑绿而改方向 / 删指标 / 改基线。",
+  "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 / T44 / T47 / T49 / T84 / T60 共 9 份历史基线，史料不回改。",
+  "calibration": {
+    "id": "T68-surface-indent-tier-reseal",
+    "authorized_by": "CSA 2026-12-09「nova 也按缩进定层重签，跟 orbit 统一」（工程重锚属重签内在闭环；对外升版发布与「封版」声明继续挂账）",
+    "supersedes": "parity/archive/governance-baseline-t60.json（史料不回改）",
+    "reason": "冻结面扫描口径由「行级正则」改为「缩进定层」：QML 里 `delegate: Item { readonly property bool on: ... }` 与内联组件 `component OptBtn: Item` 的声明，行级看与组件根属性同形，曾被一并收进冻结面。**只有缩进等于本文件成员最小缩进的行才算组件级成员**，注释先逐行剥掉（跨行 re.sub 会拼行、把最小缩进拉到 0 而静默滤空）。本次削掉 42 类型 / 150 条签名，全部为委托 / 内联组件作用域的伪公开成员（NovaDataGrid 19 项委托属性 + 8 个 onXxxChanged 回调名、NovaTree 18 项节点属性、NovaBtnToggle 的 ro on:bool 等）；**真公共面无一条被删** —— 13 个 @orbit-forward 转发壳与 pyside-orbit 0.3.0 冻结面（已按同一口径重签）逐成员零差异。",
+    "changes": {
+      "freeze.fingerprint": "69e5852d6dbe358e → d52b85b61bfc505f",
+      "freeze.types": "175 → 175（不变）",
+      "signatures.usage_matrix": "7f54c230e1ccea3d… → 30b31ffc3f8b0304…",
+      "signatures.usage_gaps": "470cb728612f1f16… → 0079773cd11048a9…",
+      "metrics": "19 项指标现读与 T60 基线逐项一致（零倒退，不因重锚放宽水位）"
+    },
+    "verified_by": "scripts/check_api_freeze.py（新增「缩进定层来源核验」判据：冻结面 vs 根层重扫逐成员全等） · tests/test_t68_surface_tiers.py（12 项） · tests/test_t58_migration.py::test_member_sets_match_orbit_impl · check_a11y 175/175 · gen_usage_matrix/gen_usage_gaps --check PASS"
+  }
+}

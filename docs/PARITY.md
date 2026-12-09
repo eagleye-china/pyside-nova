@@ -981,8 +981,9 @@ pyside-nova 将企业级桌面布局范式**预先沉淀为 15 个可复用公�
 0.21.0 缩写全称化——`NovaTopNav` → `NovaTopNavigation`（旗舰公共 API 自解释优先于字数精简）。
 
 **验收口径**：15 项全部进 `Nova.Composite.LayoutShell` qmldir（宪法 0.6.0 专属模块，非黑户）、
-全部 a11y decorative 登记、独立 Gallery（`examples/gallery/layout_shells.qml`，15 页逐项调参）、
-15 目录独立演示（`examples/layout_shell/*/main.qml`，含 `chat/`）、21 项专项测试（实例化/槽/主题/边界）；
+全部 a11y decorative 登记、独立 Gallery（T57 后：本库 `examples/gallery/layout_shells.qml` 10 个布局原语页 +
+`pyside-orbit/examples/gallery/layout_shells.qml` 13 个提升组合壳页，逐页调参）、
+11 目录独立演示（T56 迁 `pyside-orbit/examples/layout_shell/*/main.qml`）、23 项专项测试（实例化/槽/主题/边界）；
 整批单次重签 API 冻结（138→139，0.6.0 全称化后再签得新指纹），
 包版本 1.0.0rc1 → 1.0.0 正式。
 静态三门禁 3/3 PASS；既有 test_perf / test_a11y 的 Windows GC 崩溃与

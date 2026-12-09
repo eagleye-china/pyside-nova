@@ -1,5 +1,8 @@
 # pyside-nova 组合根二维分层台账（通用布局原语 / 产品级组合根）
 
+> **T69 校准（2026-12-09 · pyside-nova 1.19.0）**：13 个产品级组合根（SetupWizard / Desktop / Mobile / FlexLayout / Chat / Agent / DE / Copilot / AIReport / Orbit / Incubator / Kiosk / Smart）的实现与 nova 侧转发壳均已退场，唯一实现在 `pyside-orbit` 的 `Nova.Orbit`。
+> 本台账现行范围收缩为**本库 12 项**（10 布局原语 + `NovaWindow` / `NovaMediaPlayer`）；下方「21 组合根 / 147 类型 / `9966483dda5a53c4`」段落为 1.11.0 时点史料，逐字不改。
+
 > **文档性质**：本库**现行**实用文档（非史料、非方案稿）· `Nova.Composite.LayoutShell` 21 个组合根的**二维分层唯一查阅入口**
 > **适用版本**：**1.11.0（本地完成，待 CSA 发布）** · `api/nova-api-1.11.0.json` · **147 导出类型** · **21 组合根** · 内容指纹 **`9966483dda5a53c4`**
 > **立项**：**T29 · 2026-11-28 · CSA「先 A 后 B」**；本页为 **A 阶段**交付物（文档层台账），B 阶段物理迁移见 [`SPEC_T29_LAYOUTSHELL_SPLIT.md`](SPEC_T29_LAYOUTSHELL_SPLIT.md)

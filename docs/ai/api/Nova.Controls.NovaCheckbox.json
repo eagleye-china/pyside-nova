@@ -269,22 +269,6 @@
    "line": 76
   },
   {
-   "name": "chk",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root.checked",
-   "doc": null,
-   "line": 78
-  },
-  {
-   "name": "ind",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root.indeterminate",
-   "doc": null,
-   "line": 79
-  },
-  {
    "name": "_borderBox",
    "type": "color",
    "readonly": true,
@@ -328,10 +312,6 @@
   }
  ],
  "methods": [
-  {
-   "name": "onModelValueChanged",
-   "params": ""
-  },
   {
    "name": "toggle",
    "params": ""

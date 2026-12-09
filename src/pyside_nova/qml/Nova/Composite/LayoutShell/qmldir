@@ -10,6 +10,16 @@
 # 模块 URI 恒为 Nova.Composite.LayoutShell，21 个类型名与公共成员签名零变化。
 # 上方「不再落物理子目录 / 物理层回归平铺」等为 1.2.0 史料注释，按「史料不圆场」保留。
 # 二维分层台账见 docs/prescript/GUIDE_LAYOUTSHELL_TAXONOMY.md；法源见 SPEC_T29_LAYOUTSHELL_SPLIT.md。
+# ── T60 现行校准（2026-12-09）──────────────────────────────────────
+# ① NovaWindow / NovaMediaPlayer 物理上移 Composite/ 父目录（与 10 原语同层），
+#    本 qmldir 以 ../ 转发；模块 URI / 类型名 / 公共成员零变化。
+# ② 本目录现存 13 个 .qml 全部是 `@orbit-forward` 薄转发壳（实现在 pyside-orbit
+#    Nova.Orbit → LayoutShell/），仅作老 import 兼容；计划于 pyside-nova 2.0 移除。
+# ── T69 现行校准（2026-12-09 · pyside-nova 1.19.0）──────────────────
+# 13 个 @orbit-forward 薄转发壳已删除（实现早在 pyside-orbit · 模块 Nova.Orbit）；
+# 老 import `Nova.Composite.LayoutShell` 下的这 13 个类型名不再提供 —— 改用
+# `import Nova.Orbit 1.0`。本模块现只余 10 个 Quasar Layout 对标原语 +
+# NovaWindow / NovaMediaPlayer（App Extensions），共 12 项。
 module Nova.Composite.LayoutShell
 
 # 主导航（4） · 文档层分类 Navigation/
@@ -28,44 +38,18 @@ NovaModal 1.0 ../NovaModal.qml
 NovaDrawerPanel 1.0 ../NovaDrawerPanel.qml
 
 # 独立页壳（2） · 文档层分类 Page/
-NovaSetupWizard 1.0 NovaSetupWizard.qml
 NovaBlankPage 1.0 ../NovaBlankPage.qml
 
-# 多端根壳（3） · 文档层分类 Carrier/
-NovaDesktop 1.0 NovaDesktop.qml
-NovaMobile 1.0 NovaMobile.qml
-NovaFlexLayout 1.0 NovaFlexLayout.qml
-
-# AI 对话主窗口（1） · 文档层分类 Chat/
-NovaChat 1.0 NovaChat.qml
-
-# AI 智能组合根（3） · 文档层分类 Intelligence/
-NovaAgent 1.0 NovaAgent.qml
-NovaDE 1.0 NovaDE.qml
-NovaCopilot 1.0 NovaCopilot.qml
-
-# 意图轨道呈现层（1） · 文档层分类 Orbit/
-NovaOrbit 1.0 NovaOrbit.qml
-
-# 应用孵化器工作台（1） · 文档层分类 Incubator/
-NovaIncubator 1.0 NovaIncubator.qml
-
-# 智能报表工作台（1） · 文档层分类 Intelligence/（AI 报表数据呈现，1.5.0 additive 第 21 组合根）
-NovaAIReport 1.0 NovaAIReport.qml
-
-# 通用 Kiosk 一体机壳（1） · 文档层分类 Intelligence/（1.15.0 additive 第 22 组合根）
-# 七槽 brand/roleBar/page/alarm/status/gate/overlay + 5 意图信号；只托管布局与意图，安全闸门/数据面/审计全由业务注入
-NovaKiosk 1.0 NovaKiosk.qml
-
-# 卓越智慧工厂 · 认知底座舞台壳（1） · 文档层分类 Intelligence/（1.16.0 封版第 23 组合根）
-# 七槽 brand/horizon/nav/stage/detail/status/gate + 6 意图信号；中性几何 + 只 emit 意图，零具体 HMI 信息；
-# 法源《智慧工厂：从自动化孤岛到自主运行》：六主线 / 五问 / 闭环五环 / L1–L5 成熟度 / 自主运行 / 可证伪·可降级·可审计；
-# 能力域、视图、指标、证据、状态、闸门判定全由业务槽位注入，壳不预设告警/角色/写操作/联锁/断连/工艺/行业语义。
-NovaSmart 1.0 NovaSmart.qml
+# ── 已迁出本模块的 13 组合壳（T69 · 1.19.0 退场）──────────────────
+# 本模块原按九类分节头（Carrier/Chat/Intelligence/Orbit/Incubator 等）分组导出这些类型，
+# 现全部迁出，实现与导出均由 pyside-orbit 的 Nova.Orbit 模块提供；旧→新全名对照与
+# 迁移写法见 docs/components/MIGRATED_TO_ORBIT.md。名单（逐字保留，便于检索）：
+#   NovaSetupWizard / NovaDesktop / NovaMobile / NovaFlexLayout / NovaChat / NovaAgent /
+#   NovaDE / NovaCopilot / NovaAIReport / NovaOrbit / NovaIncubator / NovaKiosk / NovaSmart
 
 # Quasar 官方应用扩展对标补齐（1.18.0 · 2 项 Composite 组合面板）────────────
 # NovaWindow（对标 QWindow）：EGLFS 单窗口约束下实现为内嵌伪窗口面板，非真多 Window；
 # NovaMediaPlayer（对标 QMediaPlayer）：统一播放控制层，复用 NovaVideo/NovaAudio 语义、只发意图不实例化解码实体。
 # 二者沿用组合壳「decorative + 只 emit 意图」惯例，与 23 组合根同模块 URI Nova.Composite.LayoutShell。
-NovaWindow 1.0 NovaWindow.qml
-NovaMediaPlayer 1.0 NovaMediaPlayer.qml
+NovaWindow 1.0 ../NovaWindow.qml
+NovaMediaPlayer 1.0 ../NovaMediaPlayer.qml

@@ -40,6 +40,11 @@ def package_version() -> str:
     raise AssertionError(f"{about} 缺 __version__")
 
 
+def api_version(version: str | None = None) -> str:
+    """包版本 → 冻结面 API 版本（``X.Y.0``）：patch 发布不重签（T69 口径）。"""
+    v = version or package_version()
+    return ".".join(v.split(".")[:2]) + ".0"
+
 def manifest_path(version: str | None = None) -> Path:
     """现行冻结清单路径；文件缺失即失败（不静默回落到旧清单）。"""
     v = version or package_version()

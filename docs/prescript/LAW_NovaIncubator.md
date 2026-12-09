@@ -125,7 +125,7 @@
 > 用户指令「完现应用孵化器功能」的兑现口径：**功能语义由成品级 Demo 真实注入并可视**，
 > 而非下沉为组件公共 API。壳保持零业务语义，符合宪法「无业务语义骨架」封版要求。
 
-| 功能 | 史料依据 | 组件层落点 | 成品级 Demo `examples/layout_shell/incubator/` |
+| 功能 | 史料依据 | 组件层落点 | 成品级 Demo `pyside-orbit/examples/layout_shell/incubator/`（T56 后现址） |
 |---|---|---|---|
 | 五套首发配方 R1~R5 | §5.2 | `recipeSlot` | `recipes` 五套可选中 / 切换，配方代号联动全局栏 |
 | 七区配方契约 | §5.1 / §8 | `recipeSlot` + `stageSlot` | `zones` 七区导航 + 七区契约表 |
@@ -776,7 +776,7 @@ ApplicationWindow {
 > **R 打磨实录（1.2.0 · 实测驱动、按需打磨 · 零公共面改动）**：首轮三态出图视觉复核暴露 2 处
 > **业务注入侧争位**——① 配方库 / 三重校验标题与壳身份装饰轻微重叠；② 证书栏默认
 > `certificateHeight: 160` 裁切了五件套第 5 件「升级路径」。按 CC-6 / CC-8 判定为注入内容避让问题，
-> **不改组件公共面、不动冻结指纹**，仅在 `examples/layout_shell/incubator/main.qml` 做
+> **不改组件公共面、不动冻结指纹**，仅在 `pyside-orbit/examples/layout_shell/incubator/main.qml`（T56 后现址）做
 > `topMargin: 40` / `topMargin: 36` / `certificateHeight: 190` 三处避让后重出图 PASS。
 > 组件侧零 `_` 私有 PATCH、零新增公共属性、零指纹漂移——如实登记，不硬造修改。
 

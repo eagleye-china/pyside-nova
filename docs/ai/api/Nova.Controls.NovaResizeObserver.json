@@ -53,14 +53,6 @@
  ],
  "methods": [
   {
-   "name": "onWidthChanged",
-   "params": ""
-  },
-  {
-   "name": "onHeightChanged",
-   "params": ""
-  },
-  {
    "name": "_check",
    "params": ""
   },

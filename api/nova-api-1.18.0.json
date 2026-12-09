@@ -254,7 +254,6 @@
     "closed(int count)"
    ],
    "methods": [
-    "onClicked()",
     "trigger()"
    ]
   },
@@ -321,7 +320,6 @@
    ],
    "signals": [],
    "methods": [
-    "onAnnouncementCountChanged()",
     "speak(text)"
    ]
   },
@@ -594,7 +592,7 @@
   },
   "Nova.Composite.LayoutShell.NovaBlankPage": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaBlankPage.qml",
+   "file": "Nova/Composite/NovaBlankPage.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -613,7 +611,7 @@
   },
   "Nova.Composite.LayoutShell.NovaCardGrid": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaCardGrid.qml",
+   "file": "Nova/Composite/NovaCardGrid.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -673,7 +671,7 @@
   },
   "Nova.Composite.LayoutShell.NovaCompare": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaCompare.qml",
+   "file": "Nova/Composite/NovaCompare.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -792,7 +790,7 @@
   },
   "Nova.Composite.LayoutShell.NovaDrawerPanel": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaDrawerPanel.qml",
+   "file": "Nova/Composite/NovaDrawerPanel.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -818,7 +816,7 @@
   },
   "Nova.Composite.LayoutShell.NovaDualSide": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaDualSide.qml",
+   "file": "Nova/Composite/NovaDualSide.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -956,7 +954,7 @@
   },
   "Nova.Composite.LayoutShell.NovaMediaPlayer": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/NovaMediaPlayer.qml",
+   "file": "Nova/Composite/NovaMediaPlayer.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -1020,7 +1018,7 @@
   },
   "Nova.Composite.LayoutShell.NovaModal": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaModal.qml",
+   "file": "Nova/Composite/NovaModal.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -1113,7 +1111,7 @@
   },
   "Nova.Composite.LayoutShell.NovaSidebar": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaSidebar.qml",
+   "file": "Nova/Composite/NovaSidebar.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -1191,7 +1189,7 @@
   },
   "Nova.Composite.LayoutShell.NovaTabShell": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaTabShell.qml",
+   "file": "Nova/Composite/NovaTabShell.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -1213,7 +1211,7 @@
   },
   "Nova.Composite.LayoutShell.NovaThreeColumn": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaThreeColumn.qml",
+   "file": "Nova/Composite/NovaThreeColumn.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -1238,7 +1236,7 @@
   },
   "Nova.Composite.LayoutShell.NovaTopNavigation": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/../NovaTopNavigation.qml",
+   "file": "Nova/Composite/NovaTopNavigation.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -1263,7 +1261,7 @@
   },
   "Nova.Composite.LayoutShell.NovaWindow": {
    "module": "Nova.Composite.LayoutShell",
-   "file": "Nova/Composite/LayoutShell/NovaWindow.qml",
+   "file": "Nova/Composite/NovaWindow.qml",
    "kind": "component",
    "a11y": "decorative",
    "props": [
@@ -1423,8 +1421,6 @@
     "actions:var",
     "grid:bool",
     "modelValue:bool",
-    "ro act:var",
-    "ro act:var",
     "tint:color"
    ],
    "signals": [
@@ -1454,7 +1450,6 @@
     "activeTint:color",
     "align:string",
     "gutter:string",
-    "isCrumbsSeparator:bool",
     "separator:string",
     "separatorColor:color",
     "separatorDelegate:Component"
@@ -1524,10 +1519,7 @@
     "pressed()",
     "released()"
    ],
-   "methods": [
-    "onTintChanged()",
-    "onVariantChanged()"
-   ]
+   "methods": []
   },
   "Nova.Controls.NovaBtnDropdown": {
    "module": "Nova.Controls",
@@ -1566,8 +1558,6 @@
    ],
    "methods": [
     "hide()",
-    "onHidden()",
-    "onShown()",
     "show()",
     "toggle()"
    ]
@@ -1605,14 +1595,11 @@
     "modelValue:var",
     "multiple:bool",
     "noCaps:bool",
-    "opt:var",
-    "optIndex:int",
     "options:var",
     "outline:bool",
     "push:bool",
     "readonly:bool",
     "ro hasError:bool",
-    "ro on:bool",
     "rounded:bool",
     "size:string",
     "spread:bool",
@@ -1738,10 +1725,7 @@
     "ro count:int",
     "ro currentIndex:int",
     "ro currentName:string",
-    "ro isCurrent:bool",
     "ro isNovaCarousel:bool",
-    "ro isThumb:bool",
-    "ro slideItem:var",
     "ro t38CapsNovaCarousel:var",
     "ro t47CapsNovaCarousel:var",
     "swipeable:bool",
@@ -1799,7 +1783,6 @@
     "labelSlot:Component",
     "name:string",
     "nameSlot:Component",
-    "ro isLast:bool",
     "ro t38CapsNovaChatMessage:var",
     "sanitization:bool",
     "sent:bool",
@@ -1838,9 +1821,7 @@
     "qoptiongroup:bool",
     "readonly:bool",
     "ro checked:bool",
-    "ro chk:bool",
     "ro hasError:bool",
-    "ro ind:bool",
     "ro indeterminate:bool",
     "ro t38CapsNovaCheckbox:var",
     "tint:color",
@@ -1857,7 +1838,6 @@
     "valueChanged(var value)"
    ],
    "methods": [
-    "onModelValueChanged()",
     "toggle()"
    ]
   },
@@ -1894,7 +1874,6 @@
     "a11yLabel:string",
     "angle:real",
     "animationSpeed:int",
-    "busyValue:bool",
     "centerColor:color",
     "disable:bool",
     "error:bool",
@@ -1907,23 +1886,16 @@
     "min:real",
     "modelValue:real",
     "name:string",
-    "pctValue:real",
     "readonly:bool",
     "reverse:bool",
-    "reverseValue:bool",
     "ro hasError:bool",
     "ro t49CapsNovaCircularProgress:var",
-    "roundValue:bool",
     "rounded:bool",
     "showValue:bool",
     "size:real",
-    "startValue:real",
-    "thickValue:real",
     "thickness:real",
     "tint:color",
-    "tintValue:color",
-    "trackColor:color",
-    "trackValue:color"
+    "trackColor:color"
    ],
    "signals": [
     "valueChanged(real value)"
@@ -1969,11 +1941,7 @@
     "valueChanged(var value)"
    ],
    "methods": [
-    "apply(m)",
-    "apply(m)",
     "currentHex()",
-    "h2(v)",
-    "on_HueChanged()",
     "setHex(str)",
     "setHsv(h, s, v)"
    ]
@@ -2053,27 +2021,10 @@
     "resizableColumns:bool",
     "responsive:bool",
     "reuseItems:bool",
-    "ro a11yFocused:bool",
     "ro allColumnDefs:var",
-    "ro colDef:var",
-    "ro colDef:var",
-    "ro colDef:var",
-    "ro colDef:var",
     "ro columnDefs:var",
-    "ro columnIndex:int",
-    "ro columnIndex:int",
-    "ro columnIndex:int",
-    "ro columnIndex:int",
-    "ro editing:bool",
     "ro filterActive:bool",
-    "ro filtered:bool",
-    "ro hColDef:var",
-    "ro message:string",
-    "ro selected:bool",
     "ro selectedRows:var",
-    "ro slotData:var",
-    "ro sortable:bool",
-    "ro sorted:bool",
     "rowHeight:int",
     "searchPlaceholder:string",
     "selectionDelegate:var",
@@ -2085,8 +2036,6 @@
     "showFullScreenButton:bool",
     "showPagination:bool",
     "showToolbar:bool",
-    "slotData:var",
-    "slotData:var",
     "stickyColumns:var",
     "tableModel:var",
     "title:string",
@@ -2120,14 +2069,6 @@
     "exportCsv(delimiter)",
     "getRowData(rowIndex)",
     "isExpanded(row)",
-    "onCountChanged()",
-    "onExpandedChanged()",
-    "onExpansionToggled(rowKey, expanded)",
-    "onFilterActiveChanged()",
-    "onGroupToggled(key, collapsed)",
-    "onPageSizeChanged()",
-    "onRowsChanged()",
-    "onSelectionChanged()",
     "requestSelectionAction(action)",
     "resetColumnWidths()",
     "scrollToRow(row)",
@@ -2148,7 +2089,6 @@
    "props": [
     "a11yLabel:string",
     "additionalButtons:var",
-    "cellW:int",
     "disable:bool",
     "error:bool",
     "errorMessage:string",
@@ -2170,15 +2110,8 @@
     "range:bool",
     "readonly:bool",
     "required:bool",
-    "ro day:int",
-    "ro en:bool",
     "ro hasError:bool",
-    "ro inRng:bool",
-    "ro isToday:bool",
-    "ro md:var",
-    "ro sel:bool",
     "ro t38CapsNovaDate:var",
-    "ro w:string",
     "subtitle:string",
     "tint:color",
     "title:string",
@@ -2267,7 +2200,6 @@
     "persistent:bool",
     "position:string",
     "ro contentBox:alias",
-    "ro implicitHeight:real",
     "ro margin:real",
     "ro t38CapsNovaDialogShell:var",
     "seamless:bool",
@@ -2350,7 +2282,6 @@
     "printing:bool",
     "readonly:bool",
     "ro buttonCount:int",
-    "ro isSep:bool",
     "ro t38CapsNovaEditor:var",
     "toolbar:var"
    ],
@@ -2398,8 +2329,6 @@
     "label:string",
     "labelLines:int",
     "popup:bool",
-    "ro iconW:real",
-    "ro insetX:real",
     "ro t38CapsNovaExpansionItem:var",
     "switchToggleSide:bool",
     "tint:color"
@@ -2444,14 +2373,12 @@
     "labelPosition:string",
     "modelValue:bool",
     "nonExpandable:bool",
-    "pendingReveal:bool",
     "qpagesticky:bool",
     "ro open:bool",
     "ro t38CapsNovaFab:var",
     "slots:bool",
     "square:bool",
     "stagger:int",
-    "target:var",
     "textColor:color",
     "tint:color",
     "verticalActionsAlign:string"
@@ -2553,7 +2480,6 @@
    ],
    "methods": [
     "clear()",
-    "onTintChanged()",
     "resetValidation()",
     "validate()"
    ]
@@ -2726,7 +2652,6 @@
     "disable:bool",
     "iconPaths:var",
     "iconSet:string",
-    "picked:bool",
     "ro t49CapsNovaIconPicker:var",
     "searchText:string",
     "selectedIcon:string"
@@ -2747,7 +2672,6 @@
    "props": [
     "alt:string",
     "captions:bool",
-    "elapsed:bool",
     "errorSlot:Component",
     "errorSrc:url",
     "fit:string",
@@ -2771,9 +2695,7 @@
     "errored()",
     "loaded()"
    ],
-   "methods": [
-    "onSpinnerTintChanged()"
-   ]
+   "methods": []
   },
   "Nova.Controls.NovaInfiniteScroll": {
    "module": "Nova.Controls",
@@ -2932,24 +2854,17 @@
     "min:real",
     "modelValue:real",
     "name:string",
-    "pctValue:real",
     "readonly:bool",
     "reverse:bool",
-    "reverseValue:bool",
     "ro t49CapsNovaKnob:var",
-    "roundValue:bool",
     "rounded:bool",
     "showValue:bool",
     "size:real",
-    "startValue:real",
     "step:real",
     "tabIndex:int",
-    "thickValue:real",
     "thickness:real",
     "tint:color",
-    "tintValue:color",
-    "trackColor:color",
-    "trackValue:color"
+    "trackColor:color"
    ],
    "signals": [
     "changed()",
@@ -3100,7 +3015,6 @@
     "noFocus:bool",
     "noRefocus:bool",
     "offset:var",
-    "pendingShow:bool",
     "persistent:bool",
     "reusable:bool",
     "ro contentBox:alias",
@@ -3169,7 +3083,6 @@
     "keyboardNavigation:bool",
     "leftLabel:bool",
     "modelValue:var",
-    "opt:var",
     "optionDisable:string",
     "optionLabel:string",
     "optionValue:string",
@@ -3177,7 +3090,6 @@
     "qcheckboxQtoggle:bool",
     "readonly:bool",
     "ro hasError:bool",
-    "ro on:bool",
     "ro t38CapsNovaOptionGroup:var",
     "thememode:string",
     "tint:color",
@@ -3266,18 +3178,14 @@
     "disable:bool",
     "ellipses:bool",
     "inputStyle:string",
-    "label:string",
     "maxPages:int",
-    "nav:bool",
     "page:int",
-    "pages:int",
-    "tag:var"
+    "pages:int"
    ],
    "signals": [
     "pageRequested(int page)"
    ],
    "methods": [
-    "nbPage(t)",
     "nextPage()",
     "prevPage()",
     "requestPage(p)",
@@ -3313,7 +3221,6 @@
    "kind": "component",
    "a11y": "decorative",
    "props": [
-    "extra:real",
     "mediaSlot:Component",
     "refreshing:bool",
     "ro progress:real",
@@ -3470,10 +3377,6 @@
    ],
    "methods": [
     "hide()",
-    "onHidden()",
-    "onHidden()",
-    "onShown()",
-    "onShown()",
     "show()",
     "toggle()"
    ]
@@ -3551,11 +3454,9 @@
     "dense:bool",
     "disable:bool",
     "dragRange:bool",
-    "dragging:bool",
     "error:bool",
     "errorMessage:string",
     "hint:string",
-    "isLeft:bool",
     "label:bool",
     "labelAlways:bool",
     "lazyInput:bool",
@@ -3574,13 +3475,7 @@
     "rightLabelValue:string",
     "rightThumbColor:color",
     "ro hasError:bool",
-    "ro p:real",
-    "ro p:real",
-    "ro pos:real",
     "ro t38CapsNovaRange:var",
-    "ro t:real",
-    "ro t:real",
-    "ro txt:string",
     "selectionColor:color",
     "snap:bool",
     "step:real",
@@ -3621,14 +3516,9 @@
     "noDimming:bool",
     "noReset:bool",
     "readonly:bool",
-    "ro dimmed:bool",
-    "ro fill:real",
-    "ro iconColor:color",
-    "ro iconName:string",
     "ro spacing:real",
     "ro step:real",
     "ro t49CapsNovaRating:var",
-    "ro txt:string",
     "selectedColor:color",
     "size:real",
     "tint:color",
@@ -3659,8 +3549,6 @@
     "resize(real width, real height)"
    ],
    "methods": [
-    "onHeightChanged()",
-    "onWidthChanged()",
     "trigger()"
    ]
   },
@@ -3755,7 +3643,6 @@
     "contentType:int",
     "currentIndex:int",
     "disable:bool",
-    "isCurrent:bool",
     "itemHeight:real",
     "model:var",
     "ro contentTypeDate:int",
@@ -3970,9 +3857,6 @@
     "ro hasError:bool",
     "ro t38CapsNovaSlider:var",
     "ro t47CapsNovaSlider:var",
-    "ro t:real",
-    "ro t:real",
-    "ro txt:string",
     "selectionColor:color",
     "selectionImg:string",
     "snap:bool",
@@ -4042,8 +3926,6 @@
     "limits:var",
     "modelValue:real",
     "reverse:bool",
-    "ro hoverState:bool",
-    "ro pressedState:bool",
     "ro t49CapsNovaSplitter:var",
     "separatorAriaLabel:string",
     "separatorClass:string",
@@ -4120,15 +4002,9 @@
     "message:Component",
     "modelValue:var",
     "navigation:alias",
-    "ro active:bool",
     "ro count:int",
     "ro currentIndex:int",
-    "ro dotC:color",
     "ro headerH:real",
-    "ro icon:string",
-    "ro navOk:bool",
-    "ro st:var",
-    "ro usePrefix:bool",
     "transitionDuration:int",
     "vertical:bool"
    ],
@@ -4139,8 +4015,6 @@
    ],
    "methods": [
     "goTo(target)",
-    "headRowX(i, w)",
-    "headStackY(i)",
     "next()",
     "previous()"
    ]
@@ -4308,13 +4182,8 @@
     "ro virtualContentY:real",
     "ro virtualRowCount:int",
     "ro visibleRows:var",
-    "rowData:var",
-    "rowExpanded:bool",
-    "rowIdx:int",
-    "rowK:string",
     "rowKey:string",
     "rowKeyFn:var",
-    "rowSelected:bool",
     "rowStyleFn:var",
     "rows:var",
     "rowsNumber:int",
@@ -4330,7 +4199,6 @@
     "showExportButton:bool",
     "showFullScreenButton:bool",
     "singleSelection:bool",
-    "slotData:var",
     "sortBy:string",
     "sortMethod:var",
     "square:bool",
@@ -4422,11 +4290,9 @@
     "noCaps:bool",
     "outsideArrows:bool",
     "rightIcon:string",
-    "ro act:var",
     "ro count:int",
     "ro currentIndex:int",
     "ro currentName:string",
-    "ro narrowW:real",
     "shrink:bool",
     "stretch:bool",
     "switchIndicator:bool",
@@ -4437,8 +4303,7 @@
    ],
    "methods": [
     "contentMeasure()",
-    "contentMeasureH()",
-    "contentRowW(t)"
+    "contentMeasureH()"
    ]
   },
   "Nova.Controls.NovaTd": {
@@ -4508,10 +4373,7 @@
     "nowBtn:bool",
     "qinputMode:bool",
     "readonly:bool",
-    "ro cx:real",
-    "ro cy:real",
     "ro hasError:bool",
-    "ro rOuter:real",
     "ro t38CapsNovaTime:var",
     "secondOptions:var",
     "tint:color",
@@ -4522,10 +4384,6 @@
    ],
    "methods": [
     "cycleFace()",
-    "on_FaceChanged()",
-    "on_HChanged()",
-    "on_MChanged()",
-    "on_SChanged()",
     "setHour(h)",
     "setMinute(m)",
     "setNow()",
@@ -4630,7 +4488,6 @@
     "maxWidth:real",
     "modelValue:bool",
     "offset:var",
-    "pendingShow:bool",
     "reusableMode:bool",
     "ro t38CapsNovaTooltip:var",
     "self:string",
@@ -4700,35 +4557,17 @@
     "a11yLabel:string",
     "defaultExpandAll:bool",
     "dense:bool",
-    "depth:int",
-    "depth:int",
-    "expandable:bool",
     "expanded:var",
     "filter:string",
     "filterMethod:var",
-    "half:bool",
-    "key:string",
-    "kids:var",
-    "ld:var",
-    "nd:var",
     "noConnectorLines:bool",
     "nodeKey:string",
     "nodes:var",
-    "open:bool",
-    "parentKey:string",
-    "parentKey:string",
-    "parentNode:var",
-    "parentNode:var",
     "perfConsiderations:bool",
     "ro t38CapsNovaTree:var",
-    "sel:bool",
     "selected:var",
-    "shown:bool",
-    "strat:string",
     "theme:string",
-    "tickOn:bool",
     "tickStrategy:string",
-    "tickable:bool",
     "ticked:var",
     "virtualScroll:bool"
    ],
@@ -4992,9 +4831,7 @@
     "escapeHtml(s)",
     "extend()",
     "frameDebounce(fn)",
-    "invoke()",
     "logOnce(key, message)",
-    "run()",
     "sanitizeUrl(url)",
     "stripControlChars(s)",
     "throttle(fn, limit, trailing)",
@@ -5135,12 +4972,8 @@
    "a11y": "decorative",
    "props": [
     "contentSanitization:var",
-    "count:int",
-    "dead:bool",
     "entryComp:Component",
-    "group:string",
     "handleComp:Component",
-    "item:var",
     "overlayComp:Component",
     "ro defaultGroup:string",
     "ro spinnerModels:var",
@@ -5227,8 +5060,6 @@
     "countAt(position)",
     "dismiss(item, reason, animate)",
     "dismissAll(position)",
-    "onHeightChanged()",
-    "onWidthChanged()",
     "registerType(typeName, typeOpts)",
     "relayout(position)",
     "relayoutAll()",
@@ -5466,5 +5297,5 @@
    ]
   }
  },
- "fingerprint": "86e9e6c9ec4a09c0"
+ "fingerprint": "d52b85b61bfc505f"
 }

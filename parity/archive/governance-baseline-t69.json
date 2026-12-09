@@ -1,0 +1,67 @@
+{
+  "schema": "nova-governance-baseline/1",
+  "task": "T44 / S4 治理链产品化（T69 重锚）",
+  "recorded_at": "2026-12-09T16:18:54+08:00",
+  "metrics": {
+    "name_coverage": 0.565271,
+    "usage_covered": 459,
+    "behavior_frozen_global": 0.058824,
+    "behavior_frozen_applicable": 1.0,
+    "behavior_explainability": 1.0,
+    "behavior_frozen_count": 6,
+    "test_frozen": 0.024945,
+    "p0_test_frozen": 0.080357,
+    "d1_explainability": 1.0,
+    "matrix_aligned": 45,
+    "matrix_mapped": 939,
+    "matrix_na": 237,
+    "zero_orphan_rate": 1.0,
+    "d1_semantic_equivalent": 115,
+    "d1_framework_exempt": 41,
+    "matrix_gap": 820,
+    "d1_true_gap": 109,
+    "behavior_no_render_target": 90,
+    "usage_true_gap_candidate": 14
+  },
+  "sets": {
+    "behavior_frozen_members": [
+      "borderlessMode",
+      "filledMode",
+      "loadingState",
+      "outlinedMode",
+      "squareBorders",
+      "standoutMode"
+    ]
+  },
+  "freeze": {
+    "version": "1.19.0",
+    "types": 161,
+    "fingerprint": "e3806f07d68ef65d"
+  },
+  "signatures": {
+    "usage_matrix": "dfe335b52172639c6d1bb7d6dbf0343631c57530c4192c6d0de3187b7aa897f8",
+    "matrix": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
+    "behavior_matrix": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+    "d1_adjudication": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+    "usage_gaps": "9dbe765f0bc1343cb8f53b47f222c56db310865044754dad87be3e5767693a49",
+    "breadth": "8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d"
+  },
+  "signature": "1f5402d7ce84d22f530154e5dd62e315c4321cadf63ab17370c38106b784dab9",
+  "note": "棘轮基线本体：首轮 --apply 由现盘首轮现读值固化，此后不回改。口径变更须 CSA 明示 + calibration 注记，以独立议题更新；禁止为凑绿而改方向 / 删指标 / 改基线。",
+  "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 / T44 / T47 / T49 / T84 / T60 / T68 共 10 份历史基线，史料不回改。",
+  "calibration": {
+    "id": "T69-orbit-forward-retired-1.19.0",
+    "authorized_by": "CSA 2026-12-09「1.删除pyside-nova库迁移的14个组件，2.nova 按 1.19.0 发版，放宽 gate 的 apiVersion」",
+    "supersedes": "parity/archive/governance-baseline-t68.json（史料不回改）",
+    "reason": "1.19.0 退场清理：删除 nova 侧 14 个 `@orbit-forward` 薄转发展开件（13 个提升组合壳 + NovaDataGrid）。它们在 T55/T56/T58 已把实现迁入 pyside-orbit（模块 `Nova.Orbit`），nova 侧只剩同名薄壳；本轮连同 `@orbit-forward` 解析分支、a11y 回读、`init_nova` 的 orbit 软接入、`pyside_nova.datagrid` Python 转发 shim 一并删除（退场不留残影）。类型数 175 → 161（Composite/LayoutShell 25 → 12，Nova.Controls 117 → 116），a11y 分布 45/35/95 → 44/35/82；删除的 14 个类型名在 pyside-orbit 冻结面（0.3.0/15/`644cf64d96dfb13b`）里逐成员仍在，故对外能力零损失，只是 import 路径改为 `import Nova.Orbit 1.0`。**版本动作**：破坏性删除按语义化版本应升 major，CSA 明示本条按 1.19.0 minor 发布并登记为已知破坏面。**门禁口径**：冻结面由「按 patch 签」改为「按 minor 签、按 patch 发」，`check_t45_members` / `check_t46_belonging` / `test_api_freeze` 的「包版本 == apiVersion」放宽为「major.minor 相等」。",
+    "changes": {
+      "freeze.version": "1.18.0 → 1.19.0",
+      "freeze.types": "175 → 161（-14：13 壳 + NovaDataGrid 转发展开件退场）",
+      "freeze.fingerprint": "d52b85b61bfc505f → e3806f07d68ef65d",
+      "signatures.usage_matrix": "30b31ffc3f8b0304… → dfe335b52172639c…",
+      "signatures.usage_gaps": "0079773cd11048a9… → 9dbe765f0bc1343c…",
+      "metrics": "19 项指标 / 1 集合现读与 T68 基线逐项一致（指标源自时点快照，不受退场影响；usage_matrix / usage_gaps 因重冻前移签名）"
+    },
+    "verified_by": "scripts/check_api_freeze.py（161 类型零漂移 + 缩进定层来源核验） · check_a11y 161/161 · gen_usage_matrix/gen_usage_gaps --check PASS · tests/test_t69_orbit_retired.py · tests/test_t68_surface_tiers.py"
+  }
+}

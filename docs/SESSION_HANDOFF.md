@@ -3,6 +3,23 @@
 > 用途：本文件是项目状态的**唯一事实源**；`scripts/gen_prompt.py` 会把它全文内联进
 > `PROMPT.md`，新会话粘贴 PROMPT.md 即可 100% 恢复上下文。
 >
+> **🆕 更新于 2026-12-09 16:2x · T69（本回合任务号）· pyside-nova 1.19.0：删除 14 个 `@orbit-forward` 转发展开件 + 冻结面改「按 minor 签、按 patch 发」**（伙伴「1.删除pyside-nova库迁移的14个组件，2.nova 按 1.19.0 发版，放宽 gate 的 apiVersion」明示；下方 15:3x T68 及更早为史料，逐字不回改）
+>
+> **① 退场面（破坏性，已登记）**：13 个提升组合壳（SetupWizard / Desktop / Mobile / FlexLayout / Chat / Agent / DE / Copilot / AIReport / Orbit / Incubator / Kiosk / Smart）+ `Nova.Controls.NovaDataGrid` 不再由 nova 导出。实现早在 pyside-orbit（`Nova.Orbit`），本轮把 nova 侧薄壳、`@orbit-forward` 解析分支、a11y 回读、`init_nova` 的 orbit 软接入、`pyside_nova.datagrid` 转发 shim 一并删除（退场不留残影）。迁移：`import Nova.Orbit 1.0` / `init_orbit` / `pyside_orbit.datagrid`；指引见 `docs/controls/NovaDataGrid.md`、`NovaAIReport.md`。
+> **② 契约面**：175 → **161** 类型（Controls 117→116 · LayoutShell 25→12）· a11y **44/35/82** · 指纹 `d52b85b61bfc505f` → **`e3806f07d68ef65d`**（`api/nova-api-1.19.0.json`）· 版本 `__about__` 1.18.0 → 1.19.0（hatch 单一来源）。
+> **③ 门禁口径**：新增 `gen_api_freeze.api_version_of()`；`check_t45_members` / `check_t46_belonging` / `test_api_freeze` / `test_t45_members` 由「包版本 == apiVersion」放宽为「**major.minor 相等**」，patch 发布不再重签。治理重锚 `parity/archive/governance-baseline-t69.json`（19 指标 / 1 集合零倒退），`frozen_anchors` / `baseline_body` / `calibration_note` 前移。
+> **④ 生成物 / 文档**：`gen_apidocs` 增加孤儿页清理（`docs/ai/api/*.json` + `docs/components/*.md` 随导出面收缩）；`check_a11y` 契约表去 14 项、矩阵 161/161；`audit_ceiling` 机检面 23 → **10 原语**（13 壳由 orbit 守，2 应用扩展由 `test_appext9` 守）；`gen_component_list` / `gen_usage_matrix` / `gen_usage_gaps` 重生成；Readme / LayoutShell README / 两份 prescript 台账加 T69 校准横幅。；新增人工页 `docs/components/MIGRATED_TO_ORBIT.md`（14 行旧→新全名对照 + 老/新 import 写法 + `pyside_orbit.datagrid` 指引 + 三组内部耦合提示），由孤儿清理的 `keep` 集合显式豁免，并挂进 `components/index.md`「相关」。
+> **⑤ 测试**：删 `test_t58_migration.py` / `test_nova_datagrid.py`（主体已退场），新增 `tests/test_t69_orbit_retired.py`（11 项）；`test_t29_migration` / `test_t68_surface_tiers` / `test_layout_shells` 改判「已退场」。
+> **⑥ 门禁实测**：static **3/3** · 治理五重 **29/29** · t45 **60/60** · t46 **64/64** · 棘轮 **80/80** · d1 **21/21** · `audit_ceiling` **10/10 + 30/30 + RTL 10/10 + 断链 0（**472** 条）** · `audit_v2_compat` 五检 PASS · `verify_gallery` **10/10** · `check_behavior_binding` **15/15** · `gen_usage_matrix` / `gen_usage_gaps` `--check` PASS · pytest 分片全绿（`test_visual` 缺 numpy 为存量环境红；`gen_behavior_matrix --check` 冻结锚停 T42 时点为存量）。**零** commit / push / tag / 升版发布 / PyPI。
+
+> **⑦ 下游校准（连带修净）**：`nova-forge` 双层法源自动跟随最新冻结面，1.19.0 落盘即暴露三处账实不符 —— `migrate/rules.py` 的 `QTableView → Nova.Controls.NovaDataGrid` 悬空（改 `Nova.Orbit.NovaDataGrid`）、`QAbstractTableModel`/`QStandardItemModel`/`QSortFilterProxyModel` 三条 runtime 注记仍写已删的 `pyside_nova.datagrid`（改 `pyside_orbit.datagrid`）、`prescript/gui_model.component_doc()` 只读已删的逐组件页（改回退迁移索引页并**按本壳裁行**，`migrated` 标记来源，保「换配方即换文档」）；`pyside-orbit` 三个 demo 的 shim 导入改 `pyside_orbit.datagrid`、`test_nova_shim_points_here` 改判「shim 已删」、`datagrid/__init__` 文档串与 `docs/MIGRATION_FROM_NOVA.md` 口径同步。复核：nova-forge **262 passed / 117 subtests**、pyside-orbit **166 passed** + `check_all` **55/55 ALL GREEN**。
+
+> **🆕 更新于 2026-12-09 15:3x · T68（本回合任务号）· 冻结面扫描口径改「缩进定层」（与 pyside-orbit T67 同一实现）**（伙伴「nova 也按缩进定层重签，跟 orbit 统一」）：削掉 **42 类型 / 150 条**委托 / 内联组件作用域伪成员，**真公共面零删除**，指纹 `69e5852d6dbe358e` → **`d52b85b61bfc505f`**；新增 `check_surface_tiers` 来源核验 + `tests/test_t68_surface_tiers.py` 12 项；治理重锚 `governance-baseline-t68.json`（19 指标零倒退）。本段为现行，下方 T60 及更早全部为史料、逐字不回改。
+>
+> **🆕 更新于 2026-12-09 12:3x · T60（本回合任务号，非 12-01 的「T59 封版重签」）· 目录整理：nova `LayoutShell/` 只余 13 个转发壳、orbit 分 `LayoutShell/`+`Controls/`**（伙伴三问明示：「从 pyside-nova 迁移出的组件不删除吗？」「LayoutShell/ 下的两个组件移到父目录？」「pyside-orbit 的 14 个组件移入 LayoutShell?」）**① 保留策略定案**：13 组合壳 + NovaDataGrid 的 nova 转发壳**保留到 2.0 再删**（现在硬删 = 175→161 类型 breaking，须升 major + 迁移指南）；`LayoutShell/` 目录现只余 13 个 9 行壳 + README，语义即「兼容层」，README/qmldir 双处标注 2.0 移除计划。**② 物理上移**：`NovaWindow` / `NovaMediaPlayer` 自 `Composite/LayoutShell/` 移至 `Composite/` 父目录（与 10 原语同层，`git mv` 保历史），qmldir 改 `../` 转发，模块 URI / 类型名 / 公共成员零变化。**③ orbit 分组**：14 类型物理分 `LayoutShell/`（13 壳）与 `Controls/`（NovaDataGrid），模块 URI 恒 `Nova.Orbit`、`import` 写法不变；qmldir 补「概念域 ≠ 物理目录 ≠ 模块 URI」注记。**④ 指纹口径修正**：`types[].file` 原样记 `../X.qml` 致清单出现 `Composite/LayoutShell/../NovaWindow.qml` 脏路径 → `gen_api_freeze._nova_rel()` 用 `posixpath.normpath` 规范化，`audit_v2_compat` 同口径。nova 指纹 **`86e9e6c9ec4a09c0` → `69e5852d6dbe358e`**、orbit **`da2ca8ecf8f5fb23` → `16785bc2fe8316d0`**，类型数 175/14 与全部成员签名逐字不变。**⑤ 五处静默坑**：nova `audit_ceiling`/`check_a11y`/`gen_apidocs`/`gen_api_freeze` 四处「按名拼 `Orbit/<T>.qml`」在拆目录后必然落空（会把 13 个类型成员读成 0、静态扫描误判 FAIL），全部改为从 orbit qmldir 解析；orbit `check_all` 改 `rglob` + `qml_map()` 并新增分组断言。**⑥ 门禁**：nova static 3/3 · ceiling 23/23+69/69+RTL 23/23+断链 0 · 棘轮 **80/80**（重锚 `governance-baseline-t60.json`）· `audit_v2_compat` 五检 PASS · `verify_gallery` 10/10 · `mkdocs --strict` rc=0 · 干净 PATH 下 `test_smoke` **322 passed** / `test_a11y` 24 passed；orbit `check_all` **46/46** · pytest **34 passed** · gallery 13/13 · demos 12/12。**零** commit / push / tag / 升版 / PyPI。详见下方 `## 🆕 12-09 T60` 段。
+> **🆕 更新于 2026-12-09 12:1x · T58（本回合任务号）· NovaDataGrid 提升控件跨库迁 pyside-orbit**（伙伴「接着做 58，NovaDataGrid 迁 orbit」明示；下方 12:0x T57 及更早为史料，逐字不回改）**：QML 真身 + Python 数据层 + demo 三件套整体迁 orbit —— nova 留 `@orbit-forward` 薄壳与 `pyside_nova.datagrid` 转发 shim，冻结面 **175 类型 / `86e9e6c9ec4a09c0` 零漂移**；orbit 14 类型（13 组合壳 + 1 提升控件），冻结指纹重签 `da2ca8ecf8f5fb23`（顺带修好 orbit `PROP_RE` 只认三段致全库 props 空表的存量缺陷）。详见下方 `## 🆕 12-09 T58` 段（史料；上方 T60 为现行）。
+> **🆕 更新于 2026-12-09 12:0x · T57（本回合任务号，非 12-01 的「T57 阶段 B NovaKiosk」）· 画廊拆分：nova 10 个布局原语页 / orbit 13 个提升壳页**（承 T55+T56；下方 11:4x T55+T56 及更早为史料，逐字不回改）**：`examples/gallery/layout_shells.qml` 由 21 项混装拆为两侧各管自己 —— nova 只留 10 个 Quasar Layout 对标原语页（`import Nova.Composite.LayoutShell`），orbit 新建 13 页（`import Nova.Orbit`，`NovaKiosk` / `NovaSmart` **首次**获得独立页）；两侧各立 `scripts/verify_gallery.py` 逐页子进程离屏实例化（10/10 · 13/13）。
+> **🆕 更新于 2026-12-09 11:4x · T55+T56 · 13 提升组合壳跨库迁 pyside-orbit + 11 demo/3 测试随迁（伙伴「nova=对标Quasar / orbit=提升库」「演示程序也得迁移过来吧」明示；下方 12-01 T61 及更早为史料，逐字不回改）**：13 壳实现迁 `Nova.Orbit`（0.2.0，指纹 `1b91f7722a9e494d`），nova 留薄转发壳 → **175 类型 / `86e9e6c9ec4a09c0` 零漂移**；11 个专属 demo + 3 项测试随迁 orbit，nova 留 10 个原语 demo；`init_nova()` 加 orbit 软接入；`audit_ceiling`/`gen_apidocs` 按 `@orbit-forward` 改扫 orbit 真身（否则 13 项误判 / 13 页被洗空）。
 > **🆕 更新于 2026-12-01 16:xx · T61 存量硬锚清理专项 + 画廊 B 档（CSA「你完成 1、2；我发布 3」）**：5 个存量 FAIL 清零（分片 18/6/2 → **23/1/2**）、`tests/nova_anchor.py` 派生锚点唯一源；`NovaBreadcrumbs` RTL 真 bug 修复（坑位 87，指纹零漂移）；`parity/scope.json` 派生证据按磁盘重算 + `docs/PARITY_MATRIX.md` 重渲染（`parity/matrix.json` 零回改、冻结面仍停 1.14.0，前移须 CSA 明示）；画廊 B 档**130 类型 × 2 态 = 260 张真机图** + ch09 9.7；门禁静态 3/3、棘轮 80/80、字书35,267/35,532、七书 1,201,838。零发布。明细见下方 `## 🆕 T61` 段与当日日志。
 > **🆕 更新于 2026-12-01 15:xx · T59 封版重签（CSA「接受你的建议，后面一气呵成」）**：`NovaSmart` 公共契约重写为「卓越智慧工厂 · 认知底座舞台壳」（零具体 HMI 信息）后，全链生成器重跑重签——**冻结面 `1.16.0` / 157 / 指纹 `d7a35b44aabff803`**（T58 中间态 `c08fac3babdcf539` 归档为史料、逐字不回改）。治理基线经 CSA 明示重锚：新建 `parity/archive/governance-baseline-t59.json` + `calibration_note`，棘轮 77/80 → **80/80**，静态门禁 **3/3 PASS · EXIT=0**。全库分片实测 18 PASS / 6 存量 FAIL / 2 坑位 49 CRASH（退出码 1，禁称全绿）。零 commit/push/tag/PyPI，发布归 CSA。下方 T58 及更早段为史料、逐字不回改。
 > **🆕 更新于 2026-12-01 13:15 · T58 · 第 23 组合根 `NovaSmart` additive 落地 + 壳组件四件套约定 + 双配方孵化（157 类型 · 1.16.0 本地重签）**：法源 `knowledge-base/壳组件创建与孵化接入SOP-v1.0.0.md` + 机检 `nova-forge/tests/test_shell_incubation.py`；冻结面 `1.16.0` / 157 / 指纹 `c08fac3babdcf539`（旧 `1.15.0` / 156 / `09f26bca59643101` 归档为史料、逐字不回改）。静态门禁 3/3 全绿、`audit_ceiling` 23/23+69/69+RTL23/23、nova-forge 全库 245 passed。零 commit/push/tag/PyPI，发布归 CSA。下方 T57 阶段 B 及更早段为史料、逐字不回改。
@@ -12,6 +29,190 @@
 > **🆕 更新于 2026-11-30 17:xx · T49-A · 8 个 `NEW_COMPONENT` 批落地（147 → 155 类型 · 1.14.0 本地重签）**：CSA「8 项都按小诺建议来，进 A 阶段」+「重锚并逐项公示」。新增下方 `## 🆕 T49-A` 段（现行）；T47-A/R 及更早段为史料、逐字不回改。**冻结面 `1.14.0` / 155 / `35c0bf7d49e5929a`（旧 `1.13.0` / 147 / `b50ae6613f707cbb` 归档为史料）**；验收期修复两个生成器级缺陷（T49-F1 撞名致 NovaTable 不可加载 / T49-F2 注入器非幂等），并公示 4 项口径前移后退项。**
 > **🆕 更新于 2026-11-29 20:45 · T32 四项目 PROMPT.md 拆分 · 根账 §9/§10/§12 史料迁入本项目快照源（史料不回改）**：新增下方 `## 🆕 11-29 20:45 T32` 段；下方 13:24 及更早段为史料。**
 > **每次交付随宪法迭代记录表同步更新本文件。**（**更新于 2026-11-28 13:24 · CSA push v1.11.0 tag 幂等重推 + 拍板 tag 维持不动 → 按 HEAD/tag split 如实入账**：新增下方 `## 🆕 13:24` 段，12:47 及更早段为史料；下方全部保留为史料。**历史更新于 2026-11-28 12:47 · CSA 授权「③ 按清单提交」→ nova-forge prescript P10 已 commit**：新增下方 `## 🆕 12:47` 段，12:35 段「③未提交」表述为史料；下方全部保留为史料。**历史更新于 2026-11-28 12:35 · CSA 按建议范围采纳 ①② A 类 + ③提交清单只列不提交**：新增下方 `## 🆕 12:35` 段覆盖 10:24 及更早快照中①②「待拍板」表述；下方全部保留为史料。**历史更新于 2026-11-28 10:24 · 版本烙印 + 完整度措施两份提案 + prescript P10 纳入 NovaAIReport**：新增下方 `## 🆕 10:24` 段覆盖 09:37 / 09:13 及更早快照；下方全部保留为史料。**历史更新于 2026-11-28 07:16 · nova-forge 0.6.0 已由 CSA 发布校准**：新增「0.6.0 已发布校准」段覆盖下方 04:50 发布态校准段及全部史料；**nova-forge 0.6.0 已由 CSA 发布**（tag `v0.6.0` → `aaba3764d` = HEAD = `origin/main`，PyPI LATEST RELEASE 上架 whl + sdist）· **pyside-nova 1.11.0 已由 CSA 发布**（tag `v1.11.0` → `596f304`；HEAD / `origin/main` 为发布后 docs-only 校准提交 `2f0c9a3`）；下方 04:50 / T3 / T29 / T29-A 段及更早全部快照按「史料不圆场」逐字保留为史料）
+
+## 🆕 12-09 T68 · 冻结面扫描口径改「缩进定层」（本段为现行；下方 T60 及更早全部为史料，逐字不回改）
+
+**伙伴指令**：「nova 也按缩进定层重签，跟 orbit 统一」。
+
+### 一、为什么要重签（先量再改）
+
+`scripts/gen_apidocs.py::parse_qml` 与 `pyside-orbit/scripts/gen_api_freeze.py::members()` 是**同一份行级正则血统**：
+T58 为修「`property var x: 1` 三段式不匹配导致 13 个壳 props 全记 0」而放宽 `PROP_RE`，两库同时改。T67 只在 orbit 侧修了
+「委托作用域被当公开面」，nova 侧**一直带着污染**：
+
+| 类型 | 被误收的伪成员（举例） | 真实位置 |
+|---|---|---|
+| `NovaBtnToggle` | `ro on:bool`、`opt:var`、`optIndex:int` | `component OptBtn: Item { … }` 内联组件 |
+| `NovaDataGrid` | 19 项委托属性（`ro colDef:var`×4、`ro columnIndex:int`×4、`slotData:var`×2…）+ 8 个 `onXxxChanged()` | Repeater / TableView delegate |
+| `NovaTree` | 18 项节点属性（`depth`、`key`、`kids`、`open`、`parentKey`…） | 节点 delegate |
+| `NovaCircularProgress` / `NovaKnob` | 8 / 7 项 Canvas 输入属性（`pctValue`、`tintValue`、`trackValue`…） | `Canvas { … }` 子项 |
+| `NovaColorPicker` | `h2(v)`、`apply(m)`、`on_HueChanged()` | `_toHex()` 内嵌函数 / 子项回调 |
+| `NovaStepper` / `NovaPagination` | `headRowX(i,w)`、`headStackY(i)`、`nbPage(t)` | delegate 内局部辅助函数 |
+
+合计 **42 类型 / 150 条签名**（原始行 167 项，去重后 150）。
+
+**门禁为什么没抓到**：`check_api_freeze.diff_surface` 用 `set` 比较「冻结面 vs 现网重建」，两边**同时**含污染项时永远相等 ——
+污染只有「口径变化」时才暴露。这是本轮最值钱的发现，已立为坑位 93。
+
+### 二、修法（三处一口径）
+
+`parse_qml` 改为：
+1. **逐行状态机**剥注释（`re.sub(r"/\*.*?\*/", …, re.S)` 跨行删会把注释两侧拼成一行，拼出 0 缩进行即把最小缩进拉到 0、
+   整文件成员被静默滤空 —— T67 踩过的坑，这里直接复用验过的实现）；
+2. 取本文件属性/信号/函数声明的**最小缩进**；
+3. **只有缩进等于它的行**才算组件级成员（委托/内联组件永远比根深一层）；
+4. 同名声明去重（委托重复声明不再叠出多条）。
+
+同实现同步落 `nova-idd/src/nova_idd/astscan.py`（原为跨行 `re.sub`，本轮改逐行状态机）+ `pyside-orbit`（T67 已就位）。
+**交叉验证**：161 个非转发类型（14 个 `@orbit-forward` 壳除外）的 token 集合与 idd 扫描器 **0 差异**。
+
+### 三、结果（账实）
+
+- 类型 **175 不变**、模块计数不变、a11y 分布不变（interactive 45 · semantic 35 · decorative 95）。
+- 指纹 `69e5852d6dbe358e` → **`d52b85b61bfc505f`**；`NovaDataGrid` **61 / 17 / 15**（原 80/17/23）。
+- **真公共面零删除**的硬证据：13 个 `@orbit-forward` 转发壳与 **pyside-orbit 0.3.0 冻结面（`644cf64d96dfb13b`）逐成员零差异**。
+- 删除项逐条核验：全是 `onXxxChanged()` 回调与 delegate 内辅助函数；`NovaBtnDropdown` 的 `show/hide/toggle` 真方法**保留**。
+- 生成物联动：`gen_apidocs`（25 组件页 + AI 包 `7679e503950c8feb` + 站点层）、`gen_component_list`（计数下降）。
+
+### 四、新增护栏（防回退）
+
+- `scripts/check_api_freeze.py::check_surface_tiers`：**冻结面 vs 独立重扫的根层集合逐组全等** ——
+  冻结面多一项 = 收了非根层成员（污染），少一项 = 漏收；另锁「无公开属性」基线白名单
+  = `NovaMorphPool`（单例，只有公共方法）/ `NovaSpace`（纯布局占位）。
+- `tests/test_t68_surface_tiers.py` **12 项**：委托/内联组件排除 · 注释伪码不入面也不参与定层 · 剥注释保留行数 ·
+  默认值与行内注释仍从**原文**取 · 门禁四类反例（污染 / 漏收 / 重复 / 空 props 越界）必须变红 · 真库全绿。
+- **顺带修绿一处假测试**：`test_t58_migration::test_member_sets_match_orbit_impl` 原用 `sorted(glob)[-1]` 字符串排序
+  取「最新清单」，实际取到 `nova-api-1.9.0.json`（旧口径成员数恰好也对得上 → 假绿），改按版本号数字排序。
+
+### 五、治理重锚（重签的必然伴随动作）
+
+新建 `parity/archive/governance-baseline-t68.json`：冻结锚 1.18.0/175/`d52b85b61bfc505f`；
+**19 指标 + 1 集合现读与 T60 基线逐项零倒退**（不因重锚放宽水位）；`usage_matrix` / `usage_gaps` 签名随重冻前移。
+`parity/governance_rules.json` 的 `frozen_anchors.fingerprint` / `ratchet_policy.baseline_body` / `calibration_note`
+三处前移；T84 / T60 / T59 基线保留史料不回改。
+
+### 六、门禁实测
+
+| 门禁 | 结果 |
+|---|---|
+| static（a11y / 冻结 / qmllint） | **3/3 PASS**（a11y 175/175 · 冻结零漂移 · qmllint 0 error / 571 warning 在预算内） |
+| dynamic | **7/9**（perf：冷启动 981ms>800ms + 维度 2 六组件超 5ms = **T50-C 存量挂账**；visual：环境缺 `numpy` —— 均与本次无关） |
+| 棘轮 / 治理五重 | **80/80** / 29/29 PASS |
+| t45 / t46 / d1 | **60/60** · **64/64** · **21/21** |
+| `audit_ceiling` | **23/23 + 69/69 + RTL 23/23 + 断链 0（660 条）** |
+| `audit_v2_compat` | 五检 PASS（C1~C5） |
+| `verify_gallery` | **10/10** |
+| `gen_usage_matrix` / `gen_usage_gaps --check` | PASS |
+| 定向 pytest | **49 passed**（test_api_freeze / test_t58_migration / test_t68_surface_tiers） |
+| nova-idd pytest | **137 → 139 passed** |
+
+### 七、诚实边界
+
+- **同层内联组件的兄弟声明**仍可能被收（`component X: Item` 若与根属性同缩进，属 QML 非常规写法，库内 0 例）。
+- **跨行属性声明**仍会漏（`property int a: 1` 换行写 `:` 后续），行级正则的固有边界；`docs/API_FREEZE.md §5` 已如实登记。
+- `visual` 门禁的红是**环境缺 `numpy`**（`test_visual._diff` 直接 `import numpy`，pyproject 未声明该依赖），与本次改动无关。
+- **零** commit / push / tag / 升版 / PyPI。
+
+## 🆕 12-09 T60 · 目录整理：nova LayoutShell 只余转发壳 / orbit 分 LayoutShell+Controls（本段为现行；下方 T58 及更早全部为史料，逐字不回改）
+
+**伙伴三问**：① 从 pyside-nova 迁移出的组件不删除吗？② LayoutShell/ 下的两个组件移到父目录？③ pyside-orbit 的 14 个组件移入 LayoutShell?
+
+### 一、裁定与理由（先答再说改了什么）
+
+| 问 | 裁定 | 理由 |
+|---|---|---|
+| ① 转发壳删不删 | **保留到 2.0 再删** | 现在硬删 = 公共面 175 → 161 类型 = breaking，nova 必须升 2.0.0、冻结面重签、写迁移指南、orbit 依赖下限随之抬。转发壳各 9 行（DataGrid 17 行）零逻辑，是标准兼容层，不是残留垃圾。1.18.x 全系列保留，保老 `import Nova.Controls` / `import Nova.Composite.LayoutShell` 零破坏。 |
+| ② Window / MediaPlayer 移不移 | **移到 `Composite/` 父目录** | 它俩是 App Extensions 对标面板，不是布局骨架；移后 `LayoutShell/` 只余纯转发壳，目录语义一眼可读。与 10 个布局原语同法：`git mv` + qmldir `../` 转发，模块 URI 与公共面零变化。 |
+| ③ orbit 要不要收进 `LayoutShell/` | **分 `LayoutShell/`(13) + `Controls/`(1)** | 分组更直观，但 DataGrid 属数据控件、不能塞进 LayoutShell，故二分。模块 URI 恒 `Nova.Orbit`，`import` 写法不变 —— 物理归档不等于模块变更。 |
+
+### 二、改了什么
+
+**nova 侧**
+- `git mv Composite/LayoutShell/NovaWindow.qml Composite/NovaWindow.qml`、同 `NovaMediaPlayer.qml`；两文件头注释补 T60 迁移注记。
+- `LayoutShell/qmldir`：两类型改 `1.0 ../NovaWindow.qml` / `../NovaMediaPlayer.qml`；头部补 T60 校准块（① 上移说明 ② 13 壳计划 2.0 移除）。
+- `LayoutShell/README.md` 现状横幅重写：本目录**只余 13 个 9 行转发壳**，10 原语与 2 个 App Extensions 均在父目录；明示 2.0 移除计划。
+- 指纹口径：`gen_api_freeze._nova_rel()` 新增（`posixpath.normpath`），`audit_v2_compat` 同步 —— 修掉自 T29-B 起就存在的 `Composite/LayoutShell/../NovaSidebar.qml` 类脏路径（12 条）。
+
+**orbit 侧**
+- 新建 `qml/Nova/Orbit/LayoutShell/`（13 壳）与 `Controls/`（NovaDataGrid），`qmldir` 路径全部带子目录前缀；补物理分组注记。
+- `check_all`：`glob` → `rglob`、`QML_ROOT / f"{comp}.qml"` → `qml_map()`；新增「物理分组 LayoutShell=13 / Controls=1」「qmldir 路径全存在」三项断言，**46/46**。
+- `tests/test_ai_report_signature.py` / `test_shell_app_icons.py` 的 `SHELLS` 常量加 `LayoutShell`；`test_datagrid_data_layer.py` 改断言 `Controls/NovaDataGrid.qml`。
+- `docs/MIGRATION_FROM_NOVA.md` 补「物理分组（T60）」目录树 + 工具链禁猜路径说明。
+
+### 三、五处「不修就静默洗空」的坑（本轮最值钱的部分）
+
+orbit 一拆目录，**所有按 `Orbit/<类型名>.qml` 猜路径的代码都会落空**，而落空的表现不是报错、是"静默回退到 nova 转发壳"——13 个类型的成员表会变 0、静态扫描会误判 13 项 FAIL、AI 包会被洗空：
+
+1. `nova/scripts/audit_ceiling.py` `_orbit_map()`：静态扫描改从 orbit qmldir 解析（否则 13 项 RTL/动效/反模式全判 FAIL）。
+2. `nova/scripts/check_a11y.py` `_orbit_map()`：a11y 转发回读同上（否则 interactive 判缺项）。
+3. `nova/scripts/gen_apidocs.py` `_orbit_qml_map()`：AI 包与组件页成员表同上。
+4. `nova/scripts/gen_api_freeze.py` `_orbit_map()`：**冻结面源头**——修前实测 13 壳 + DataGrid 成员全 0，冻结面被洗空。
+5. `orbit/scripts/check_all.py` `qml_map()`：自家物理清单。
+
+修前实测抓到的证据：`gen_api_freeze` 重签后 `NovaKiosk` 0/0/0、`NovaDataGrid` 0/0/0；修后恢复 22/5/5 与 80/17/23。
+
+### 四、门禁实测
+
+- **nova**：static **3/3**（a11y 175/175 · 冻结 175/`69e5852d6dbe358e` · qmllint 0 error/571 warning）· `audit_ceiling` **23/23 + 69/69 + RTL 23/23 + showcase 11/11 + 断链 0** · 棘轮 **80/80**（新基线 `governance-baseline-t60.json`，signature `978af113df4e1d88`）· `gen_governance_baseline --check` 五重 PASS · `audit_v2_compat` 五检 PASS · `verify_gallery` **10/10** · `mkdocs --strict` rc=0。
+- **nova pytest（29 文件分片）**：23 文件 PASS；`test_a11y`（24 passed）/`test_smoke`（**322 passed**，含画廊加载）/`test_perf` 在**干净 PATH**（剔除 `E:/Qt6/msys64/mingw64/bin` 等 3 个分量）下全绿 → 正常 PATH 下的 `0xc0000374` 堆损坏**确认是坑位 49**，非本轮引入。`test_visual` 缺 numpy（环境）· `test_soak` 设计为 24h 长跑（不传 `--soak-hours` 即超时）· `test_t49_new_components` 复跑 2 次全 PASS（概率性）。
+- **orbit**：`check_all` **46/46** · pytest **34 passed** · `verify_gallery` **13/13** · `verify_demos` **12/12**；冻结面 14 类型 / **`16785bc2fe8316d0`**。
+- **零** commit / push / tag / 升版 / PyPI。orbit 对外发版建议 **0.3.0**（+1 公共类型 additive），仍待明示。
+
+---
+
+## 🆕 12-09 T58 · NovaDataGrid 提升控件跨库迁 pyside-orbit（史料；上方 T60 为现行；下方 T57 及更早全部为史料，逐字不回改）
+
+**① 为什么迁**：T55/T56 立了「nova = 纯粹对标 Quasar 的组件库 / orbit = 提升库」，并把 13 个自研提升组合壳迁 orbit。`NovaDataGrid`（TableView 真虚拟化 + Python 数据管道 + 列级委托 + 内联编辑 + 展开行/分组树/Grid 视图）同样**超出 Quasar 对标范畴**，属提升控件；留在 nova 会出现「提升组件在 nova、提升壳在 orbit」的归属撕裂。伙伴「接着做 58」→ 本轮按 T56 同法整体迁移。
+
+**② 三件套整体迁移（不迁一半）**：
+- **QML**：`pyside_nova/qml/Nova/Controls/NovaDataGrid.qml`（1974 行）→ `pyside_orbit/qml/Nova/Orbit/NovaDataGrid.qml`，**逐字保留**，仅把首行路径换成 orbit 并在原描述头之后追加「T58 跨库迁入注记」；原描述头保持在 `parse_qml` 读的第 2~4 行，故 AI 包/文档页描述不被洗掉。nova 侧同名文件降为 25 行薄壳：`@orbit-forward` + `import Nova.Orbit 1.0 as Orbit` + `Orbit.NovaDataGrid { }`。
+- **Python 数据层**：`pyside_nova/datagrid/{model,proxy}.py`（460 / 921 行）→ `pyside_orbit/datagrid/`；nova 同名包只剩 `__init__.py` 转发 shim（`from pyside_orbit.datagrid import ...`，缺 orbit 时抛带指引的 `ModuleNotFoundError`，不静默）。实测 `pyside_nova.datagrid.X is pyside_orbit.datagrid.X` 为同一类对象。
+- **demo**：`examples/controls/datagrid_demo/`（main.py 311 行 + main.qml 400 行 + data.py + README + 两张截图 + verify_offscreen.py）整体迁 `pyside-orbit/examples/controls/datagrid_demo/`，入口 `main.py`→`run.py`；`find_repo_root()` 哨兵改 `src/pyside_orbit/qml/Nova/Orbit`、`init_nova`→`init_orbit`、数据层 import 改 orbit；`main.qml` 加 `import Nova.Orbit as Orbit` 并用限定名 `Orbit.NovaDataGrid`（**nova.Controls 仍导出同名转发壳，两个模块同时裸 import 会歧义**，这是迁移后唯一需要留神的写法差异）。
+
+**③ 零破坏口径（实测）**：nova qmldir 仍导出 `NovaDataGrid 1.0 NovaDataGrid.qml`；冻结面 **175 类型 / `86e9e6c9ec4a09c0`** 与迁移前逐字一致（`gen_api_freeze._forward_src` 按标记回读 orbit 真身，80 props / 17 signals / 23 methods 全在）；三条 import 路径（nova 壳 / orbit 真身 / 双库限定）离屏实例化均 `rc=0`，模块级成环（Controls ↔ Orbit）实测不影响解析。
+
+**④ 门禁与生成链校准（三处必修）**：
+- `scripts/check_a11y.py`：新增 `@orbit-forward` 回读（否则 interactive 转发壳零 `Accessible.*` 会被判缺项）；`docs/A11Y_MATRIX.md` 增「实现」列（nova / orbit（转发壳）），现行 **175/175**（interactive 45 · semantic 35 · decorative 95）。
+- `scripts/gen_apidocs.py build()`：AI 包原按 nova 壳 `parse_qml`，重跑会把已迁 14 个组件的成员表洗空（T56 遗留盲区，本轮首次暴露）→ 同样走 `_forward_src`。重生成：逐组件页 25 页、AI 包 175 类型 + 16 页（指纹 `2738f4ac7738a6b0`）。
+- `examples/gallery/main.qml` + `main.py`：**画廊跟着实现走** —— 删 `pageDataGrid` 页与导航项、删 datagrid 数据管道注入，主画廊 26 → **25 页**（末页回到 `NovaMarkdown`）；nova 侧 `verify_gallery` 仍 10/10。
+
+**⑤ orbit 侧新增门禁能力**：`scripts/check_a11y.py` 增 interactive 分支（role+name+activeFocusOnTab+Keys.on*+NovaFocusRing），表内加 `NovaDataGrid (interactive, Table, a11yLabel → title)` → **14/14**；`gen_api_freeze.py` 修 `PROP_RE`（原正则要求 `property <a> <b> <c>:` 三段，`property var x: 1` / `property alias s: _s.data` 一律不匹配 → 13 个组合壳 props 恒 0，冻结面「有清单无属性」）→ 全库属性入账，冻结面重签 **14 类型 / `da2ca8ecf8f5fb23`**；`check_all.py` 13→**14 类型**、依赖边界对 DataGrid 放行 `QtQuick.Controls/Layouts`+`QtQml.Models`+`Nova.Behaviors`、画廊判据改「页名 = 组合壳集（EXPECT 去 NovaDataGrid，其预览由 demo 承载）」、新增 datagrid demo 契约 → **43/43**；`verify_demos.py` 增 `DEMO_ROOTS` 名→目录映射（控件类 demo 在 `controls/`，组合壳在 `layout_shell/`）→ **12/12**；新增 `tests/test_datagrid_data_layer.py`（数据层 6 项 + 迁移契约 4 项）→ orbit pytest **34 passed**。
+
+**⑥ 踩坑与修法**：① demo 迁 orbit 后门禁跑出 `Cannot read property 'lastSlot' of null` —— 探针把 `app.exec()` 打成立即返回，`main()` 局部管道对象先被 GC（坑位 77 同源），在 `run.py` 里把 `(table, filter_proxy, paged_proxy, pagination, stats, stream)` 挂 `app._nova_keep_alive` 保活，真跑与探针两种跑法账实一致。② demo 文件 CRLF，逐行字符串替换前须统一换行再回写，否则 `AssertionError` 假缺行。③ 冻结面首轮 props=0 暴露出 orbit 解析器缺陷（见 ⑤），顺手修好而不是绕过。
+
+**⑦ 门禁实测**：nova static **3/3**（a11y 175/175 · 冻结零漂移 `86e9e6c9ec4a09c0` · qmllint 0 error / 571 warning 全在预算）· `audit_ceiling` **23/23 + 69/69 非法入参 + RTL 23/23 + showcase 11/11** · 棘轮 **80/80** · `verify_gallery` **10/10** · `test_nova_datagrid` **15 passed** · `test_t58_migration` **10 passed**；orbit `check_all` **43/43** · pytest **34 passed** · `verify_demos` **12/12** · `verify_gallery` **13/13**。**零** commit / push / tag / 升版 / PyPI（orbit 仍 0.2.0，nova 仍 1.18.0）。
+
+**⑧ 挂账（须伙伴明示）**：orbit `pyproject.toml` 的 `version = "1.18.0"`（nova 模板残留）与 `dependencies = pyside-nova>=2.0` 字面仍未动（伙伴「先别动 pyproject」）；orbit 新增 1 个公共类型属 additive，**对外发版时建议 0.2.0 → 0.3.0**，本轮不自行升版。
+
+
+
+## 🆕 12-09 T57 · 画廊拆分：nova 10 原语页 / orbit 13 提升壳页（史料；上方 T58 为现行；下方 T55+T56 及更早全部为史料，逐字不回改）
+
+**① 为什么拆**：T55 把 13 个提升组合壳的实现迁 orbit、T56 把 11 个 demo 迁走，但 `examples/gallery/layout_shells.qml` 仍是 21 项混装（10 原语 + 11 提升）。留在 nova 会出现「nova 的画廊里跑 orbit 组件」的错位，拆开的准则是**画廊跟着实现走**。
+
+**② nova 侧（10 页）**：`shellNames` / `shellPages` 21 → 10（Sidebar / TopNavigation / DualSide / TabShell / ThreeColumn / Compare / CardGrid / Modal / DrawerPanel / BlankPage）；删 11 个提升壳页组件 + 从未被引用的 `slotBlock` 死组件；标题改「布局原语（10 项 · Quasar Layout 对标）」；`layout_shells.py` 应用名改 `pyside-nova-layout-primitives`。换行 CRLF 逐字节保持。
+
+**③ orbit 侧（13 页）**：新建 `examples/gallery/layout_shells.{qml,py}` —— 11 页逐字沿用 T56 迁入版本（含 `pgAIReport` 的三槽接线），另补 `NovaKiosk`（brand/roleBar/page/alarm/status/gate/overlay 七槽）与 `NovaSmart`（brand/horizon/nav/stage/detail/status/gate 七槽）两页；调参面板接真实属性（`alarmSize` / `alarmCollapsed` / `navWidth` / `horizonCollapsed`）。踩到一处真实契约差异：`NovaSmart` **没有** `overlaySlot`（Kiosk 有），首版照抄 Kiosk 写法导致整画廊 `Cannot assign to non-existent property "overlaySlot"` 加载失败 —— 已按各自 qmldir/源码属性表逐项核对。
+
+**④ 新门禁**：两侧 `scripts/verify_gallery.py` —— **逐页独立子进程**（坑位 49 隔离），三道判据（子进程 rc=0 / 预览 `Loader.item` 非空 / Qt 消息流无 `is not a type` `Cannot assign` `is not defined` 等硬错误）；`tests/test_gallery_split.py` 4 项契约（页名集合=归属集、页组件数、`shellPages` 挂载数、orbit 侧不引 nova LayoutShell）；orbit `check_all.py` 36 → **41 项**。
+
+**⑤ 文档校准**：双 README 画廊指引（26 页主画廊 / 10 页原语画廊 / 13 页 orbit 画廊 + `verify_gallery`）；`docs/controls/NovaAIReport.md` 的 Gallery 页与 `app-aireport.svg` 资产路径改指 orbit；`docs/PARITY.md` / `docs/prescript/SPEC_FREEZE.md` 的「15 页 Gallery」旧口径同步；orbit 双 README 加「演示与画廊」段、`docs/MIGRATION_FROM_NOVA.md` 加「独立画廊」节。
+
+**⑥ 门禁实测**：nova static **3/3**（a11y / 冻结零漂移 / qmllint 0 error）· `test_layout_shells + test_api_freeze + test_t29_migration` **66 passed** · `test_gallery_split` **4 passed** · `verify_gallery` **10/10** · `mkdocs --strict` 通过 · `gen_apidocs` 重生成（25 页 + AI 包 16 页，指纹 `d103784bf18838e4`）；orbit `check_all` **41/41** · pytest **25 passed** · `verify_gallery` **13/13** · `verify_demos` **11/11**。**零** commit / push / tag / 升版 / PyPI。
+
+## 🆕 12-09 T55+T56 · 13 提升壳跨库迁 orbit + 11 demo / 3 测试随迁（史料；上方 T57/T58 为现行；下方 12-02 及更早全部为史料，逐字不回改）
+
+**① 定位与边界（伙伴明示）**：`pyside-nova` = 纯粹对标 Quasar 的组件库；`pyside-orbit` = 提升库（自研组合壳 / AI 工作台 / 意图轨道 / Kiosk / 智慧工厂）。13 个自研提升组合壳（SetupWizard / Desktop / Mobile / FlexLayout / Chat / Agent / DE / Copilot / AIReport / Orbit / Incubator / Kiosk / Smart）实现迁 `pyside-orbit`（模块 `Nova.Orbit`，0.2.0）。**不迁**：10 个通用布局原语（Quasar Layout 对标本体）+ `NovaWindow` / `NovaMediaPlayer`（App Extensions 对标 QWindow/QMediaPlayer）。内部耦合整组迁移：DE→Agent、Copilot→Agent+DE、Orbit→Chat。
+
+**② 零漂移设计**：nova 侧改**同名薄转发壳**（`// @orbit-forward: <T>` + `import Nova.Orbit 1.0 as Orbit` + `Orbit.<T> { }`，别名限定防自引用循环）。`gen_api_freeze.py` 识别 `@orbit-forward` 后从 orbit 源解析成员 → 冻结面 `1.18.0` / **175 类型 / `86e9e6c9ec4a09c0` 零漂移**，无需升 major；`check_qmllint.py` 加 orbit import path 消除 13 条假阳性；`init_nova()` 增 `_register_orbit_import_path()` **软接入**（orbit 在则注册导入路径、不在则跳过 —— 反向硬依赖会与 orbit→nova 成环，故不声明）。
+
+**③ demo 与测试随迁（T56）**：11 个专属 demo（`setup_wizard/desktop/mobile/flex_layout/chat/agent/de/copilot/ai_report/orbit/incubator`）→ `pyside-orbit/examples/layout_shell/`，改写 `init_nova`→`init_orbit`、`import Nova.Composite.LayoutShell`→`import Nova.Orbit`、`nova-demo-*`→`orbit-demo-*`、ai_report `REPO_ROOT` 哨兵改 `pyside_orbit`；nova 保留 10 个原语 demo。`test_demo_window_icons` / `test_shell_app_icons` / `test_ai_report_signature` 整文件迁 orbit；`test_app_icons` 收缩为「3 枚品牌徽标 + 13 枚 app 图标零残影 + qrc 仅 3 别名」；`test_t29_migration §6` 判别锚校准为「本库零 hsvHue 派生」并新增转发壳三件套契约测试；orbit `tests/` 由空到 **25 passed**。
+
+**④ 工具链校准（三处必修 + 一处存量缺陷）**：`audit_ceiling.py` demo 清单 21→10（+Gallery）、静态扫描按 `@orbit-forward` 扫 orbit 真身；顺带修 `_strip_comments` **不剥行尾注释**的存量缺陷（NovaSmart 行尾「能力域占位」被当可见文案误判）。`audit_showcase.py` nova 侧收 10 项，orbit 新建同名脚本（11 项，改接 `init_orbit`）。`gen_apidocs.py` 增 `_forward_src()` + 组件页「实现」行 —— **不改则重跑生成器会把 13 页描述与成员表洗空**。
+
+**⑤ 新增门禁与实测**：orbit 新建 `scripts/verify_demos.py`（11 demo 逐子进程离屏实例化，三道判据）→ **11/11 PASS**；`check_all.py` 25 → **36 项**（+11 条 demo 结构契约）。nova：static **3/3**（a11y 175/175 · 冻结零漂移 · qmllint 0 error）、`audit_ceiling` **PASS 23/23**（23 字面量 · 11 showcase · 69/69 非法入参 · RTL 23/23 · 断链 0/660）、棘轮 **80/80**、分片 pytest **22 文件 PASS / 0 FAIL / 2 CRASH**（`test_a11y`/`test_smoke` = 坑位 49 上游边界）；orbit：check_all **36/36** · pytest **25 passed** · 三态出图 **33/33**。
+
+**⑥ 环境与挂账**：env 补 `setuptools>=77` 后 `pip install -e pyside-orbit --no-deps --no-build-isolation`（`--no-deps` 绕开 pyproject 的 `pyside-nova>=2.0`；按伙伴「先别动 pyproject」，该字面与 `version = "1.18.0"` 均未动）。**待伙伴拍板**：① pyproject 版本/依赖双字面（元数据实测 `pyside-orbit 1.18.0` vs `__about__ 0.2.0`）② 第二批 `NovaDataGrid` 迁 orbit ③ 画廊拆分（nova 10 页 / orbit 13 页）。**零** commit / push / tag / 升版 / PyPI。
 
 ## 🆕 12-02 12:2x · Quasar 官方应用扩展 9 项完现（CSA「研读、精读后，完现9项」+「请继续完成未完成的任务。」；下方 T84 及更早为史料、逐字不回改）
 

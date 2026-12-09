@@ -156,16 +156,8 @@
    "params": "fn, wait, options"
   },
   {
-   "name": "invoke",
-   "params": ""
-  },
-  {
    "name": "throttle",
    "params": "fn, limit, trailing"
-  },
-  {
-   "name": "run",
-   "params": ""
   },
   {
    "name": "frameDebounce",

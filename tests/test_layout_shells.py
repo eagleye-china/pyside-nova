@@ -1,9 +1,9 @@
 # tests/test_layout_shells.py
-# Prescient Layout Shell 20 项组合根容器测试：解析 / 实例化 / 槽位 / 主题 / 边界（组合宪法 0.2.0 第 8 章门禁）
-"""20 项 Prescient Layout Shell 的组合契约测试。
+# Prescient Layout Shell 12 项（T69 后）组合根容器测试：解析 / 实例化 / 槽位 / 主题 / 边界（组合宪法 0.2.0 第 8 章门禁）
+"""12 项 Prescient Layout Shell（T69 后）的组合契约测试。
 
 覆盖宪法第 8 章第 3 条的四类用例：
-1. 解析+实例化：20 类型逐个逐字面量实例化（qmllint 只查静态，实例化才抓运行时属性错误）
+1. 解析+实例化：12 类型逐个逐字面量实例化（qmllint 只查静态，实例化才抓运行时属性错误）
 2. 槽用例：标准槽 alias 注入后子项真实挂载
 3. 明暗主题用例：切主题零异常
 4. 边界参数用例：非法尺寸/枚举入参自动钳制不崩
@@ -21,15 +21,12 @@ from PySide6.QtQml import QQmlComponent
 
 from conftest import ALIVE, close_alive
 
+# T69（1.19.0）：13 个提升组合壳退场（实现与门禁在 pyside-orbit），本库只测 10 原语 + 2 应用扩展。
 SHELLS = [
     "NovaSidebar", "NovaTopNavigation", "NovaDualSide", "NovaTabShell",
     "NovaThreeColumn", "NovaCompare", "NovaCardGrid", "NovaModal",
-    "NovaDrawerPanel", "NovaSetupWizard", "NovaBlankPage", "NovaDesktop",
-    "NovaMobile", "NovaFlexLayout", "NovaChat",
-    "NovaAgent", "NovaDE", "NovaCopilot", "NovaOrbit", "NovaIncubator",
-    "NovaAIReport",
-    "NovaKiosk",
-    "NovaSmart",
+    "NovaDrawerPanel", "NovaBlankPage",
+    "NovaWindow", "NovaMediaPlayer",
 ]
 
 
@@ -127,14 +124,3 @@ NovaThreeColumn {{ width: 1024; height: 768; treeSize: {bad}; detailSize: {bad} 
 """
     obj = _create(engine, qml)
     assert obj is not None
-
-
-def test_flex_invalid_columns_clamped(engine):
-    """FlexLayout 列数越界钳制到 1~4 并发 layoutChanged。"""
-    obj = _create(engine, """
-import QtQuick
-import Nova.Composite.LayoutShell 1.0
-NovaFlexLayout { columns: 99 }
-""")
-    assert obj is not None
-    assert obj.property("_cols") in (1, 2, 3, 4)

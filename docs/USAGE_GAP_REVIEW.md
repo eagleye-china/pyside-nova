@@ -1,7 +1,7 @@
 # Quasar Usage · REVIEW 分层复核与真缺口清单
 
 > 生成物，禁手改。法源：`parity/usage_matrix.json` + `parity/gap_review_rules.json` + `api` 冻结面。
-> 台账签名 `7f54c230e1ccea3d…` · 本页签名 `470cb728612f1f16…`
+> 台账签名 `dfe335b52172639c…` · 本页签名 `9dbe765f0bc1343c…`
 
 > **本层零源码改动、零指纹重签**：先从 REVIEW 剥离框架差异与文档复用虚高，
 > 剩下的真缺口候选交 CSA 确认后，才进入「改 QML + 重签 147 指纹」阶段。
@@ -82,7 +82,7 @@
 
 文档页：<https://v2.quasar.dev/vue-components/splitter>
 
-已有能力词（api 冻结面能力词集，最多 25 项）：`a11yLabel`、`after`、`afterClass`、`before`、`beforeClass`、`currentSize`、`dark`、`disable`、`emitImmediately`、`horizontal`、`limits`、`modelToPx`、`modelValue`、`pxToModel`、`resized`、`reverse`、`ro hoverState`、`ro pressedState`、`ro t49CapsNovaSplitter`、`separatorAriaLabel`、`separatorClass`、`separatorContent`、`separatorStyle`、`stepBy`、`unit`
+已有能力词（api 冻结面能力词集，最多 25 项）：`a11yLabel`、`after`、`afterClass`、`before`、`beforeClass`、`currentSize`、`dark`、`disable`、`emitImmediately`、`horizontal`、`limits`、`modelToPx`、`modelValue`、`pxToModel`、`resized`、`reverse`、`ro t49CapsNovaSplitter`、`separatorAriaLabel`、`separatorClass`、`separatorContent`、`separatorStyle`、`stepBy`、`unit`、`updateModelValue`
 
 | # | 用法分组 | Quasar 用法标题 | 上游项 |
 |---|---|---|---|
@@ -93,7 +93,7 @@
 
 文档页：<https://v2.quasar.dev/vue-components/button-dropdown>
 
-已有能力词（api 冻结面能力词集，最多 25 项）：`a11yLabel`、`autoClose`、`beforeHide`、`beforeShow`、`click`、`cover`、`disable`、`disableDropdown`、`disableMainBtn`、`dropdownIcon`、`fit`、`hidden`、`hide`、`hover`、`icon`、`iconRight`、`label`、`modelValue`、`noIconAnimation`、`onHidden`、`onShown`、`persistent`、`ro t38CapsNovaBtnDropdown`、`show`、`shown`
+已有能力词（api 冻结面能力词集，最多 25 项）：`a11yLabel`、`autoClose`、`beforeHide`、`beforeShow`、`click`、`cover`、`disable`、`disableDropdown`、`disableMainBtn`、`dropdownIcon`、`fit`、`hidden`、`hide`、`hover`、`icon`、`iconRight`、`label`、`modelValue`、`noIconAnimation`、`persistent`、`ro t38CapsNovaBtnDropdown`、`show`、`shown`、`size`、`split`
 
 | # | 用法分组 | Quasar 用法标题 | 上游项 |
 |---|---|---|---|
@@ -103,7 +103,7 @@
 
 文档页：<https://v2.quasar.dev/vue-components/rating>
 
-已有能力词（api 冻结面能力词集，最多 25 项）：`a11yLabel`、`ariaOf`、`disable`、`halfColor`、`icon`、`iconAriaLabels`、`iconHalf`、`iconSelected`、`max`、`modelValue`、`name`、`noDimming`、`noReset`、`quantize`、`readonly`、`ro dimmed`、`ro fill`、`ro iconColor`、`ro iconName`、`ro spacing`、`ro step`、`ro t49CapsNovaRating`、`ro txt`、`selectedColor`、`setValue`
+已有能力词（api 冻结面能力词集，最多 25 项）：`a11yLabel`、`ariaOf`、`disable`、`halfColor`、`icon`、`iconAriaLabels`、`iconHalf`、`iconSelected`、`max`、`modelValue`、`name`、`noDimming`、`noReset`、`quantize`、`readonly`、`ro spacing`、`ro step`、`ro t49CapsNovaRating`、`selectedColor`、`setValue`、`size`、`stepBy`、`tapAt`、`tint`、`tipOf`
 
 | # | 用法分组 | Quasar 用法标题 | 上游项 |
 |---|---|---|---|

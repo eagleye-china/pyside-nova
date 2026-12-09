@@ -107,62 +107,6 @@
    "default": ": ({})",
    "doc": "anchor → blockIndex，跳转 O(1)",
    "line": 42
-  },
-  {
-   "name": "_isFence",
-   "type": "bool",
-   "readonly": true,
-   "default": ": modelData.kind === \"fence\"",
-   "doc": null,
-   "line": 376
-  },
-  {
-   "name": "_isTable",
-   "type": "bool",
-   "readonly": true,
-   "default": ": modelData.kind === \"table\"",
-   "doc": null,
-   "line": 377
-  },
-  {
-   "name": "_isHr",
-   "type": "bool",
-   "readonly": true,
-   "default": ": modelData.kind === \"hr\"",
-   "doc": null,
-   "line": 378
-  },
-  {
-   "name": "_isImage",
-   "type": "bool",
-   "readonly": true,
-   "default": ": modelData.kind === \"image\"",
-   "doc": null,
-   "line": 379
-  },
-  {
-   "name": "_isBody",
-   "type": "bool",
-   "readonly": true,
-   "default": ": !blockItem._isFence",
-   "doc": null,
-   "line": 380
-  },
-  {
-   "name": "_isHead",
-   "type": "bool",
-   "readonly": true,
-   "default": ":",
-   "doc": null,
-   "line": 441
-  },
-  {
-   "name": "_align",
-   "type": "string",
-   "readonly": true,
-   "default": ":",
-   "doc": null,
-   "line": 443
   }
  ],
  "signals": [

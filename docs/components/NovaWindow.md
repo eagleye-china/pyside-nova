@@ -1,13 +1,13 @@
 # NovaWindow · 组合根容器
 
-> **模块** `Nova.Composite.LayoutShell` · **分类** 未分类 · **pyside-nova 1.18.0** · API 冻结指纹 `86e9e6c9ec4a09c0` · **25/25 天花板销号** · a11y `decorative`
+> **模块** `Nova.Composite.LayoutShell` · **分类** 未分类 · **pyside-nova 1.19.0** · API 冻结指纹 `e3806f07d68ef65d` · **模块内 12 项 · 六维天花板机检** · a11y `decorative`
 > 本页由 `scripts/gen_apidocs.py` 从冻结事实源自动生成，**禁止手工编辑**；重跑生成器即可同步。
 
 ## 概览
 
-NovaWindow —— 浮动/可移动/可缩放的内嵌伪窗口面板（对标 Quasar QWindow 官方应用扩展） 上游：Floating, movable and resizable window panels。 ⚠️ EGLFS 硬约束：Kiosk 主力图形栈同一时间仅支持一个全屏窗口，故本组件实现为 QML Item「面板」 而非真多 Window；拖拽标题栏 + 八向缩放手柄 + 置顶层级全部在单窗口内完成，文档明示差异。
+T60（2026-12-09）物理上移至 Composite/ 父目录：与 10 个布局原语同层， LayoutShell/ 现只余 10 原语 + 2 应用扩展（13 个转发展开件已于 1.19.0 退场）。 NovaWindow —— 浮动/可移动/可缩放的内嵌伪窗口面板（对标 Quasar QWindow 官方应用扩展） 上游：Floating, movable and resizable window panels。
 
-- **源码**：`Nova/Composite/LayoutShell/NovaWindow.qml`
+- **源码**：`Nova/Composite/NovaWindow.qml`
 
 ## Props
 
@@ -60,8 +60,8 @@ NovaWindow {
 
 ## 相关
 
-- [25 项组合根容器总览](index.md)
-- [75 张三态装配图索引](showcase.md)
-- [CARF-R 25/25 销号台账](../prescript/AUDIT_CEILING.md)
-- [组件清单（175 项）](../COMPONENT_LIST.md)
+- [12 项组合根容器总览](index.md)
+- [36 张三态装配图索引](showcase.md)
+- [CARF-R 销号台账](../prescript/AUDIT_CEILING.md)
+- [组件清单（161 项）](../COMPONENT_LIST.md)
 - [API 冻结清单](../API_FREEZE.md)

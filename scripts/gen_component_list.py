@@ -40,7 +40,7 @@ MODULE_LABEL = {
     "Nova.Behaviors": "Behaviors · 行为",
     "Nova.Services": "Services · 服务单例",
     "Nova.Design": "Design · 设计层",
-    "Nova.Composite.LayoutShell": "Composite/LayoutShell · 组合组件（15 项根容器）",
+    "Nova.Composite.LayoutShell": "Composite/LayoutShell · 组合组件（10 原语 + 2 应用扩展）",
 }
 A11Y_LABEL = {
     "decorative": "decorative（装饰）",

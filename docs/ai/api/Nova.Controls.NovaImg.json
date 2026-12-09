@@ -179,14 +179,6 @@
    "default": ": status === \"loading\"",
    "doc": null,
    "line": 62
-  },
-  {
-   "name": "elapsed",
-   "type": "bool",
-   "readonly": false,
-   "default": ": false",
-   "doc": null,
-   "line": 135
   }
  ],
  "signals": [
@@ -210,10 +202,6 @@
   },
   {
    "name": "_posHAlign",
-   "params": ""
-  },
-  {
-   "name": "onSpinnerTintChanged",
    "params": ""
   }
  ]

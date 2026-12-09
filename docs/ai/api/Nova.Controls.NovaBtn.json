@@ -297,14 +297,6 @@
    "params": ""
   },
   {
-   "name": "onTintChanged",
-   "params": ""
-  },
-  {
-   "name": "onVariantChanged",
-   "params": ""
-  },
-  {
    "name": "_rippleDia",
    "params": "x, y"
   },

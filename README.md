@@ -77,7 +77,7 @@ Quasar, not a port or fork of it ([relationship & credit](https://github.com/eag
 ┌──────────────────────────────────────────────────────────┐
 │  Business Applications        业务应用层                  │  pages · tools · data
 ├──────────────────────────────────────────────────────────┤
-│  Prescient Layout Shell       组合根容器层（23 项）        │  skeleton · slots · identity
+│  Prescient Layout Shell    组合根层（nova 12 · orbit 13）  │  skeleton · slots · identity
 ├──────────────────────────────────────────────────────────┤
 │  Controls / Behaviors         基础组件层                  │  buttons · lists · dialogs · forms
 ├──────────────────────────────────────────────────────────┤
@@ -262,9 +262,11 @@ NovaSidebar {
 ### Gallery
 
 ```bash
-python examples/gallery_launch.py             # full gallery (sidebar + 20 Shell pages)
-python examples/gallery/layout_shells.py      # gallery launcher
-python examples/layout_shell/agent/run.py     # one standalone Shell demo
+python examples/gallery_launch.py             # full gallery (sidebar + 25 component pages)
+python examples/gallery/layout_shells.py      # layout-primitive gallery (10 pages, per-page tuning)
+python scripts/verify_gallery.py              # 10 pages, one subprocess each (offscreen)
+python examples/layout_shell/sidebar/run.py   # one standalone layout demo (10 in total)
+cd ../pyside-orbit && python examples/layout_shell/agent/run.py   # elevated Shell demo (11, moved to pyside-orbit by T56)
 ```
 
 ## Project layout (src layout)

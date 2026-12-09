@@ -281,8 +281,8 @@ src/pyside_nova/qml/Nova/Composite/LayoutShell/
 ├── NovaFlexLayout.qml
 └── NovaChat.qml
 
-examples/layout_shell/<snake_case>/   # 15 个独立演示目录（main.qml + run.py）
-examples/gallery/layout_shells.qml    # Gallery 独立分组：15 页逐项预览 + 调参面板
+examples/layout_shell/<snake_case>/   # 10 个布局原语独立演示目录（main.qml + run.py；13 提升壳的 11 个 demo 于 T56 迁 pyside-orbit）
+examples/gallery/layout_shells.qml    # Gallery 独立分组：10 个布局原语页逐项预览 + 调参面板（13 提升壳页在 pyside-orbit）
 docs/COMPONENT_LIST.md   # 权威清单（命名 / 分类 / 身份元素）
 ```
 

@@ -227,30 +227,6 @@
    "default": ": _touched",
    "doc": null,
    "line": 154
-  },
-  {
-   "name": "cx",
-   "type": "real",
-   "readonly": true,
-   "default": ": width / 2",
-   "doc": null,
-   "line": 257
-  },
-  {
-   "name": "cy",
-   "type": "real",
-   "readonly": true,
-   "default": ": height / 2",
-   "doc": null,
-   "line": 258
-  },
-  {
-   "name": "rOuter",
-   "type": "real",
-   "readonly": true,
-   "default": ": width / 2 - 8",
-   "doc": null,
-   "line": 259
   }
  ],
  "signals": [
@@ -298,22 +274,6 @@
   },
   {
    "name": "valueText",
-   "params": ""
-  },
-  {
-   "name": "on_HChanged",
-   "params": ""
-  },
-  {
-   "name": "on_MChanged",
-   "params": ""
-  },
-  {
-   "name": "on_SChanged",
-   "params": ""
-  },
-  {
-   "name": "on_FaceChanged",
    "params": ""
   }
  ]

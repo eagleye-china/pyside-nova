@@ -197,14 +197,6 @@
    "line": 153
   },
   {
-   "name": "implicitHeight",
-   "type": "real",
-   "readonly": true,
-   "default": ": cardBody.childrenRect.height + 2 * NovaTheme.spacingL",
-   "doc": null,
-   "line": 227
-  },
-  {
    "name": "contentBox",
    "type": "alias",
    "readonly": true,

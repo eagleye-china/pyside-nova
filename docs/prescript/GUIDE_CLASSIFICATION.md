@@ -148,7 +148,7 @@ QML 源码无任何相对导入（全库扫描 0 命中），一律 `import Nova
 | R4 · 全端协同应用 | 桌面 + 移动 + 大屏 | `NovaDesktop` + `NovaMobile` + `NovaFlexLayout` + `NovaCopilot` |
 | R5 · 极简 Copilot 应用 | 单职能嵌入式协作 | `NovaDesktop`（或 `NovaMobile`）+ `NovaFlexLayout` + `NovaCopilot` |
 
-> 配方是**选型模板**，不是运行时依赖；组件库本身不实现配方解释器、装配器、校验器与证书签发器——这些由成品级 Demo `examples/layout_shell/incubator/main.qml` 作为业务注入示范，或由后续 CLI 工具链承载。
+> 配方是**选型模板**，不是运行时依赖；组件库本身不实现配方解释器、装配器、校验器与证书签发器——这些由成品级 Demo `pyside-orbit/examples/layout_shell/incubator/main.qml`（T56 后现址）作为业务注入示范，或由后续 CLI 工具链承载。
 
 ---
 

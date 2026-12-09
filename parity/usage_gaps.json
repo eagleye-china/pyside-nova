@@ -1,8 +1,8 @@
 {
   "schema": "nova-usage-gap-review/1",
-  "usage_matrix_signature": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
+  "usage_matrix_signature": "dfe335b52172639c6d1bb7d6dbf0343631c57530c4192c6d0de3187b7aa897f8",
   "rules_signature": "24f054859cff3e4fbfa202445d053e09283b67e2ca06bca098486db419efb59b",
-  "api_freeze": "nova-api-1.14.0.json",
+  "api_freeze": "nova-api-1.19.0.json",
   "honesty_boundary": [
     "TRUE_GAP_CANDIDATE 仅是「有 Nova 类型、剔除框架差异与文档复用后、能力词仍未机检命中」的候选，不等于确认功能缺失；逐项打磨前须人工/源码核验，不虚报。",
     "FRAMEWORK_SPECIFIC 为 Vue/Quasar 框架特有机制（router/scoped slot/QItem 等），Qt Quick 无对等，属合理面外，不作为 Nova 缺口。",
@@ -113,15 +113,14 @@
         "pxToModel",
         "resized",
         "reverse",
-        "ro hoverState",
-        "ro pressedState",
         "ro t49CapsNovaSplitter",
         "separatorAriaLabel",
         "separatorClass",
         "separatorContent",
         "separatorStyle",
         "stepBy",
-        "unit"
+        "unit",
+        "updateModelValue"
       ]
     },
     {
@@ -150,12 +149,12 @@
         "label",
         "modelValue",
         "noIconAnimation",
-        "onHidden",
-        "onShown",
         "persistent",
         "ro t38CapsNovaBtnDropdown",
         "show",
-        "shown"
+        "shown",
+        "size",
+        "split"
       ]
     },
     {
@@ -180,16 +179,16 @@
         "noReset",
         "quantize",
         "readonly",
-        "ro dimmed",
-        "ro fill",
-        "ro iconColor",
-        "ro iconName",
         "ro spacing",
         "ro step",
         "ro t49CapsNovaRating",
-        "ro txt",
         "selectedColor",
-        "setValue"
+        "setValue",
+        "size",
+        "stepBy",
+        "tapAt",
+        "tint",
+        "tipOf"
       ]
     }
   ],
@@ -9605,6 +9604,6 @@
       "reason": ""
     }
   ],
-  "generated_at": "2026-11-30T17:01:47+08:00",
-  "signature": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307"
+  "generated_at": "2026-12-09T16:18:20+08:00",
+  "signature": "9dbe765f0bc1343cb8f53b47f222c56db310865044754dad87be3e5767693a49"
 }

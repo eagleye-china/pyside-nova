@@ -4,7 +4,7 @@
 > 契约分类与门禁规则见 [A11Y.md](A11Y.md)；分类是审计结论：interactive=可操作控件，
 > semantic=只读语义元素，decorative=布局/装饰（**故意不挂** Accessible，避免屏读器噪声）。
 
-总计 155 个导出类型：interactive 38 · semantic 30 · decorative 87
+总计 161 个导出类型：interactive 44 · semantic 35 · decorative 82
 
 | 层 | 类型 | 分类 | Accessible.role | 可读名来源 | 键盘入口 | 按键路径 | 焦点环 | 门禁 |
 |---|---|---|---|---|---|---|---|---|
@@ -100,7 +100,6 @@
 | Controls | `NovaResizeObserver` | decorative | - | 尺寸观察行为 | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaBtnDropdown` | interactive | ButtonDropDown | a11yLabel → label | ✅ | ✅ | ✅ | ✅ |
 | Controls | `NovaBtnGroup` | semantic | Grouping | a11yLabel（可选） | ❌ | ❌ | ❌ | ✅ |
-| Controls | `NovaDataGrid` | interactive | Table | a11yLabel → title | ✅ | ✅ | ✅ | ✅ |
 | Controls | `NovaKnob` | interactive | Dial | a11yLabel → name | ✅ | ✅ | ✅ | ✅ |
 | Controls | `NovaLinearProgress` | semantic | ProgressBar | a11yLabel（i18n 后默认「加载中」） | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaPageScroller` | interactive | Button | a11yLabel → i18n「回到顶部/回到底部」 | ✅ | ✅ | ✅ | ✅ |
@@ -109,6 +108,22 @@
 | Controls | `NovaRouteTab` | interactive | PageTab | a11yLabel → label | ✅ | ✅ | ✅ | ✅ |
 | Controls | `NovaSlideTransition` | decorative | - | 过渡容器 | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaSplitter` | interactive | Splitter | a11yLabel（分离条另挂 separatorAriaLabel） | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaCircularProgress` | semantic | ProgressBar | a11yLabel（i18n 后默认「加载中」） | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaDateTime` | interactive | EditableText | a11yLabel → 格式化日期时间 | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaAudio` | semantic | Grouping | a11yLabel（播放器控制语义由内部按钮承担） | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaContextMenu` | semantic | Menu | a11yLabel（右键上下文菜单） | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaPopover` | semantic | Grouping | a11yLabel（锚定气泡浮层） | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaPageContainer` | decorative | - | 页面根容器，语义由内部 NovaPage 承担 | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaSection` | decorative | - | 语义分区容器，语义由内部内容承担 | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaPanel` | decorative | - | 通用面板容器，语义由内部内容承担 | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaFile` | interactive | Button | a11yLabel → label（文件选择触发器） | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaUploader` | interactive | Button | a11yLabel → label（上传触发器） | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaGrid` | decorative | - | 栅格容器，语义由内部 NovaRow/NovaCol 承担 | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaFlashcard` | interactive | Button | a11yLabel → 揭示卡翻转触发器 | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaScroller` | interactive | EditableText | a11yLabel → 滚轮当前值 | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaIconPicker` | interactive | Button | a11yLabel → 图标选择触发器 | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaCalendar` | interactive | EditableText | a11yLabel → 日期网格选择 | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaPdfViewer` | semantic | Grouping | a11yLabel（PDF 文档查看，页码经 description 播报） | ❌ | ❌ | ❌ | ✅ |
 | Behaviors | `NovaMorphPool` | decorative | - | 形变注册表 | ❌ | ❌ | ❌ | ✅ |
 | Behaviors | `NovaRipple` | decorative | - | 纯视觉反馈，无信息量 | ❌ | ❌ | ❌ | ✅ |
 | Behaviors | `NovaIntersection` | decorative | - | 观察器行为 | ❌ | ❌ | ❌ | ✅ |
@@ -151,15 +166,6 @@
 | Composite/LayoutShell | `NovaCardGrid` | decorative | - | 卡片网格骨架 | ❌ | ❌ | ❌ | ✅ |
 | Composite/LayoutShell | `NovaModal` | decorative | - | 模态弹窗容器骨架，焦点由内部交互件承担 | ❌ | ✅ | ❌ | ✅ |
 | Composite/LayoutShell | `NovaDrawerPanel` | decorative | - | 侧滑面板容器骨架 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaSetupWizard` | decorative | - | 安装 / 新建工程 / 初始化配置向导骨架 | ❌ | ❌ | ❌ | ✅ |
 | Composite/LayoutShell | `NovaBlankPage` | decorative | - | 纯净单页骨架 | ❌ | ❌ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaDesktop` | decorative | - | 桌面应用顶层根壳 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaMobile` | decorative | - | 移动应用顶层根壳 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaFlexLayout` | decorative | - | 企业大屏弹性布局根壳 | ❌ | ❌ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaChat` | decorative | - | AI 对话主窗口骨架，气泡语义由注入的 NovaChatMessage 承担 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaAgent` | decorative | - | 智能体任务执行工作台骨架，任务/审批/验证语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaDE` | decorative | - | 数字员工岗位工作台骨架，岗位/队列/SLA 语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaCopilot` | decorative | - | 增强型协作面板骨架，建议/闸门/撤销语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaOrbit` | decorative | - | 意图轨道工作台骨架，轨道态势/活产物/孵化确认语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaIncubator` | decorative | - | 应用孵化器工作台骨架，配方/七区契约/三重校验/封版证书语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
-| Composite/LayoutShell | `NovaAIReport` | decorative | - | 智能报表工作台骨架，对标/诊断/预测/问数/审批语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
+| Composite/LayoutShell | `NovaWindow` | decorative | - | 内嵌伪窗口面板骨架（EGLFS 单窗口约束），标题/内容语义由注入槽位承担 | ❌ | ❌ | ❌ | ✅ |
+| Composite/LayoutShell | `NovaMediaPlayer` | decorative | - | 统一播放控制条骨架，播放语义由内部按钮承担，壳只发意图 | ❌ | ❌ | ❌ | ✅ |

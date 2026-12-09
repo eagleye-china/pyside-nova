@@ -13,6 +13,9 @@
     python scripts/gen_api_freeze.py                 # 重新生成清单与文档
     python scripts/gen_api_freeze.py --check         # 只校验（等价 check_api_freeze.py）
 
+T69（1.19.0）：13 个提升组合壳 + NovaDataGrid 的转发壳已删，实现只在 pyside-orbit
+（`Nova.Orbit`）；本库冻结面不再含这 14 个类型名，也不再有 `@orbit-forward` 解析分支。
+
 冻结后变更流程：改 QML → 跑 check_api_freeze.py（红）→ 评估破坏性 → 升 API 版本 →
 重跑本脚本 + 更新 docs/API_FREEZE.md 签署行 → CHANGELOG 记一行。
 """
@@ -22,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import posixpath
 import re
 import sys
 from datetime import date
@@ -45,13 +49,24 @@ SIGNERS = "小伙（产品/验收）· 小诺（架构/实现）"
 LAYERS = ["Controls", "Behaviors", "Services", "Design", "Composite/LayoutShell"]
 
 
+def api_version_of(version: str) -> str:
+    """包版本 → API 冻结面版本（``MAJOR.MINOR.0``）。
+
+    T69 起冻结面「按 minor 签、按 patch 发」：patch 发布（如 1.19.1）不重签清单，
+    清单名与 ``apiVersion`` 仍为 ``1.19.0``，``packageVersion`` 记真实包版本。
+    门禁判据相应从「包版本 == apiVersion」放宽为「major.minor 相等」。
+    """
+    m = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
+    if m is None:
+        raise SystemExit(f"版本号无法解析：{version!r}")
+    return f"{m.group(1)}.{m.group(2)}.0"
+
+
 def _about() -> tuple[str, str]:
-    """返回 (packageVersion, apiVersion)；0.16.2→1.0.0 式的 API 面用 MAJOR.MINOR.PATCH。"""
+    """返回 (packageVersion, apiVersion)；API 面用 MAJOR.MINOR.0。"""
     text = (PROJECT / "src" / "pyside_nova" / "__about__.py").read_text(encoding="utf-8")
     ver = re.search(r'__version__\s*=\s*"([^"]+)"', text).group(1)
-    m = re.match(r"(\d+)\.(\d+)\.(\d+)", ver)
-    api = f"{m.group(1)}.{m.group(2)}.0"
-    return ver, api
+    return ver, api_version_of(ver)
 
 
 def _a11y_table() -> dict[str, tuple[str, str, str]]:
@@ -66,6 +81,17 @@ def _a11y_table() -> dict[str, tuple[str, str, str]]:
 def _is_public(name: str) -> bool:
     """`_` 前缀为私有实现（不进冻结面）；`__` 双下划线同样排除。"""
     return not name.startswith("_")
+
+
+def _nova_rel(layer: str, fname: str) -> str:
+    """qmldir 的 file 列可能是相对 qmldir 的 ``../X.qml``；规范化后再进清单。
+
+    T60（12-09）：NovaWindow / NovaMediaPlayer 上移 Composite/ 后，qmldir 用 ``../`` 转发。
+    若不规范化，清单里会出现 ``Nova/Composite/LayoutShell/../NovaWindow.qml`` 这类带 ``..``
+    的脏路径（能 exists，但人读与跨库比对都别扭）。``normpath`` 后为
+    ``Nova/Composite/NovaWindow.qml``，与公共面语义一致。
+    """
+    return posixpath.normpath(f"{layer}/{fname}")
 
 
 def _members(info: dict) -> dict:
@@ -106,7 +132,7 @@ def collect() -> dict:
                 unregistered.append(t["name"])
             types[f"{module}.{t['name']}"] = {
                 "module": module,
-                "file": f"Nova/{layer}/{t['file']}",
+                "file": f"Nova/{_nova_rel(layer, t['file'])}",
                 "kind": t["kind"],
                 "a11y": cls[0] if cls else "unregistered",
                 **_members(info),
@@ -192,10 +218,16 @@ def render_doc(man: dict) -> str:
 | 进冻结面 | 不进冻结面 |
 |---|---|
 | 类型名 / 模块归属 / 单例性 | QML 内部 `id`、子项结构、锚点与布局细节 |
-| 公共 `property`（含 `readonly`）的名字、类型、只读性 | `_` 开头的私有属性与方法（实现自由） |
-| 公共 `signal` 的名字与参数签名 | 默认值与绑定表达式（视觉令牌可调） |
-| 公共 `function` 的名字与参数签名 | 文件内部拆分、委托组件命名 |
-| a11y 分类（interactive / semantic / decorative） | 内部性能优化与重绘策略 |
+| **组件根层**的公共 `property`（含 `readonly`）名字、类型、只读性 | `_` 开头的私有属性与方法（实现自由） |
+| **组件根层**的公共 `signal` 名字与参数签名 | **委托 / 内联组件作用域内的声明**（`delegate:`、`component X: Item` —— 永远比根深一层） |
+| **组件根层**的公共 `function` 名字与参数签名 | 默认值与绑定表达式（视觉令牌可调） |
+| a11y 分类（interactive / semantic / decorative） | 文件内部拆分、委托组件命名、内部性能优化与重绘策略 |
+
+> **「组件根层」怎么判（T68 口径）**：取本文件全部属性 / 信号 / 函数声明的**最小缩进**，只有缩进等于它的行
+> 才算组件级成员；注释先逐行剥掉（跨行 `re.sub` 会把注释两侧拼成一行，拼出 0 缩进行即把最小缩进拉到 0、
+> 整文件被静默滤空）。与 `pyside-orbit` 冻结生成器、`nova-idd` 公开面扫描器**同一实现**。
+> 常驻护栏：`scripts/check_api_freeze.py::check_surface_tiers`（冻结面 vs 根层重扫逐组全等，多一项=污染、
+> 少一项=漏收）。
 
 机器可校验副本：`api/nova-api-{man['apiVersion']}.json`（schema `{man['schema']}`）。
 其 `types` 里每个公共成员都是 `名字:类型` / `名字(参数)` 的签名串，任何增删改都会让

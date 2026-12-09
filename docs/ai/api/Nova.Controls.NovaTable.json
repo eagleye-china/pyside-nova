@@ -1027,86 +1027,6 @@
    "default": ": []",
    "doc": null,
    "line": 842
-  },
-  {
-   "name": "rowData",
-   "type": "var",
-   "readonly": false,
-   "default": ": modelData",
-   "doc": null,
-   "line": 900
-  },
-  {
-   "name": "rowIdx",
-   "type": "int",
-   "readonly": false,
-   "default": ": index",
-   "doc": null,
-   "line": 901
-  },
-  {
-   "name": "rowK",
-   "type": "string",
-   "readonly": false,
-   "default": ": root._keyOf(modelData, index)",
-   "doc": null,
-   "line": 902
-  },
-  {
-   "name": "rowExpanded",
-   "type": "bool",
-   "readonly": false,
-   "default": ": root.expanded.indexOf(rowK) !== -1",
-   "doc": null,
-   "line": 903
-  },
-  {
-   "name": "rowSelected",
-   "type": "bool",
-   "readonly": false,
-   "default": ": root.isRowSelected(modelData)",
-   "doc": null,
-   "line": 904
-  },
-  {
-   "name": "_none",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root.selectionMode === \"none\"",
-   "doc": null,
-   "line": 948
-  },
-  {
-   "name": "_custom",
-   "type": "bool",
-   "readonly": true,
-   "default": ":",
-   "doc": null,
-   "line": 1001
-  },
-  {
-   "name": "_none",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root.selectionMode === \"none\"",
-   "doc": null,
-   "line": 1258
-  },
-  {
-   "name": "_hCustom",
-   "type": "bool",
-   "readonly": true,
-   "default": ":",
-   "doc": null,
-   "line": 1315
-  },
-  {
-   "name": "slotData",
-   "type": "var",
-   "readonly": false,
-   "default": ": ({})",
-   "doc": null,
-   "line": 1502
   }
  ],
  "signals": [
@@ -1235,10 +1155,6 @@
   {
    "name": "_autoWidthFor",
    "params": "def"
-  },
-  {
-   "name": "_measure",
-   "params": "text"
   },
   {
    "name": "_styleColor",

@@ -507,10 +507,6 @@
   {
    "name": "clear",
    "params": ""
-  },
-  {
-   "name": "onTintChanged",
-   "params": ""
   }
  ]
 }

@@ -67,30 +67,6 @@
    "default": ": 52",
    "doc": null,
    "line": 44
-  },
-  {
-   "name": "_useActions",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root.actions.length > 0 && customBody.children.length === 0",
-   "doc": null,
-   "line": 92
-  },
-  {
-   "name": "act",
-   "type": "var",
-   "readonly": true,
-   "default": ": root.actions[index]",
-   "doc": null,
-   "line": 106
-  },
-  {
-   "name": "act",
-   "type": "var",
-   "readonly": true,
-   "default": ": root.actions[index]",
-   "doc": null,
-   "line": 126
   }
  ],
  "signals": [

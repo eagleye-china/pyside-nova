@@ -63,7 +63,8 @@ def init_nova(engine) -> None:
     Args:
         engine: ``QQmlEngine`` 或 ``QQmlApplicationEngine`` 实例。
     """
-    # 资源注册（导入即注册 qrc:/icons/*，供 10 个组合根的应用图标 Image 使用）。
+    # 资源注册（导入即注册 qrc:/icons/*）：只含 pyside-nova 自身 3 个封版 logo；
+    # 13 个提升组合壳的 app-* 应用图标已随组件迁入 pyside-orbit 的 resources.qrc（init_orbit 注册）。
     # 模块顶层只导入一次，Qt 资源系统按进程幂等；失败不阻断 QML 模块注册。
     from .resources import resources_rc  # noqa: F401
 

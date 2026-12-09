@@ -41,11 +41,12 @@ ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = ROOT / "examples" / "layout_shell"
 SHOTS = ROOT / "docs" / "screenshots"
 
+# T56 跨库迁移（2026-12-09）：13 组合壳的 11 个专属 demo 随实现迁入 pyside-orbit，
+# 三态出图改由 ``pyside-orbit/scripts/audit_showcase.py`` 承担（11 项 + Gallery）。
+# 本库只剩 10 个原语 demo（Nova.Composite/LayoutShell 的 10 个布局原语）。
 NAMES = [
-    "blank_page", "card_grid", "chat", "compare", "desktop", "drawer_panel",
-    "dual_side", "flex_layout", "mobile", "modal", "setup_wizard", "sidebar",
-    "tab_shell", "three_column", "top_navigation",
-    "agent", "de", "copilot", "orbit", "incubator", "ai_report",
+    "blank_page", "card_grid", "compare", "drawer_panel",
+    "dual_side", "modal", "sidebar", "tab_shell", "three_column", "top_navigation",
 ]
 
 _PROBE = b"""

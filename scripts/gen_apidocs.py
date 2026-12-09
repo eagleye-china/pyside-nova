@@ -14,8 +14,8 @@
     docs/ai/api/<Module>.<Type>.json   每公共类型一份 API 描述
     docs/ai/pages/<name>.md            核心文档离线拷贝
     docs/ai/index.json                 版本 + 基线 + 模块计数 + 内容指纹
-    docs/components/<Name>.md          20 个组合根容器逐组件 API 页（T9/P0-3）
-    docs/components/index.md           20 项总览
+    docs/components/<Name>.md          组合模块 12 项逐组件 API 页（T9/P0-3；T69 起只余 12 项）
+    docs/components/index.md           12 项总览
     docs/components/showcase.md        60 张三态装配图索引
     docs/assets/js/nova-data.js        站点产品化层数据（T9/P1+P2）
     docs/tools/*.md                    Playground / Layout Builder / 示例浏览器
@@ -87,31 +87,97 @@ SIGNAL_RE = re.compile(r"^\s*signal\s+(\w+)\s*\(([^)]*)\)")
 FUNC_RE = re.compile(r"^\s*function\s+(\w+)\s*\(([^)]*)\)")
 
 
+def _strip_comments(text: str) -> str:
+    """逐行剥注释，**保留行数与缩进**（缩进定层的前提）。
+
+    不用 ``re.sub(r"/\\*.*?\\*/", "", text, re.S)``：那会把跨行块注释两侧的内容
+    拼成一行，拼出来的行首缩进是假的 —— 一旦拼出 0 缩进行，最小缩进被拉到 0，
+    整个文件的成员都会被「缩进定层」滤掉（静默产出 props=[]）。
+    与 ``pyside-orbit/scripts/gen_api_freeze.py`` 同一实现（两库同一口径）。
+    """
+    out: list[str] = []
+    in_block = False
+    for line in text.splitlines():
+        buf: list[str] = []
+        i = 0
+        while i < len(line):
+            if in_block:
+                end = line.find("*/", i)
+                if end < 0:
+                    break
+                in_block = False
+                i = end + 2
+                continue
+            block = line.find("/*", i)
+            slash = line.find("//", i)
+            if slash >= 0 and (block < 0 or slash < block):
+                buf.append(line[i:slash])
+                break
+            if block >= 0:
+                buf.append(line[i:block])
+                in_block = True
+                i = block + 2
+                continue
+            buf.append(line[i:])
+            break
+        out.append("".join(buf))
+    return "\n".join(out)
+
+
+def _indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
+
+
 def parse_qml(path: Path) -> dict:
-    """从 QML 源提取类型描述 + props/signals/methods（含行内注释当摘要）。"""
-    lines = path.read_text(encoding="utf-8").splitlines()
+    """从 QML 源提取类型描述 + props/signals/methods（含行内注释当摘要）。
+
+    **缩进定层（T68 修正，与 pyside-orbit 同口径）**：QML 里
+    ``delegate: Item { readonly property bool on: ... }`` 与 ``component OptBtn: Item``
+    这类委托 / 内联组件作用域的声明，从行级看与组件根属性同形。行级正则会把它们
+    一并算作公共成员（冻结面曾因此多出 ``ro on:bool``、NovaTree 的 18 项节点属性、
+    NovaDataGrid 的 19 项委托属性与 8 个 ``onXxxChanged()`` 回调名）。
+    规则：**只有缩进等于本文件成员最小缩进的行，才算组件级成员**；委托永远比根深
+    一层。注释先逐行剥掉，免得被注释掉的旧声明参与定层。
+    """
+    text = path.read_text(encoding="utf-8")
+    raw_lines = text.splitlines()      # 原文（取描述 / 行内注释作 doc）
+    lines = _strip_comments(text).splitlines()   # 剥注释（定层 / 匹配）
     # 头注释：第 1 行 src/ 路径，第 2~4 行描述素材
     desc = ""
-    for ln in lines[1:5]:
+    for ln in raw_lines[1:5]:
         if ln.startswith("// "):
             desc += ln[3:].strip() + " "
         elif ln.strip() == "":
             break
-    props, signals, methods = [], [], []
+    hits: list[tuple[int, int]] = []   # (缩进, 行号)，只用来定层
     for i, ln in enumerate(lines):
+        if PROP_RE.match(ln) or SIGNAL_RE.match(ln) or FUNC_RE.match(ln):
+            hits.append((_indent(ln), i))
+    top = min((h[0] for h in hits), default=None)
+
+    props, signals, methods = [], [], []
+    seen: set[tuple[str, str]] = set()      # 同名声明只收一次（委托重复声明不再叠出）
+    for ind, i in hits:
+        if ind != top:
+            continue
+        ln = lines[i]
         m = PROP_RE.match(ln)
-        if m and not ln.strip().startswith("//"):
-            ro = m.group(1) is not None
-            default = m.group(4).strip()
-            comment = ""
-            if "//" in default:
-                default, comment = default.split("//", 1)
-                comment = comment.strip()
-                default = default.strip()
+        if m:
+            name = m.group(3)
+            if ("p", name) in seen:
+                continue
+            seen.add(("p", name))
+            # 默认值与行内注释从**原文**行取（剥注释后只剩 `: 5`，注释已不可见）
+            rm = PROP_RE.match(raw_lines[i]) if i < len(raw_lines) else None
+            tail = (rm.group(4) if rm else m.group(4)).strip()
+            default, comment = tail, ""
+            if "//" in tail:
+                default, _, comment = tail.partition("//")
+                default, comment = default.strip(), comment.strip()
             props.append({
-                "name": m.group(3),
+                "name": name,
                 "type": m.group(2),
-                "readonly": ro,
+                "readonly": m.group(1) is not None,
                 "default": default or None,
                 "doc": comment or None,
                 "line": i + 1,
@@ -119,10 +185,16 @@ def parse_qml(path: Path) -> dict:
             continue
         m = SIGNAL_RE.match(ln)
         if m:
+            if ("s", m.group(1)) in seen:
+                continue
+            seen.add(("s", m.group(1)))
             signals.append({"name": m.group(1), "params": m.group(2).strip()})
             continue
         m = FUNC_RE.match(ln)
         if m:
+            if ("f", m.group(1)) in seen:
+                continue
+            seen.add(("f", m.group(1)))
             methods.append({"name": m.group(1), "params": m.group(2).strip()})
     return {
         "description": desc.strip(),
@@ -186,6 +258,13 @@ def build(project: Path) -> dict:
                 .append(t["name"])
         modules[module] = mod_entry
 
+    # 退场不留残影（T69）：已删类型的 API 描述 JSON 不得留在包里，
+    # 否则 MCP / AI 检索仍能把 14 个已退场组件当现行 API 答出去。
+    written = {mp.name for mp in api_files}
+    for stale in sorted(out_api.glob("*.json")):
+        if stale.name not in written:
+            stale.unlink()
+
     # pages 离线拷贝
     copied = []
     for name in PAGES:
@@ -229,7 +308,7 @@ def build(project: Path) -> dict:
 #           + Composite/LayoutShell/README.md（分类 / 身份 / 依赖）
 #           + docs/prescript/AUDIT_CEILING.md §8（20 项销号台账）
 #           + docs/screenshots/*_showcase_*.png（60 张三态装配图）
-#   产物：docs/components/index.md · <Name>.md × 20 · showcase.md
+#   产物：docs/components/index.md · <Name>.md × 12 · showcase.md（T69 起）
 #   生成物一律由本函数产出，禁止手工编辑；重跑本生成器即完成同步。
 #   硬约束：只读冻结面，绝不新增 / 改写任何公共 QML API。
 # ---------------------------------------------------------------------------
@@ -377,7 +456,7 @@ def _render_component_page(ctx: dict) -> str:
         "",
         f"> **模块** `{COMPOSITE_MODULE}` · **分类** {meta.get('category', '未分类')} · "
         f"**pyside-nova {version}** · API 冻结指纹 `{fingerprint}` · "
-        f"**{shell_count}/{shell_count} 天花板销号** · a11y `{entry.get('a11y', '—')}`",
+        f"**模块内 {shell_count} 项 · 六维天花板机检** · a11y `{entry.get('a11y', '—')}`",
         "> 本页由 `scripts/gen_apidocs.py` 从冻结事实源自动生成，**禁止手工编辑**；"
         "重跑生成器即可同步。",
         "",
@@ -395,7 +474,8 @@ def _render_component_page(ctx: dict) -> str:
         parts.append(f"- **天花板销号**：{audit['status']} · {audit['batch']} · "
                      f"三态「{audit['states']}」")
         parts.append(f"- **台账备注**：{audit['note'] or '—'}")
-    parts += [f"- **源码**：`{entry['file']}`", ""]
+    parts.append(f"- **源码**：`{entry['file']}`")
+    parts.append("")
 
     parts += ["## Props", "",
               _table(["属性", "类型", "默认值"], props_rows) if props_rows
@@ -434,7 +514,7 @@ def _render_component_page(ctx: dict) -> str:
     parts += ["## 相关", "",
               f"- [{shell_count} 项组合根容器总览](index.md)",
               f"- [{shell_count * 3} 张三态装配图索引](showcase.md)",
-              f"- [CARF-R {shell_count}/{shell_count} 销号台账](../prescript/AUDIT_CEILING.md)",
+              "- [CARF-R 销号台账](../prescript/AUDIT_CEILING.md)",
               f"- [组件清单（{total} 项）](../COMPONENT_LIST.md)",
               "- [API 冻结清单](../API_FREEZE.md)",
               ""]
@@ -450,7 +530,7 @@ def _render_index(rows: list[dict], version: str, fingerprint: str,
         f"# 组合根容器（{shell_count} 项）", "",
         f"> **{COMPOSITE_MODULE}** · pyside-nova **{version}** · "
         f"**{total} 个导出类型** · API 冻结指纹 `{fingerprint}` · "
-        f"**{shell_count}/{shell_count} 六维天花板全部销号**（CARF-R）",
+        f"**模块内 {shell_count} 项六维天花板机检**（CARF-R；13 个提升组合壳由 pyside-orbit 守）",
         "> 本页由 `scripts/gen_apidocs.py` 自动生成，**禁止手工编辑**。", "",
         f"{shell_count} 个组合根容器按语义分为 {len(by_cat)} 类；每个容器都由 ≥2 个已导出公共类型组合、"
         "一律 `property alias` 槽位、只 emit 不自写宿主状态。", "",
@@ -469,7 +549,8 @@ def _render_index(rows: list[dict], version: str, fingerprint: str,
               f"- `_` 私有成员不进冻结面；公共 API 逐字不变（{total} 类型）", "",
               "## 相关", "",
               f"- [{shell_count * 3} 张三态装配图索引](showcase.md)",
-              f"- [CARF-R {shell_count}/{shell_count} 销号台账](../prescript/AUDIT_CEILING.md)",
+              "- [已迁往 pyside-orbit 的 14 个类型（1.19.0 起本模块不再提供）](MIGRATED_TO_ORBIT.md)",
+              "- [CARF-R 销号台账](../prescript/AUDIT_CEILING.md)",
               f"- [组件清单（{total} 项）](../COMPONENT_LIST.md)",
               "- [API 冻结清单](../API_FREEZE.md)",
               ""]
@@ -493,7 +574,7 @@ def _render_showcase(rows: list[dict], version: str, shell_count: int) -> str:
             for r in linked]), "",
         "## 相关", "",
         f"- [{shell_count} 项组合根容器总览](index.md)",
-        f"- [CARF-R {shell_count}/{shell_count} 销号台账](../prescript/AUDIT_CEILING.md)",
+        "- [CARF-R 销号台账](../prescript/AUDIT_CEILING.md)",
         "",
     ]
     return "\n".join(parts)
@@ -561,6 +642,14 @@ def build_component_pages(project: Path) -> dict:
         encoding="utf-8")
     (out_dir / "showcase.md").write_text(
         _render_showcase(c["rows"], c["version"], c["shellCount"]), encoding="utf-8")
+    # 退场不留残影（T69）：不再导出的类型，其逐组件页必须删掉 —— 否则 docs/components/
+    # 会留着 13 个已删除组合壳的页面，站点与搜索继续把它们当现行 API。
+    # 手工留存的迁移索引页（MIGRATED_TO_ORBIT.md）不在生成集合内，须显式豁免。
+    keep = ({f"{ctx['name']}.md" for ctx in c["ctxs"]}
+            | {"index.md", "showcase.md", "MIGRATED_TO_ORBIT.md"})
+    orphan = sorted(p.name for p in out_dir.glob("*.md") if p.name not in keep)
+    for name in orphan:
+        (out_dir / name).unlink()
     rows = c["rows"]
     return {"count": len(rows),
             "with_showcase": sum(1 for r in rows if r["prefix"]),

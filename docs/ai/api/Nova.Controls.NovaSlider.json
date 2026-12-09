@@ -451,30 +451,6 @@
    "default": ": typeof markers === \"number\" && markers > 1",
    "doc": null,
    "line": 186
-  },
-  {
-   "name": "t",
-   "type": "real",
-   "readonly": true,
-   "default": ": root.reverse ? 1 - index / (root._markerCount - 1)",
-   "doc": null,
-   "line": 192
-  },
-  {
-   "name": "t",
-   "type": "real",
-   "readonly": true,
-   "default": ": root.reverse ? 1 - index / (root._markerCount - 1)",
-   "doc": null,
-   "line": 212
-  },
-  {
-   "name": "txt",
-   "type": "string",
-   "readonly": true,
-   "default": ": Array.isArray(root.markerLabels)",
-   "doc": null,
-   "line": 214
   }
  ],
  "signals": [

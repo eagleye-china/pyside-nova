@@ -83,30 +83,6 @@
    "default": ": \"\"",
    "doc": "当前打开侧：\"\" | \"left\" | \"right\"",
    "line": 54
-  },
-  {
-   "name": "_startX",
-   "type": "real",
-   "readonly": false,
-   "default": ": 0",
-   "doc": null,
-   "line": 118
-  },
-  {
-   "name": "_baseX",
-   "type": "real",
-   "readonly": false,
-   "default": ": 0",
-   "doc": null,
-   "line": 119
-  },
-  {
-   "name": "_dir",
-   "type": "string",
-   "readonly": false,
-   "default": ": \"\"",
-   "doc": null,
-   "line": 120
   }
  ],
  "signals": [

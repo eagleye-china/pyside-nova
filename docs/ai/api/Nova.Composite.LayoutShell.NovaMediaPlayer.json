@@ -1,8 +1,8 @@
 {
  "name": "Nova.Composite.LayoutShell.NovaMediaPlayer",
  "kind": "component",
- "source": "src/pyside_nova/qml/Nova/Composite/LayoutShell/NovaMediaPlayer.qml",
- "description": "NovaMediaPlayer —— 统一音视频播放控制层（对标 Quasar QMediaPlayer 官方应用扩展） 上游：Refined HTML5 audio and video controls；Nova 以统一控制条组合，复用现盘 NovaVideo/NovaAudio 语义 （T84 已补齐），共用 QtMultimedia 解码管线，不重复造播放实体、不实例化 MediaPlayer（坑位 49）。 工业 HMI 增强：声光报警的\"声音\"载体，支持优先级队列 / 静音策略 / 断线本地音源兜底（全部意图化）。",
+ "source": "src/pyside_nova/qml/Nova/Composite/LayoutShell/../NovaMediaPlayer.qml",
+ "description": "T60（2026-12-09）物理上移至 Composite/ 父目录：与 10 个布局原语同层， LayoutShell/ 现只余 10 原语 + 2 应用扩展（13 个转发展开件已于 1.19.0 退场）。 NovaMediaPlayer —— 统一音视频播放控制层（对标 Quasar QMediaPlayer 官方应用扩展） 上游：Refined HTML5 audio and video controls；Nova 以统一控制条组合，复用现盘 NovaVideo/NovaAudio 语义",
  "properties": [
   {
    "name": "src",
@@ -10,7 +10,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "· 媒体源（宿主驱动 NovaVideo/NovaAudio）",
-   "line": 17
+   "line": 19
   },
   {
    "name": "title",
@@ -18,7 +18,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "· 媒体标题",
-   "line": 18
+   "line": 20
   },
   {
    "name": "playing",
@@ -26,7 +26,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "· 播放态（宿主回写）",
-   "line": 19
+   "line": 21
   },
   {
    "name": "volume",
@@ -34,7 +34,7 @@
    "readonly": false,
    "default": ": 1.0",
    "doc": "· 音量 0.0–1.0",
-   "line": 20
+   "line": 22
   },
   {
    "name": "position",
@@ -42,7 +42,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "· 进度 0.0–1.0",
-   "line": 21
+   "line": 23
   },
   {
    "name": "duration",
@@ -50,7 +50,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "· 时长（秒）",
-   "line": 22
+   "line": 24
   },
   {
    "name": "mute",
@@ -58,7 +58,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "· 静音",
-   "line": 23
+   "line": 25
   },
   {
    "name": "disable",
@@ -66,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "· 禁用",
-   "line": 24
+   "line": 26
   },
   {
    "name": "showFullscreen",
@@ -74,7 +74,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "· 显示全屏按钮",
-   "line": 25
+   "line": 27
   },
   {
    "name": "alarmPriority",
@@ -82,7 +82,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "工业 HMI：告警优先级（0 普通 / 1 重要 / 2 严重）",
-   "line": 26
+   "line": 28
   },
   {
    "name": "offlineFallback",
@@ -90,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "工业 HMI：断线本地音源兜底位",
-   "line": 27
+   "line": 29
   },
   {
    "name": "hasSource",
@@ -98,7 +98,7 @@
    "readonly": true,
    "default": ": root.src.toString() !== \"\"",
    "doc": null,
-   "line": 38
+   "line": 40
   },
   {
    "name": "_clampedVolume",
@@ -106,7 +106,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(1, Number(root.volume)))",
    "doc": null,
-   "line": 39
+   "line": 41
   },
   {
    "name": "_clampedPosition",
@@ -114,7 +114,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(1, Number(root.position)))",
    "doc": null,
-   "line": 40
+   "line": 42
   },
   {
    "name": "timeLabel",
@@ -122,7 +122,7 @@
    "readonly": true,
    "default": ": root._fmt(root._clampedPosition * root.duration) + \" / \" + root._fmt(root.duration)",
    "doc": null,
-   "line": 41
+   "line": 43
   },
   {
    "name": "t49CapsNovaMediaPlayer",
@@ -130,7 +130,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 44
+   "line": 46
   }
  ],
  "signals": [

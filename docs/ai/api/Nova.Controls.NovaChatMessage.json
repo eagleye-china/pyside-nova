@@ -163,14 +163,6 @@
    "default": ": (avatarSlot !== null || avatar.toString() !== \"\") ? 34 : 0",
    "doc": null,
    "line": 55
-  },
-  {
-   "name": "isLast",
-   "type": "bool",
-   "readonly": true,
-   "default": ": index === root._lines.length - 1",
-   "doc": null,
-   "line": 149
   }
  ],
  "signals": [],

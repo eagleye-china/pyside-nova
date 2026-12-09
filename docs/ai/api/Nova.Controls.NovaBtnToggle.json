@@ -227,30 +227,6 @@
    "default": ": push ? \"push\"",
    "doc": null,
    "line": 140
-  },
-  {
-   "name": "opt",
-   "type": "var",
-   "readonly": false,
-   "default": ": null",
-   "doc": null,
-   "line": 173
-  },
-  {
-   "name": "optIndex",
-   "type": "int",
-   "readonly": false,
-   "default": ": 0",
-   "doc": null,
-   "line": 174
-  },
-  {
-   "name": "on",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root._isOn(opt ? opt.value : null)",
-   "doc": null,
-   "line": 175
   }
  ],
  "signals": [

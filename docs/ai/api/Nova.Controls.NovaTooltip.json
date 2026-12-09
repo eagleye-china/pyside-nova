@@ -147,14 +147,6 @@
    "default": ": target !== null ? target : parent",
    "doc": null,
    "line": 56
-  },
-  {
-   "name": "pendingShow",
-   "type": "bool",
-   "readonly": false,
-   "default": ": true",
-   "doc": null,
-   "line": 73
   }
  ],
  "signals": [

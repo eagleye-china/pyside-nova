@@ -96,7 +96,7 @@ Qt Quick Controls 只覆盖基础控件，而企业级应用需要 Quasar 的完
 | `Nova.Behaviors` | 13 | 附加交互行为（水波纹、拖拽、hover、焦点环……） |
 | `Nova.Services` | 16 | 服务单例：`NovaTheme` / `NovaScreen` / `NovaPlatform` / `NovaI18n` |
 | `Nova.Design` | 4 | 设计语言层：`NovaMotion`（动效令牌）、a11y 设计变量 |
-| `Nova.Composite.LayoutShell` | 23 | 23 项无业务语义的组合根容器（13 孵化壳 + 10 布局原语） |
+| `Nova.Composite.LayoutShell` | 12 | 10 个布局原语 + 2 个应用扩展面板（13 个提升组合壳已于 1.19.0 转交 `pyside-orbit` 的 `Nova.Orbit`） |
 
 > 依赖严格向下。布局壳绝不 import 业务代码，绝不硬编码菜单 / 路由 / 文案 / 项目专属色，
 > 且永远可以在 Gallery 中独立预览、独立调参、独立验收。
@@ -114,9 +114,11 @@ Qt Quick Controls 只覆盖基础控件，而企业级应用需要 Quasar 的完
 - 📦 **pip 即用**：QML 模块随 wheel 分发，`init_nova(engine)` 一行接入
 - ✅ **实测而非承诺**：静态门禁（a11y → API 冻结 → qmllint）3/3、qmllint 0 error、天花板机检 23/23 实例化 + 69/69 极端非法入参 + RTL 23/23；全库 pytest 分片运行（Qt 上游崩溃边界，见工程规范）
 
-## 23 项预判式布局壳
+## 预判式布局壳（本库 12 项 · orbit 13 项）
 
-23 项全部落在 `Nova.Composite.LayoutShell`，均为冻结公共类型，各自拥有独有的纯装饰身份元素
+> **1.19.0 破坏面（须知）**：13 个提升组合壳（SetupWizard / Desktop / Mobile / FlexLayout / Chat / Agent / DE / Copilot / AIReport / Orbit / Incubator / Kiosk / Smart）连同 `NovaDataGrid` 已不再由本库导出，改用 `import Nova.Orbit 1.0`（`pyside-orbit`）。本库 `Nova.Composite.LayoutShell` 现为 12 项：10 个布局原语 + `NovaWindow` / `NovaMediaPlayer`；冻结面 175 → 161。下方 23 项明细为 1.18.0 及更早的史料。
+
+12 项落在 `Nova.Composite.LayoutShell`，均为冻结公共类型，各自拥有独有的纯装饰身份元素
 （零业务语义、零字体依赖）。
 
 | 分类 | 组件 | 典型场景 | 身份元素 |
@@ -250,9 +252,13 @@ NovaSidebar {
 ### 组件画廊
 
 ```bash
-python examples/gallery_launch.py             # 完整画廊（侧边导航 + 20 页布局壳）
-python examples/gallery/layout_shells.py      # 画廊启动器
-python examples/layout_shell/agent/run.py     # 单项布局壳独立演示
+python examples/gallery_launch.py             # 完整画廊（侧边导航 + 25 页组件页）
+python examples/gallery/layout_shells.py      # 布局原语画廊（10 页，逐页调参）
+python scripts/verify_gallery.py              # 10 页逐页离屏实例化
+python examples/layout_shell/sidebar/run.py   # 单项布局原语演示（10 个）
+cd ../pyside-orbit && python examples/gallery/layout_shells.py    # 提升组合壳画廊（13 页）
+cd ../pyside-orbit && python examples/layout_shell/agent/run.py   # 提升组合壳演示（11 个，T56 迁至 pyside-orbit）
+cd ../pyside-orbit && python examples/controls/datagrid_demo/run.py  # 提升控件 NovaDataGrid 演示（T58 迁至 pyside-orbit）
 ```
 
 ## 项目结构（src 布局）
@@ -272,7 +278,7 @@ pyside-nova/
 ├── examples/
 │   ├── demo/                       # 精简演示
 │   ├── gallery/                    # 组件画廊（侧边导航 + 分页）
-│   └── layout_shell/               # 20 个布局壳独立演示
+│   └── layout_shell/               # 10 个布局原语独立演示（13 提升壳的 11 个演示在 pyside-orbit）
 ├── docs/                           # 宪法、白皮书、生成器产物索引
 ├── scripts/                        # 生成器、门禁、图标下载、一键打包
 ├── tests/                          # 478 项 pytest

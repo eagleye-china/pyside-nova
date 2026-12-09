@@ -67,7 +67,8 @@ def find_qmllint() -> str:
 def run_lint() -> tuple[dict[str, int], list[str], list[str]]:
     """返回 (类别计数, error 明细, warning 明细)。"""
     files = sorted(str(p) for p in QML_ROOT.rglob("*.qml"))
-    cmd = [find_qmllint(), "-I", str(QML_ROOT), *files]
+    cmd = [find_qmllint(), "-I", str(QML_ROOT)]
+    cmd += files
     # qmllint 把诊断写到 stderr（stdout 只留源码片段），两股流合并解析。
     # 坑位 52：text=True 走 locale 默认编码，中文 Windows 是 GBK，而诊断含 UTF-8 路径
     # 时解码崩 UnicodeDecodeError——显式 utf-8 + replace，脏字节不致命、正文照常解析。

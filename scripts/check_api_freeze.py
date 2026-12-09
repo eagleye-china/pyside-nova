@@ -119,6 +119,94 @@ def _sig_name(sig: str) -> str:
     return s.split(":", 1)[0].split("(", 1)[0]
 
 
+# ── 1b. 缩进定层来源核验（T68）────────────────────────────────────────
+#: 合法「无公开属性」类型基线：新增即疑似扫描失配（T68 口径下全库仅此两个）。
+#: NovaSpace 是纯布局占位（无成员）；NovaMorphPool 是单例（只有公共方法 + 私有 _map）。
+TIER_EMPTY_PROPS = {"Nova.Behaviors.NovaMorphPool", "Nova.Controls.NovaSpace"}
+
+
+def _indent_of(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
+
+
+def _root_tokens(text: str) -> dict[str, set[str]]:
+    """独立重扫：只取**组件根层**（缩进 == 本文件成员最小缩进）的成员签名。
+
+    与 `gen_apidocs.parse_qml` 同口径但不同实现路径（这里只做集合，不取行号 /
+    默认值 / 文档），用于给冻结面做「来源核验」—— 两条路径必须全等。
+    """
+    import gen_apidocs as apidocs
+
+    hits: list[tuple[int, str, str]] = []
+    for ln in apidocs._strip_comments(text).splitlines():
+        m = apidocs.PROP_RE.match(ln)
+        if m and freeze._is_public(m.group(3)):
+            hits.append((_indent_of(ln), "props",
+                         ("ro " if m.group(1) else "") + f"{m.group(3)}:{m.group(2)}"))
+            continue
+        m = apidocs.SIGNAL_RE.match(ln)
+        if m and freeze._is_public(m.group(1)):
+            hits.append((_indent_of(ln), "signals", f"{m.group(1)}({m.group(2).strip()})"))
+            continue
+        m = apidocs.FUNC_RE.match(ln)
+        if m and freeze._is_public(m.group(1)):
+            hits.append((_indent_of(ln), "methods", f"{m.group(1)}({m.group(2).strip()})"))
+    out: dict[str, set[str]] = {"props": set(), "signals": set(), "methods": set()}
+    if not hits:
+        return out
+    top = min(h[0] for h in hits)
+    for indent, kind, token in hits:
+        if indent == top:
+            out[kind].add(token)
+    return out
+
+
+def check_surface_tiers(current: dict, rep: Report, root: Path | None = None) -> None:
+    """冻结面成员必须**全部来自组件根层**（T68 缩进定层口径的常驻护栏）。
+
+    为什么需要这条：T58 放宽 `PROP_RE` 后，行级正则把委托 / 内联组件里的声明
+    一并收进冻结面（`NovaBtnToggle` 的 `ro on:bool`、`NovaDataGrid` 的 19 项委托
+    属性与 8 个 `onXxxChanged()` 回调名…）。更糟的是 `diff_surface` 用 set 比对，
+    冻结面与现网同时含污染项时**门禁永远绿** —— 污染只在「口径变化」时才暴露。
+    本条让污染立刻变红：冻结面与根层重扫结果必须逐组全等，多一项（污染）或
+    少一项（漏收）都算失败。
+    """
+    qml_base = (root or PROJECT) / "src" / "pyside_nova" / "qml"
+    empty_props: set[str] = set()
+    for full, info in current["types"].items():
+        name = full.rsplit(".", 1)[1]
+        path = qml_base / info["file"]
+        if not path.exists():
+            continue
+        got = _root_tokens(path.read_text(encoding="utf-8"))
+        for group, label in (("props", "属性"), ("signals", "信号"), ("methods", "方法")):
+            frozen = info[group]
+            if len(frozen) != len(set(frozen)):
+                dup = sorted({s for s in frozen if frozen.count(s) > 1})
+                rep.bad(rep.hygiene, f"{full} 冻结面{label}有重复项（委托声明叠加？）：{dup[:4]}")
+            extra = sorted(set(frozen) - got[group])
+            miss = sorted(got[group] - set(frozen))
+            if extra:
+                rep.bad(rep.hygiene,
+                        f"{full} {label}含非根层成员（委托/内联组件作用域）："
+                        f"{extra[:6]}")
+            if miss:
+                rep.bad(rep.hygiene,
+                        f"{full} {label}漏收根层成员：{miss[:6]}")
+        if not info["props"]:
+            empty_props.add(full)
+
+    for full in sorted(empty_props - TIER_EMPTY_PROPS):
+        rep.bad(rep.hygiene,
+                f"{full} 冻结面 props 为空但不在基线白名单（正则/定层失配的典型特征）")
+    for full in sorted(TIER_EMPTY_PROPS - empty_props):
+        rep.bad(rep.hygiene,
+                f"{full} 已不在「无公开属性」基线里（口径变化须同步 TIER_EMPTY_PROPS）")
+
+    if not rep.hygiene:
+        rep.ok(f"缩进定层来源核验通过（{len(current['types'])} 类型逐成员与根层重扫全等）")
+
+
 # ── 2. 命名红线 + 3. 清单纪律 ────────────────────────────────────────
 def check_hygiene(current: dict, rep: Report, root: Path | None = None) -> None:
     """root 可指向临时目录（测试注入反例用）；qmldir 纪律恒扫真实仓库。"""
@@ -220,6 +308,7 @@ def main(argv: list[str] | None = None) -> int:
         rep.bad(rep.breaking, f"冻结面内容漂移但未被逐成员比对捕获：{frozen['fingerprint']} → {cur_fp}")
 
     check_hygiene(current, rep)
+    check_surface_tiers(current, rep)
 
     total = current and len(current["types"]) or 0
     if rep.failed:

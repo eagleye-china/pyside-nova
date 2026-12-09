@@ -155,14 +155,6 @@
    "default": ": ({",
    "doc": null,
    "line": 59
-  },
-  {
-   "name": "_dots",
-   "type": "var",
-   "readonly": true,
-   "default": ": root._dotsFor(modelData.events)",
-   "doc": null,
-   "line": 231
   }
  ],
  "signals": [

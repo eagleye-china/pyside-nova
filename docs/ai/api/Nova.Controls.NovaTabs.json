@@ -227,22 +227,6 @@
    "default": ": _arrowsVisible && outsideArrows ? 40 : 0",
    "doc": null,
    "line": 199
-  },
-  {
-   "name": "act",
-   "type": "var",
-   "readonly": true,
-   "default": ": root.currentIndex >= 0 ? root._tabs[root.currentIndex] : null",
-   "doc": null,
-   "line": 229
-  },
-  {
-   "name": "narrowW",
-   "type": "real",
-   "readonly": true,
-   "default": ": act !== null",
-   "doc": null,
-   "line": 230
   }
  ],
  "signals": [
@@ -287,10 +271,6 @@
   {
    "name": "_stackY",
    "params": "tabs, idx"
-  },
-  {
-   "name": "contentRowW",
-   "params": "t"
   },
   {
    "name": "_scrollBack",

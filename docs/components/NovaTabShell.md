@@ -1,6 +1,6 @@
 # NovaTabShell · 标签页工作台
 
-> **模块** `Nova.Composite.LayoutShell` · **分类** 主导航 · **pyside-nova 1.18.0** · API 冻结指纹 `86e9e6c9ec4a09c0` · **25/25 天花板销号** · a11y `decorative`
+> **模块** `Nova.Composite.LayoutShell` · **分类** 主导航 · **pyside-nova 1.19.0** · API 冻结指纹 `e3806f07d68ef65d` · **模块内 12 项 · 六维天花板机检** · a11y `decorative`
 > 本页由 `scripts/gen_apidocs.py` 从冻结事实源自动生成，**禁止手工编辑**；重跑生成器即可同步。
 
 ## 概览
@@ -11,7 +11,7 @@ NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内�
 - **依赖组件**：`NovaTheme`、`NovaFooter`、`NovaPage`、`NovaSeparator`（全部为库内已导出公共类型）
 - **天花板销号**：✅ 已销号 · 批次 4 · 三态「浅 / 深 / 标签栏收起」
 - **台账备注**：多文档编辑器
-- **源码**：`Nova/Composite/LayoutShell/../NovaTabShell.qml`
+- **源码**：`Nova/Composite/NovaTabShell.qml`
 
 ## Props
 
@@ -69,8 +69,8 @@ NovaTabShell {
 
 ## 相关
 
-- [25 项组合根容器总览](index.md)
-- [75 张三态装配图索引](showcase.md)
-- [CARF-R 25/25 销号台账](../prescript/AUDIT_CEILING.md)
-- [组件清单（175 项）](../COMPONENT_LIST.md)
+- [12 项组合根容器总览](index.md)
+- [36 张三态装配图索引](showcase.md)
+- [CARF-R 销号台账](../prescript/AUDIT_CEILING.md)
+- [组件清单（161 项）](../COMPONENT_LIST.md)
 - [API 冻结清单](../API_FREEZE.md)

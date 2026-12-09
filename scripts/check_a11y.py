@@ -12,6 +12,10 @@
 - ``decorative``：布局容器与装饰。**禁止**挂 Accessible.*（避免屏读器噪声），源码须带
   ``a11y: decorative`` 标记，便于审阅者一眼看出「不是漏了，是故意的」。
 
+**已退场的跨库转发壳（T69）**：13 个提升组合壳与 NovaDataGrid 的转发壳已在 1.19.0 删除，
+实现只在 pyside-orbit ``Nova.Orbit``；本表不再登记这 14 个类型名（登记即报「不存在」），
+其 a11y 契约由 pyside-orbit 自有门禁守。
+
 用法::
 
     python scripts/check_a11y.py                  # 只校验，缺项退出码 1
@@ -39,7 +43,6 @@ INTERACTIVE, SEMANTIC, DECORATIVE = "interactive", "semantic", "decorative"
 CONTROLS: dict[str, tuple[str, str, str]] = {
     # ── 动作类 ────────────────────────────────────────────────────
     "NovaBtn":            (INTERACTIVE, "Button", "a11yLabel → text"),
-    "NovaDataGrid":       (INTERACTIVE, "Table", "a11yLabel → title"),
     "NovaBtnToggle":      (INTERACTIVE, "RadioButton", "a11yLabel → text"),
     "NovaBtnDropdown":    (INTERACTIVE, "ButtonDropDown", "a11yLabel → label"),
     "NovaBtnGroup":       (SEMANTIC, "Grouping", "a11yLabel（可选）"),
@@ -176,20 +179,7 @@ LAYOUTSHELL: dict[str, tuple[str, str, str]] = {
     "NovaCardGrid":     (DECORATIVE, "-", "卡片网格骨架"),
     "NovaModal":        (DECORATIVE, "-", "模态弹窗容器骨架，焦点由内部交互件承担"),
     "NovaDrawerPanel":  (DECORATIVE, "-", "侧滑面板容器骨架"),
-    "NovaSetupWizard":  (DECORATIVE, "-", "安装 / 新建工程 / 初始化配置向导骨架"),
     "NovaBlankPage":    (DECORATIVE, "-", "纯净单页骨架"),
-    "NovaDesktop":      (DECORATIVE, "-", "桌面应用顶层根壳"),
-    "NovaMobile":       (DECORATIVE, "-", "移动应用顶层根壳"),
-    "NovaFlexLayout":   (DECORATIVE, "-", "企业大屏弹性布局根壳"),
-    "NovaChat":         (DECORATIVE, "-", "AI 对话主窗口骨架，气泡语义由注入的 NovaChatMessage 承担"),
-    "NovaAgent":        (DECORATIVE, "-", "智能体任务执行工作台骨架，任务/审批/验证语义由注入槽位承担"),
-    "NovaDE":           (DECORATIVE, "-", "数字员工岗位工作台骨架，岗位/队列/SLA 语义由注入槽位承担"),
-    "NovaCopilot":      (DECORATIVE, "-", "增强型协作面板骨架，建议/闸门/撤销语义由注入槽位承担"),
-    "NovaOrbit":       (DECORATIVE, "-", "意图轨道工作台骨架，轨道态势/活产物/孵化确认语义由注入槽位承担"),
-    "NovaIncubator":   (DECORATIVE, "-", "应用孵化器工作台骨架，配方/七区契约/三重校验/封版证书语义由注入槽位承担"),
-    "NovaAIReport":    (DECORATIVE, "-", "智能报表工作台骨架，对标/诊断/预测/问数/审批语义由注入槽位承担"),
-    "NovaKiosk":       (DECORATIVE, "-", "通用 Kiosk 一体机壳骨架，角色分权/告警/联锁/安全闸门语义由注入槽位承担"),
-    "NovaSmart":       (DECORATIVE, "-", "卓越智慧工厂认知底座舞台壳骨架，六主线/五问/闭环/成熟度/人在回路语义全由注入槽位承担，壳零具体 HMI 信息"),
     # ── Quasar 官方应用扩展对标补齐（1.18.0 · 2 项 Composite 组合面板）───────
     "NovaWindow":      (DECORATIVE, "-", "内嵌伪窗口面板骨架（EGLFS 单窗口约束），标题/内容语义由注入槽位承担"),
     "NovaMediaPlayer": (DECORATIVE, "-", "统一播放控制条骨架，播放语义由内部按钮承担，壳只发意图"),
@@ -236,6 +226,7 @@ TABLE = {"Controls": CONTROLS, "Behaviors": BEHAVIORS,
          "Services": SERVICES, "Design": DESIGN,
          "Composite/LayoutShell": LAYOUTSHELL}
 
+MARKER = "a11y: decorative"
 MARKER = "a11y: decorative"
 
 
@@ -290,14 +281,15 @@ def scan() -> tuple[list[dict], list[str]]:
             kind, role, name_src = expect
             qml_path = QML_ROOT / layer / file_name
             text = qml_path.read_text(encoding="utf-8") if qml_path.exists() else ""
-            has_role = "Accessible.role" in text
-            has_name = "Accessible.name" in text
-            has_tab = "activeFocusOnTab" in text
-            has_keys = "Keys.on" in text
+            judged = text
+            has_role = "Accessible.role" in judged
+            has_name = "Accessible.name" in judged
+            has_tab = "activeFocusOnTab" in judged
+            has_keys = "Keys.on" in judged
             # 继承式契约：根类型是 Nova 组件（如 NovaToggle → NovaCheckbox），键盘路径由基类提供
-            base = root_type(text)
+            base = root_type(judged)
             inherits_nova = base.startswith("Nova") and base != type_name
-            has_ring = "NovaFocusRing" in text
+            has_ring = "NovaFocusRing" in judged
             marked = MARKER in text
 
             ok = True

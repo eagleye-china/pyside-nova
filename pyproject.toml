@@ -30,6 +30,9 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "build"]
+# 12-09 跨库迁移：13 个提升组合壳已迁 pyside-orbit；nova 侧薄转发壳需 orbit 才能加载。
+# 用到 NovaAgent/DE/Copilot/Chat/Kiosk/Smart 等提升组件时安装此 extra。
+orbit = ["pyside-orbit>=0.2"]
 
 [project.urls]
 Homepage = "https://github.com/eagleye-china/pyside-nova"
@@ -70,3 +73,8 @@ exclude = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# T56 跨库转发壳（2026-12-09）：13 个提升组合壳实现住同工作区兄弟仓 pyside-orbit，
+# 本库只留薄转发壳（Orbit.<T> 继承）。生产环境用 extras `pyside-nova[orbit]` 装；
+# 仓内跑测试时把兄弟仓 src 挂上 sys.path，未安装也不会把 13 壳报错误判成回归。
+# 该目录不存在时 pytest 只是插入一个无效路径，零副作用。
+pythonpath = ["../pyside-orbit/src"]

@@ -39,8 +39,9 @@ KEPT = {
     "NovaSmart",  # 1.16.0 additive 第 23 组合根，专属色相派生命中 hsvHue
 }
 
-# 1.18.0 additive：Quasar 官方应用扩展 9 项完现新增 2 个组合面板，
-# 落 Composite/LayoutShell/ 原位导出、不参与 T29-B 的 ../ 转发，也不派生专属色相。
+# 1.18.0 additive：Quasar 官方应用扩展 9 项完现新增 2 个组合面板。
+# T60（12-09）校准：二者物理上移 Composite/ 父目录（与 10 原语同层），qmldir 改用 ../ 转发；
+# 模块 URI / 类型名 / 公共成员零变化，仍不派生专属色相。
 APPEXT9_LAYOUTSHELL = {"NovaWindow", "NovaMediaPlayer"}
 
 
@@ -125,54 +126,65 @@ def test_normalized_reverse_restores_old_fingerprint(new, old):
 
 # ── 4. qmldir：10 条 ../ 转发 / 11 条原位 / URI 不变 ───────────
 def test_qmldir_forwarding():
+    """T29-B 的 10 原语 ../ 转发仍在；13 个提升壳于 T69 退场，qmldir 不再导出它们。"""
     text = (LAY / "qmldir").read_text(encoding="utf-8")
-    lines = [l.strip() for l in text.splitlines()
-             if l.strip() and not l.strip().startswith("#")
-             and not l.strip().startswith("module ")]
+    lines_ = [l.strip() for l in text.splitlines()
+              if l.strip() and not l.strip().startswith("#")
+              and not l.strip().startswith("module ")]
     entries = {}
-    for l in lines:
+    for l in lines_:
         parts = l.split()
         if len(parts) >= 3 and parts[1].startswith("1."):
             entries[parts[0]] = parts[2]
-    expected = 23 + len(APPEXT9_LAYOUTSHELL)
-    assert len(entries) == expected, (
-        f"导出行应为 {expected}（T29-B 23 组合根 + 1.18.0 additive 2 组合面板），实得 {len(entries)}"
-    )
+    assert len(entries) == 12, f"T69 后应为 10 原语 + 2 应用扩展 = 12，实得 {len(entries)}"
     assert f"module {MODULE_URI}" in text
     fwd = {k for k, v in entries.items() if v.startswith("../")}
-    assert fwd == MOVED, f"../ 转发集不符：{fwd ^ MOVED}"
-    for k in KEPT | APPEXT9_LAYOUTSHELL:
-        assert entries[k] == f"{k}.qml", f"{k} 应保持原位平铺导出"
+    assert fwd == MOVED | APPEXT9_LAYOUTSHELL, f"../ 转发集不符：{fwd ^ (MOVED | APPEXT9_LAYOUTSHELL)}"
+    assert set(entries) == MOVED | APPEXT9_LAYOUTSHELL, f"导出面不符：{set(entries) ^ (MOVED | APPEXT9_LAYOUTSHELL)}"
+    # 13 个 KEPT 壳（T69 退场）不得再出现在本模块 qmldir
+    assert not (set(entries) & KEPT), f"退场壳仍被导出：{set(entries) & KEPT}"
     # 现行校准注释已登记，史料注释保留（不圆场）
-    assert "T29-B 现行校准" in text
+    assert "T29-B 现行校准" in text and "T69 现行校准" in text
     assert "不再落物理子目录" in text
-
-
 # ── 5. 物理文件：10 上移 / 11 留原处 ───────────────────────────
 def test_physical_layout():
+    """10 原语 + 2 应用扩展在 Composite/；13 个 KEPT 壳（T69 退场）两侧都不得有文件。"""
     for n in MOVED:
         assert (COM / f"{n}.qml").exists(), f"{n}.qml 未上移到 Composite/"
         assert not (LAY / f"{n}.qml").exists(), f"{n}.qml 仍残留在 LayoutShell/"
     for n in KEPT:
-        assert (LAY / f"{n}.qml").exists(), f"{n}.qml 应保持原位"
-        assert not (COM / f"{n}.qml").exists(), f"{n}.qml 被误移"
+        assert not (LAY / f"{n}.qml").exists(), f"{n}.qml 已退场（1.19.0）却仍在 LayoutShell/"
+        assert not (COM / f"{n}.qml").exists(), f"{n}.qml 不应出现在 Composite/"
     # 文件头路径注释已同步，description 来源（第 2~3 行）不动
     first = (COM / "NovaSidebar.qml").read_text(encoding="utf-8").splitlines()[0]
     assert "Nova/Composite/NovaSidebar.qml" in first
     assert "Nova/Composite/LayoutShell/NovaSidebar.qml" not in first
-
-
 # ── 6. 判别锚与 URI 引用未变 ──────────────────────────────────
 def test_hue_discriminant_unchanged():
-    """KEPT 集 = 命中 hsvHue；MOVED + 1.18.0 additive 2 组合面板 = 未命中；零例外。"""
+    """T29-B 判别锚（KEPT 命中 hsvHue）随 T69 退场转交 orbit 侧门禁。
+
+    史料：本判据原为「KEPT 13 命中 hsvHue / MOVED + appext9 未命中」（逐字不回改）。
+    T56 实现迁 orbit；T69（1.19.0）13 个转发壳删除，本库侧现行判据收缩为：
+    **本模块剩余 12 项零 hsvHue 派生**（专属色相判别由 pyside-orbit 自有门禁守）。
+    """
     hue, plain = set(), set()
     for p in list(LAY.glob("*.qml")) + list(COM.glob("*.qml")):
         (hue if "hsvHue" in p.read_text(encoding="utf-8") else plain).add(p.stem)
-    assert hue == KEPT, f"hsvHue 命中集不符：{hue ^ KEPT}"
-    expected_plain = MOVED | APPEXT9_LAYOUTSHELL
-    assert plain == expected_plain, f"hsvHue 未命中集不符：{plain ^ expected_plain}"
+    assert hue == set(), f"本库不应再派生专属色相：{hue}"
+    assert plain == MOVED | APPEXT9_LAYOUTSHELL, f"未命中集不符：{plain ^ (MOVED | APPEXT9_LAYOUTSHELL)}"
+# ── 6b. T56 跨库转发壳契约 ────────────────────────────────────
+def test_kept_shells_retired():
+    """13 个 KEPT 壳在 1.19.0 退场：nova 侧无文件、qmldir 无导出；orbit 侧仍是唯一实现。"""
+    import sys
+    sys.path.insert(0, str(ROOT.parent / "pyside-orbit" / "src"))
+    from pyside_orbit import QML_ROOT as orbit_root  # noqa: PLC0415
 
-
+    qmldir = (LAY / "qmldir").read_text(encoding="utf-8")
+    for name in sorted(KEPT):
+        assert not (LAY / f"{name}.qml").exists(), f"{name}.qml 残影"
+        assert f"{name} 1.0" not in qmldir, f"{name} 仍被 LayoutShell/qmldir 导出"
+        hits = list(Path(orbit_root).rglob(f"{name}.qml"))
+        assert hits, f"{name} 在 orbit 侧找不到实现（退场后必须有归属）"
 def test_module_uri_import_intact():
     """已发布 import 用法零改动：全库仍以绝对模块 URI 引用。"""
     qmldirs = sorted(QML.glob("**/qmldir"))

@@ -43,6 +43,10 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def api_minor(version: str) -> str:
+    """``X.Y.Z`` → ``X.Y``：冻结面按 minor 签、patch 发布不重签（T69）。"""
+    return ".".join(version.split(".")[:2])
+
 def latest_freeze() -> tuple[Path, dict]:
     files = sorted((ROOT / "api").glob("nova-api-*.json"),
                    key=lambda p: tuple(int(x) for x in p.stem[len("nova-api-"):].split(".")))
@@ -213,7 +217,9 @@ def main(argv: list[str] | None = None) -> int:
        freeze["apiVersion"] == fz["version"] and len(freeze["types"]) == fz["types"]
        and freeze["fingerprint"] == fz["fingerprint"])
     ver = re.search(r'__version__\s*=\s*"([^"]+)"', ABOUT.read_text(encoding="utf-8")).group(1)
-    ck("包版本与现行冻结面一致", ver == freeze["apiVersion"])
+    ck("包版本与现行冻结面同一 minor（patch 不重签）",
+       api_minor(ver) == api_minor(freeze["apiVersion"]),
+       f"pkg={ver} api={freeze['apiVersion']}")
     ck("api/ 最高冻结面与现行锚一致",
        freeze_path.name == "nova-api-" + freeze["apiVersion"] + ".json")
     ck("T45 归档基线不回改", t45["signature"] == jread(ROOT / "parity/t45_members.json")["signature"])

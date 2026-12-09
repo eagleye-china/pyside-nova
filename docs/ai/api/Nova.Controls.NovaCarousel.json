@@ -323,30 +323,6 @@
    "default": ": navigationPosition === \"top\" || navigationPosition === \"left\"",
    "doc": null,
    "line": 318
-  },
-  {
-   "name": "isCurrent",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root.currentIndex === index",
-   "doc": null,
-   "line": 331
-  },
-  {
-   "name": "slideItem",
-   "type": "var",
-   "readonly": true,
-   "default": ": root._slides[index]",
-   "doc": null,
-   "line": 332
-  },
-  {
-   "name": "isThumb",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root.thumbnails",
-   "doc": null,
-   "line": 333
   }
  ],
  "signals": [

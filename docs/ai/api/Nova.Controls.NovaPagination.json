@@ -83,30 +83,6 @@
    "default": ": \"filled\"",
    "doc": "保留 API 面",
    "line": 35
-  },
-  {
-   "name": "label",
-   "type": "string",
-   "readonly": false,
-   "default": ": \"\"",
-   "doc": null,
-   "line": 87
-  },
-  {
-   "name": "nav",
-   "type": "bool",
-   "readonly": false,
-   "default": ": true",
-   "doc": "箭头/边界按钮（禁用态逻辑不同）",
-   "line": 88
-  },
-  {
-   "name": "tag",
-   "type": "var",
-   "readonly": false,
-   "default": ": null",
-   "doc": null,
-   "line": 93
   }
  ],
  "signals": [
@@ -131,10 +107,6 @@
   {
    "name": "prevPage",
    "params": ""
-  },
-  {
-   "name": "nbPage",
-   "params": "t"
   }
  ]
 }

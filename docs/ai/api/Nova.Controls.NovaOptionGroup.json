@@ -203,22 +203,6 @@
    "default": ": type === \"radio\"",
    "doc": null,
    "line": 73
-  },
-  {
-   "name": "opt",
-   "type": "var",
-   "readonly": false,
-   "default": ": null",
-   "doc": null,
-   "line": 142
-  },
-  {
-   "name": "on",
-   "type": "bool",
-   "readonly": true,
-   "default": ": root._has(opt ? opt.value : null)",
-   "doc": null,
-   "line": 143
   }
  ],
  "signals": [

@@ -211,22 +211,6 @@
    "default": ": splitter._style(\"hoverColor\", NovaTheme.primary)",
    "doc": null,
    "line": 166
-  },
-  {
-   "name": "pressedState",
-   "type": "bool",
-   "readonly": true,
-   "default": ": SplitHandle.pressed",
-   "doc": null,
-   "line": 200
-  },
-  {
-   "name": "hoverState",
-   "type": "bool",
-   "readonly": true,
-   "default": ": SplitHandle.hovered",
-   "doc": null,
-   "line": 201
   }
  ],
  "signals": [

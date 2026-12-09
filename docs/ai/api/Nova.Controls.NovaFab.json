@@ -229,22 +229,6 @@
    "line": 107
   },
   {
-   "name": "target",
-   "type": "var",
-   "readonly": false,
-   "default": ": null",
-   "doc": null,
-   "line": 137
-  },
-  {
-   "name": "pendingReveal",
-   "type": "bool",
-   "readonly": false,
-   "default": ": true",
-   "doc": null,
-   "line": 231
-  },
-  {
    "name": "_open",
    "type": "bool",
    "readonly": true,

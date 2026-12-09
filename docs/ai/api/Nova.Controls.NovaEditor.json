@@ -187,14 +187,6 @@
    "default": ": false",
    "doc": "guard 防回环（NovaInput 同款）",
    "line": 85
-  },
-  {
-   "name": "isSep",
-   "type": "bool",
-   "readonly": true,
-   "default": ": modelData === \"separator\"",
-   "doc": null,
-   "line": 130
   }
  ],
  "signals": [

@@ -181,52 +181,12 @@
    "line": 138
   },
   {
-   "name": "fill",
-   "type": "real",
-   "readonly": true,
-   "default": ": rating._value - star.index",
-   "doc": null,
-   "line": 155
-  },
-  {
-   "name": "iconName",
-   "type": "string",
-   "readonly": true,
-   "default": ": star.fill >= 1 ? rating.iconSelected",
-   "doc": null,
-   "line": 156
-  },
-  {
-   "name": "iconColor",
-   "type": "color",
-   "readonly": true,
-   "default": ": star.fill >= 1 ? rating.selectedColor",
-   "doc": null,
-   "line": 158
-  },
-  {
-   "name": "dimmed",
-   "type": "bool",
-   "readonly": true,
-   "default": ": !rating.noDimming && star.fill <= 0",
-   "doc": null,
-   "line": 160
-  },
-  {
    "name": "_hoverIndex",
    "type": "int",
    "readonly": false,
    "default": ": -1",
    "doc": null,
    "line": 188
-  },
-  {
-   "name": "txt",
-   "type": "string",
-   "readonly": true,
-   "default": ": rating._hoverIndex >= 0 ? rating.tipOf(rating._hoverIndex) : \"\"",
-   "doc": null,
-   "line": 192
   }
  ],
  "signals": [

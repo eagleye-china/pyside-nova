@@ -163,14 +163,6 @@
    "default": ": ({",
    "doc": null,
    "line": 54
-  },
-  {
-   "name": "isCurrent",
-   "type": "bool",
-   "readonly": false,
-   "default": ": del.PathView.isCurrentItem",
-   "doc": null,
-   "line": 132
   }
  ],
  "signals": [

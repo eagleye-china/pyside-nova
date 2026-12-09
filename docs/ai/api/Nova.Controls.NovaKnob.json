@@ -251,62 +251,6 @@
    "default": ": 0",
    "doc": null,
    "line": 153
-  },
-  {
-   "name": "pctValue",
-   "type": "real",
-   "readonly": false,
-   "default": ": knob._animPct",
-   "doc": null,
-   "line": 200
-  },
-  {
-   "name": "startValue",
-   "type": "real",
-   "readonly": false,
-   "default": ": knob._startDeg",
-   "doc": null,
-   "line": 201
-  },
-  {
-   "name": "tintValue",
-   "type": "color",
-   "readonly": false,
-   "default": ": knob.tint",
-   "doc": null,
-   "line": 202
-  },
-  {
-   "name": "trackValue",
-   "type": "color",
-   "readonly": false,
-   "default": ": knob.trackColor",
-   "doc": null,
-   "line": 203
-  },
-  {
-   "name": "thickValue",
-   "type": "real",
-   "readonly": false,
-   "default": ": knob._lineWidth",
-   "doc": null,
-   "line": 204
-  },
-  {
-   "name": "roundValue",
-   "type": "bool",
-   "readonly": false,
-   "default": ": knob.rounded",
-   "doc": null,
-   "line": 205
-  },
-  {
-   "name": "reverseValue",
-   "type": "bool",
-   "readonly": false,
-   "default": ": knob.reverse",
-   "doc": null,
-   "line": 206
   }
  ],
  "signals": [

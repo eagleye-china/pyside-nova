@@ -1,5 +1,8 @@
 # pyside-nova · 组件天花板档案（CARF-R 逐项打磨销号台账）
 
+> **T69 校准（2026-12-09 · pyside-nova 1.19.0）**：本表 23 项中的 13 个提升组合壳已随实现迁入 `pyside-orbit`，nova 侧转发壳已删；
+> `scripts/audit_ceiling.py` 现行只机检本库 12 项（10 原语 + 2 应用扩展），13 项的静态契约 / 字面量实例化 / RTL / 三态出图由 `pyside-orbit` 门禁守。下方 23/23 销号记录为 1.18.0 及更早的史料。
+
 > **CARF — Conceive, Achieve, Refine, Freeze — Culminate to the peak.
 > 构想 · 实现 · 打磨 · 封版，终抵巅峰（天花板）。**
 >

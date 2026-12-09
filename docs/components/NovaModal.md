@@ -1,6 +1,6 @@
 # NovaModal · 模态弹窗壳
 
-> **模块** `Nova.Composite.LayoutShell` · **分类** 浮层容器 · **pyside-nova 1.18.0** · API 冻结指纹 `86e9e6c9ec4a09c0` · **25/25 天花板销号** · a11y `decorative`
+> **模块** `Nova.Composite.LayoutShell` · **分类** 浮层容器 · **pyside-nova 1.19.0** · API 冻结指纹 `e3806f07d68ef65d` · **模块内 12 项 · 六维天花板机检** · a11y `decorative`
 > 本页由 `scripts/gen_apidocs.py` 从冻结事实源自动生成，**禁止手工编辑**；重跑生成器即可同步。
 
 ## 概览
@@ -11,7 +11,7 @@ NovaModal 模态弹窗壳：单色系顶条 + 抽象短条 + 浮起卡片 + 遮�
 - **依赖组件**：`NovaTheme`、`NovaHeader`、`NovaPage`、`NovaSeparator`（全部为库内已导出公共类型）
 - **天花板销号**：✅ 已销号 · 批次 5 · 三态「浅 / 深 / 关闭态」
 - **台账备注**：PyPI 发布确认；功能性遮罩例外
-- **源码**：`Nova/Composite/LayoutShell/../NovaModal.qml`
+- **源码**：`Nova/Composite/NovaModal.qml`
 
 ## Props
 
@@ -72,8 +72,8 @@ NovaModal {
 
 ## 相关
 
-- [25 项组合根容器总览](index.md)
-- [75 张三态装配图索引](showcase.md)
-- [CARF-R 25/25 销号台账](../prescript/AUDIT_CEILING.md)
-- [组件清单（175 项）](../COMPONENT_LIST.md)
+- [12 项组合根容器总览](index.md)
+- [36 张三态装配图索引](showcase.md)
+- [CARF-R 销号台账](../prescript/AUDIT_CEILING.md)
+- [组件清单（161 项）](../COMPONENT_LIST.md)
 - [API 冻结清单](../API_FREEZE.md)

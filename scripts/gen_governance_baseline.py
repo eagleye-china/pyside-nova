@@ -150,7 +150,10 @@ def validate(rules: dict) -> dict:
     if (freeze.get(want["version_field"]) != want["version"]
             or len(freeze["types"]) != want["types"]
             or freeze.get("fingerprint") != want["fingerprint"]):
-        raise ValueError("冻结面 1.12.0 / 147 / bcfe4b9e5ea3e2c8 漂移")
+        raise ValueError(
+            f"冻结面漂移：现盘 {freeze.get(want['version_field'])}/{len(freeze['types'])}/"
+            f"{freeze.get('fingerprint')} ≠ 法源 {want['version']}/{want['types']}/{want['fingerprint']}"
+        )
     return cache
 
 
@@ -569,7 +572,9 @@ def check(rules: dict, cache: dict) -> tuple[bool, str]:
     if (current["freeze"]["version"] != want["version"]
             or current["freeze"]["types"] != want["types"]
             or current["freeze"]["fingerprint"] != want["fingerprint"]):
-        return False, "冻结面 1.12.0 / 147 / bcfe4b9e5ea3e2c8 漂移"
+        return False, (f"冻结面漂移：现盘 {current['freeze']['version']}/"
+                       f"{current['freeze']['types']}/{current['freeze']['fingerprint']} ≠ 法源 "
+                       f"{want['version']}/{want['types']}/{want['fingerprint']}")
     return True, "五重 PASS"
 
 

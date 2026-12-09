@@ -1,7 +1,7 @@
 {
   "schema": "nova-usage-parity-matrix/1",
   "pinned_version": "2.35.5",
-  "api_freeze": "nova-api-1.14.0.json",
+  "api_freeze": "nova-api-1.19.0.json",
   "usage_manifest_signature": "d32d76b2d9577427977e2700b06a38d7094ba6bf771a3c1c7c4c929c7d74fb3c",
   "matrix_signature": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
   "rules_signature": "ba718103fde769628ccd32e207064aea3022b0c01582b797f2ce29655c2081ed",
@@ -6106,7 +6106,6 @@
           "example_count": 3,
           "state": "COVERED",
           "matched_caps": [
-            "dragging",
             "from",
             "max",
             "min",
@@ -11124,6 +11123,6 @@
       ]
     }
   ],
-  "generated_at": "2026-11-30T17:01:47+08:00",
-  "signature": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b"
+  "generated_at": "2026-12-09T16:18:19+08:00",
+  "signature": "dfe335b52172639c6d1bb7d6dbf0343631c57530c4192c6d0de3187b7aa897f8"
 }

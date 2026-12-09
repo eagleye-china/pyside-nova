@@ -123,14 +123,6 @@
    "default": ": ({",
    "doc": null,
    "line": 52
-  },
-  {
-   "name": "picked",
-   "type": "bool",
-   "readonly": false,
-   "default": ": root.selectedIcon === cell.modelData",
-   "doc": null,
-   "line": 139
   }
  ],
  "signals": [

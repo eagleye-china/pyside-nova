@@ -1,11 +1,8 @@
 # Nova.Composite.LayoutShell · 模块交付文档
 
-> **第五 QML 模块｜21 项组合根容器（Prescient Layout Shell）｜15 项 1.0.0 GA 封版 + 5 项 1.2.0 增量（NovaAgent / NovaDE / NovaCopilot / NovaOrbit / NovaIncubator）+ 1 项 1.5.0 增量（NovaAIReport 智能报表工作台）**
+> **⚠️ T69（pyside-nova 1.19.0）后现状**：13 个提升组合壳（SetupWizard / Desktop / Mobile / FlexLayout / Chat / Agent / DE / Copilot / AIReport / Orbit / Incubator / Kiosk / Smart）的**实现与转发壳都已不在本库**——实现在 `pyside-orbit`（模块 `Nova.Orbit` → 物理 `LayoutShell/`），nova 侧的 `@orbit-forward` 薄壳已于 1.19.0 删除（老 `import Nova.Composite.LayoutShell` 用到这 13 个类型名的代码须改 `import Nova.Orbit 1.0`）。本目录现只余 **10 个 Quasar Layout 对标原语**（`../` 转发）+ `NovaWindow` / `NovaMediaPlayer`（App Extensions，`../` 转发），共 **12 项**；`qmldir` 同步收缩，冻结面 175 → 161。
 >
-> 模块 URI：`Nova.Composite.LayoutShell` · 注册文件：`qmldir` · 21 项全部为冻结公共类型
-> API 冻结指纹：`4f882374ad52262b`（144 类型；1.2.0 整批单次重签，新增第 20 组合根 NovaIncubator；物理拍平后重签，公共成员零漂移。反向归一化 `file` 可精确还原旧值 `68b34a408489b6a8`）
->
-> **物理平铺（1.2.0 · 12:05 拍平后）**：20 个 QML 全部平铺于本目录、`qmldir` 逐项以 `名字.qml` 导出，**模块 URI 与 `import` 用法不变**，物理路径回到 1.0.x 已发布形态。九类语义（Navigation / Workbench / Overlay / Page / Carrier / Chat / Intelligence / Orbit / Incubator）保留为**文档层分类台账**，不再落物理子目录——遵循「概念域 ≠ 物理目录 ≠ 模块 URI」铁律。详见 `docs/prescript/GUIDE_CLASSIFICATION.md §1.1 / §4`。
+> **下方全部「21 项 / 20 个 QML 平铺 / 指纹 `4f882374ad52262b`」等段落为 1.2.0 ~ 1.18.0 时点史料，逐字不改**。现行 12 项组件页见 `docs/components/`；13 个提升壳的组件页与画廊见 `pyside-orbit`（`examples/gallery/layout_shells.qml`，13 页）。
 
 | 项目 | 内容 |
 |---|---|

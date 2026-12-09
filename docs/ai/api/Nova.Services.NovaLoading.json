@@ -83,38 +83,6 @@
    "default": ": Component {",
    "doc": null,
    "line": 270
-  },
-  {
-   "name": "group",
-   "type": "string",
-   "readonly": false,
-   "default": ": \"\"",
-   "doc": null,
-   "line": 272
-  },
-  {
-   "name": "count",
-   "type": "int",
-   "readonly": false,
-   "default": ": 1",
-   "doc": null,
-   "line": 273
-  },
-  {
-   "name": "item",
-   "type": "var",
-   "readonly": false,
-   "default": ": null",
-   "doc": null,
-   "line": 274
-  },
-  {
-   "name": "dead",
-   "type": "bool",
-   "readonly": false,
-   "default": ": false",
-   "doc": null,
-   "line": 275
   }
  ],
  "signals": [],

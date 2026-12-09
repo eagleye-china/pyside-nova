@@ -64,11 +64,14 @@ def current() -> dict:
 # ── 1. 清单自洽 ──────────────────────────────────────────────────────
 def test_manifest_schema(manifest):
     version = nova_anchor.package_version()
+    api = nova_anchor.api_version(version)
     assert manifest["schema"] == "nova-api-freeze/1"
     assert manifest["package"] == "pyside-nova"
     # 清单名 / apiVersion / packageVersion / __about__ 版本四方必须同名同号
-    assert nova_anchor.manifest_path().name == f"nova-api-{version}.json"
-    assert manifest["apiVersion"] == version
+    assert nova_anchor.manifest_path().name == f"nova-api-{api}.json"
+    assert manifest["apiVersion"] == api
+    # T69：冻结面按 minor 签（apiVersion=X.Y.0），packageVersion 记真实包版本
+    assert api.split(".")[:2] == version.split(".")[:2]
     assert manifest["packageVersion"] == version
     assert manifest["baseline"] == "Quasar 2.35.5"
 

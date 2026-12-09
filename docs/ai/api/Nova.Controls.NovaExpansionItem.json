@@ -235,22 +235,6 @@
    "default": ": NovaTheme.primary",
    "doc": "对标 QItem color 口径（基调色红线）",
    "line": 82
-  },
-  {
-   "name": "insetX",
-   "type": "real",
-   "readonly": true,
-   "default": ": NovaTheme.spacingM + root._headerInset * 24",
-   "doc": null,
-   "line": 145
-  },
-  {
-   "name": "iconW",
-   "type": "real",
-   "readonly": true,
-   "default": ": root.hideExpandIcon ? 0 : (root.denseToggle ? 24 : 32)",
-   "doc": null,
-   "line": 146
   }
  ],
  "signals": [

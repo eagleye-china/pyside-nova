@@ -91,14 +91,6 @@
    "default": ": Math.min(1, Math.max(0, speed))",
    "doc": null,
    "line": 92
-  },
-  {
-   "name": "extra",
-   "type": "real",
-   "readonly": false,
-   "default": ": root._speed * root.height",
-   "doc": null,
-   "line": 99
   }
  ],
  "signals": [

@@ -2,7 +2,7 @@
 
 > 生成物，禁手改。法源：`upstream/usage-manifest-2.35.5.json`（真实抓取）
 > + `parity/matrix.json`（nova 映射）+ `api` 冻结面（能力词）+ `parity/usage_rules.json`（手写规则）。
-> 签名 `7f54c230e1ccea3d…` · pinned 2.35.5 · nova-api-1.14.0.json
+> 签名 `dfe335b52172639c…` · pinned 2.35.5 · nova-api-1.19.0.json
 
 ## 口径（诚实边界，零虚报）
 

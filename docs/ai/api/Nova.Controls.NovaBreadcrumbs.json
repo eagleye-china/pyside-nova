@@ -85,14 +85,6 @@
    "line": 55
   },
   {
-   "name": "isCrumbsSeparator",
-   "type": "bool",
-   "readonly": false,
-   "default": ": false",
-   "doc": null,
-   "line": 71
-  },
-  {
    "name": "_building",
    "type": "bool",
    "readonly": false,

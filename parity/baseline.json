@@ -3,13 +3,13 @@
   "note": "治理链现行快照（生成物，禁手改）。baseline 取自 archive 首轮不回改基线，current 每次从现盘 JSON path 现读；倒退由 check_coverage_ratchet.py 独立现读判定，门禁不信任本文件 current 字段。",
   "sources": {
     "rules": "parity/governance_rules.json",
-    "archive": "parity/archive/governance-baseline-appext9.json",
-    "freeze": "api/nova-api-1.18.0.json"
+    "archive": "parity/archive/governance-baseline-t69.json",
+    "freeze": "api/nova-api-1.19.0.json"
   },
   "freeze": {
-    "version": "1.18.0",
-    "types": 175,
-    "fingerprint": "86e9e6c9ec4a09c0"
+    "version": "1.19.0",
+    "types": 161,
+    "fingerprint": "e3806f07d68ef65d"
   },
   "metrics": [
     {
@@ -231,32 +231,32 @@
     {
       "id": "freeze.version",
       "label": "冻结面版本",
-      "baseline": "1.18.0",
-      "current": "1.18.0",
+      "baseline": "1.19.0",
+      "current": "1.19.0",
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "freeze.types",
       "label": "冻结面类型数",
-      "baseline": 175,
-      "current": 175,
+      "baseline": 161,
+      "current": 161,
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "freeze.fingerprint",
       "label": "冻结面指纹",
-      "baseline": "86e9e6c9ec4a09c0",
-      "current": "86e9e6c9ec4a09c0",
+      "baseline": "e3806f07d68ef65d",
+      "current": "e3806f07d68ef65d",
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "signature.usage_matrix",
       "label": "usage_matrix 生成物签名",
-      "baseline": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
-      "current": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
+      "baseline": "dfe335b52172639c6d1bb7d6dbf0343631c57530c4192c6d0de3187b7aa897f8",
+      "current": "dfe335b52172639c6d1bb7d6dbf0343631c57530c4192c6d0de3187b7aa897f8",
       "direction": "exact",
       "status": "PASS"
     },
@@ -287,8 +287,8 @@
     {
       "id": "signature.usage_gaps",
       "label": "usage_gaps 生成物签名",
-      "baseline": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307",
-      "current": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307",
+      "baseline": "9dbe765f0bc1343cb8f53b47f222c56db310865044754dad87be3e5767693a49",
+      "current": "9dbe765f0bc1343cb8f53b47f222c56db310865044754dad87be3e5767693a49",
       "direction": "exact",
       "status": "PASS"
     },
@@ -345,6 +345,6 @@
     "all_pass": true,
     "failed": []
   },
-  "archive_signature": "ae50dd5638b17c8f19e15fb264eac283764b6b9a24cf27b1eb405af3332fdcd9",
-  "signature": "1c99874cd9f26d2825e3bfb8dae3656d15d44b38c202539cd9b6077d13ddfe7b"
+  "archive_signature": "1f5402d7ce84d22f530154e5dd62e315c4321cadf63ab17370c38106b784dab9",
+  "signature": "3f03c366e11558f112296ecfb076da80522e9a52d28ea3879afc47221443c7c9"
 }

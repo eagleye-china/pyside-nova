@@ -26,10 +26,6 @@
   {
    "name": "speak",
    "params": "text"
-  },
-  {
-   "name": "onAnnouncementCountChanged",
-   "params": ""
   }
  ]
 }

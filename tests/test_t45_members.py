@@ -151,7 +151,8 @@ def test_freeze_zero_drift_and_no_version_bump() -> None:
     assert freeze["fingerprint"] == t47_freeze["fingerprint"]
     about = (ROOT / "src" / "pyside_nova" / "__about__.py").read_text(encoding="utf-8")
     ver = re.search(r'__version__\s*=\s*"([^"]+)"', about).group(1)
-    assert ver == freeze["apiVersion"]
+    # T69：冻结面按 minor 签，patch 发布不重签 —— 判 major.minor 相等
+    assert ver.split(".")[:2] == freeze["apiVersion"].split(".")[:2]
 
 
 def test_no_writeback_signatures_anchored_to_t47() -> None:

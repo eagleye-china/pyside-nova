@@ -5,7 +5,7 @@
 > **⚠️ 现行校准（2026-11-28 · 优先于下方史料）**：**pyside-nova 1.11.0** · `api/nova-api-1.11.0.json` · **147 导出类型** · 冻结指纹 **`9966483dda5a53c4`**。CSA 本轮指令「为 NovaAIReport 设计应用图标 + 专属暗色主题（同其他 10 个组合组件）」已完现：
 > - 第 **11** 套专属主题「**仪表钢蓝 258°**」登记于 §2 总表追加行；`NovaAIReport.qml` 补齐 `property bool _signatureOn` + `_themeHue` 三元 + `_accent/_ink/_inkSoft/_glow` 明暗系数，形态与其余 10 壳逐项同构。
 > - 第 **11** 枚应用图标 `app-aireport.svg`（hue 258°，与 `_themeHue` 偏移 `+0.0694` 账实相符）落入两工程 `resources/icons/`，由 `nova-forge/scripts/gen_app_icons.py` 从 `catalog` 单一事实源生成。
-> - `examples/layout_shell/ai_report/` 接上「专属 / 亮色」二态 + `darkChromeChanged(bool)` → 自包含 DWM helper，**应用暗色主题时原生标题栏同步变暗**。
+> - `pyside-orbit/examples/layout_shell/ai_report/`（T56 后现址）接上「专属 / 亮色」二态 + `darkChromeChanged(bool)` → 自包含 DWM helper，**应用暗色主题时原生标题栏同步变暗**。
 > - 全部为 `_` 私有令牌 / 资源 / demo 层改动，**147 公共类型与冻结指纹零漂移**。
 >
 > 下方 §0~§7 主体为 **1.2.0 定稿史料**，凡「10 项 / 144 类型 / `4f882374ad52262b`」表述均以上述现行校准为准，**史料不回改**；§2 / §1.5 仅追加第 11 行，§6 / §7 仅追加 1.11.0 校准段。
@@ -166,7 +166,7 @@ readonly property color _inkPale: Qt.lighter(root._accent, 1.7)   // 仅三档�
 
 ## 1.6 专属 / 亮色二态切换（13:39 方案 A · demo 层）
 
-**11 个**独立 demo（`examples/layout_shell/<name>/main.qml`，第 11 个 `ai_report` 于 2026-11-28 补齐）顶部的圆形明暗按钮升级为**二态切换**：
+**11 个**独立 demo（T56 后位于 `pyside-orbit/examples/layout_shell/<name>/main.qml`，第 11 个 `ai_report` 于 2026-11-28 补齐）顶部的圆形明暗按钮升级为**二态切换**：
 
 | 元素 | 专属态（默认） | 亮色态 |
 |---|---|---|
@@ -185,7 +185,7 @@ readonly property color _inkPale: Qt.lighter(root._accent, 1.7)   // 仅三档�
 
 ### 1.6.1 第 11 套追加（2026-11-28 · ai_report · 含原生标题栏）
 
-`examples/layout_shell/ai_report/` 按同一契约补齐，并**额外**解决暗色态白标题栏：
+`pyside-orbit/examples/layout_shell/ai_report/`（T56 后现址）按同一契约补齐，并**额外**解决暗色态白标题栏：
 
 | 元素 | 落地 |
 |---|---|

@@ -26,14 +26,16 @@ ROOT = nova_anchor.ROOT
 QML_ROOT = ROOT / "src" / "pyside_nova" / "qml" / "Nova"
 
 # 7 个新公共类型：(模块 URI, 类型名, 物理相对路径, a11y 分类, 必需意图信号)
+# T60（12-09）：NovaWindow / NovaMediaPlayer 物理上移 Composite/ 父目录（qmldir 用 ../ 转发），
+# 模块 URI 与公共成员零变化 —— 此处只校准物理相对路径。
 NEW_TYPES = [
     ("Nova.Controls", "NovaFlashcard", "Controls/NovaFlashcard.qml", "interactive", "revealRequested"),
     ("Nova.Controls", "NovaScroller", "Controls/NovaScroller.qml", "interactive", "valueChangedByUser"),
     ("Nova.Controls", "NovaIconPicker", "Controls/NovaIconPicker.qml", "interactive", "iconSelected"),
     ("Nova.Controls", "NovaCalendar", "Controls/NovaCalendar.qml", "interactive", "dateSelected"),
     ("Nova.Controls", "NovaPdfViewer", "Controls/NovaPdfViewer.qml", "semantic", "linkBlocked"),
-    ("Nova.Composite.LayoutShell", "NovaWindow", "Composite/LayoutShell/NovaWindow.qml", "decorative", "geometryChangeIntent"),
-    ("Nova.Composite.LayoutShell", "NovaMediaPlayer", "Composite/LayoutShell/NovaMediaPlayer.qml", "decorative", "playRequested"),
+    ("Nova.Composite.LayoutShell", "NovaWindow", "Composite/NovaWindow.qml", "decorative", "geometryChangeIntent"),
+    ("Nova.Composite.LayoutShell", "NovaMediaPlayer", "Composite/NovaMediaPlayer.qml", "decorative", "playRequested"),
 ]
 
 # 硬编码色值（十六进制）红线；NovaTheme 令牌不算
