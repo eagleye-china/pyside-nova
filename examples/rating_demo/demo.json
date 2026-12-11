@@ -1,0 +1,25 @@
+{
+  "name": "rating_demo",
+  "component": "NovaRating",
+  "quasar": "QRating",
+  "usageSource": "upstream/cache/usage-2.35.5/QRating.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Accessibility v2.25+",
+    "Icons",
+    "Colors",
+    "Floating number",
+    "No dimming",
+    "Tooltips",
+    "Sizes",
+    "Readonly and disable",
+    "Native form submit"
+  ],
+  "tier": "interactive-handcrafted",
+  "interactive": true,
+  "interactiveSections": 10,
+  "exerciseContract": "snapshot(idx)/exercise(idx)",
+  "note": "T99 手写真交互标杆页（NovaImg 同款标准）：10 节逐字对标 Quasar dev 分支 docs/src/examples/QRating/ 的 12 份 Vue 源码（逐字留档 output/_qrating_src/），每节=真实 NovaRating 实例+可操作控件+可见状态反馈+onValueChanged 接线，页级 snapshot/exercise 供门禁逐节真机取证。如实标注 Qt 无 Rating a11y 角色/原生 form/q-tooltip 命名槽/:icon 与 :color-selected 数组/img: 图片通道，均用等效交互复现不虚报 1:1。写演示中发现并打磨 NovaRating 两处缺陷：F-11 点击后不聚焦致键盘链断、F-12 readonly 态 tips 气泡死链（见 docs/USAGE_DEMO_FINDINGS.md），均私有 PATCH 修复、冻结面 161 零漂移。非生成物。"
+}

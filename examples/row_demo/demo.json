@@ -1,0 +1,15 @@
+{
+  "name": "row_demo",
+  "component": "NovaRow",
+  "quasar": "",
+  "usageSource": "examples/_catalog/native-usage/NovaRow.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "基本用法",
+    "属性配置",
+    "方法契约"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

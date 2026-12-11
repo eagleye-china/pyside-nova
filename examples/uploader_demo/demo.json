@@ -1,0 +1,26 @@
+{
+  "name": "uploader_demo",
+  "component": "NovaUploader",
+  "quasar": "QUploader",
+  "usageSource": "upstream/cache/usage-2.35.5/QUploader.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Design",
+    "Uploading multiple files",
+    "Restricting upload",
+    "Adding headers",
+    "Handling upload",
+    "Factory function",
+    "Slots",
+    "Node.js",
+    "ASP.NET MVC/Core",
+    "Spring",
+    "PHP/Laravel",
+    "Python/Flask",
+    "Julia/Genie",
+    "Perl/Mojolicious"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "text_demo",
+  "component": "NovaText",
+  "quasar": "",
+  "usageSource": "examples/_catalog/native-usage/NovaText.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "基本用法",
+    "属性配置",
+    "只读派生"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

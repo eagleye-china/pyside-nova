@@ -1,0 +1,29 @@
+{
+  "name": "toggle_demo",
+  "component": "NovaToggle",
+  "quasar": "QToggle",
+  "usageSource": "upstream/cache/usage-2.35.5/QToggle.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "With labels",
+    "Keeping color",
+    "With icons",
+    "Custom model values",
+    "Indeterminate state",
+    "Toggle order",
+    "Array model",
+    "Dark design",
+    "Disable",
+    "Sizes",
+    "With QOptionGroup",
+    "With QItem",
+    "Native form submit"
+  ],
+  "tier": "interactive-handcrafted",
+  "interactive": true,
+  "interactiveSections": 14,
+  "exerciseContract": "snapshot(idx)/exercise(idx)",
+  "note": "T101 手写真交互标杆页（img/rating/card 同款标准，第 4 个）：由 T96 window 深度页转 page 标杆结构，14 节交互原文逐字保留——每节真实 NovaToggle + 可操作控件 + 状态行可见反馈 + onValueChanged/onClicked 接线，页级 snapshot(idx)/exercise(idx) 供门禁逐节真机取证，14 个演练按钮与 exercise 走同一页函数（不虚报）。节标题逐字对齐 QToggle.json（14 节/14 例）。主题由宿主 usage_host 主导（本地 appPal.mode 绑定宿主注入 page.pal.mode，与 DemoPalette 逐值同源）。如实标注：Qt Quick 无原生 form/FormData（objectName 对标 name、宿主序列化 formData 示意）、NovaToggle 无组件级 dark/size 档位（局部深色容器 + keepColor / scale 近似），不虚报 1:1。非生成物。"
+}

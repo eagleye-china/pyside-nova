@@ -1,0 +1,18 @@
+{
+  "name": "item_label_demo",
+  "component": "NovaItemLabel",
+  "quasar": "QItemLabel",
+  "usageSource": "upstream/cache/usage-2.35.5/QItemLabel.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "QItemSection",
+    "Active state",
+    "QItemLabel",
+    "More involved examples",
+    "Connecting to Vue Router"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

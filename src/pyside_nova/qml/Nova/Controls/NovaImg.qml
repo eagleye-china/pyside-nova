@@ -55,6 +55,17 @@ Item {
     property Component loadingSlot: null
     property Component errorSlot: null
 
+    // ── T98 私有打磨（写 QImg Basic「CHANGE IMAGE」演示时发现）──────
+    // Image.status Ready→Loading 时原实现把 opacity 降到 0.35，已显示的旧图
+    // 会瞬间变暗闪烁。切换 src 期间保持 1.0，让旧图平稳过渡到新图。
+    // `_` 前缀私有，不进 API 冻结面。
+    property bool _hasContent: false
+    property bool _switching: false
+    onSrcChanged: {
+        if (root._hasContent)
+            root._switching = true
+    }
+
     // ── 状态派生 ────────────────────────────────────────────
     // status: loading / loaded / error
     readonly property string status: img.status === Image.Ready ? "loaded"
@@ -77,6 +88,8 @@ Item {
         case "fill": return Image.Stretch
         case "contain": return Image.PreserveAspectFit
         case "none": return Image.Pad
+        // QML Image 无 scale-down 枚举：此处近似 contain（不超过容器），
+        // 与 QImg「不放大超过原图」语义有差异；已在 Usage 演示与 FINDINGS 如实挂账。
         case "scale-down": return Image.PreserveAspectFit
         default: return Image.PreserveAspectCrop
         }
@@ -104,11 +117,17 @@ Item {
         source: root.src
         asynchronous: true
         cache: true
-        opacity: root.status === "loaded" ? 1.0 : 0.35
+        opacity: (root.status === "loaded" || root._switching) ? 1.0 : 0.35
         Behavior on opacity { NumberAnimation { duration: root.noTransition ? 0 : 220 } }
         onStatusChanged: {
-            if (status === Image.Ready) root.loaded()
-            else if (status === Image.Error) root.errored()
+            if (status === Image.Ready) {
+                root._hasContent = true
+                root._switching = false
+                root.loaded()
+            } else if (status === Image.Error) {
+                root._switching = false
+                root.errored()
+            }
         }
     }
     Image {
@@ -165,6 +184,7 @@ Item {
                                       root.spinnerTint.b, 0.22)
             }
             Canvas {
+                id: spinnerCanvas
                 anchors.fill: parent
                 onPaint: {
                     var ctx = getContext("2d")
@@ -180,7 +200,7 @@ Item {
                 onWidthChanged: requestPaint()
                 onHeightChanged: requestPaint()
                 Connections {
-                    function onSpinnerTintChanged() { parent.requestPaint() }
+                    function onSpinnerTintChanged() { spinnerCanvas.requestPaint() }
                     target: root
                 }
             }

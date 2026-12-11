@@ -1,0 +1,20 @@
+{
+  "name": "tab_panels_demo",
+  "component": "NovaTabPanels",
+  "quasar": "QTabPanels",
+  "usageSource": "upstream/cache/usage-2.35.5/QTabPanels.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Accessibility v2.25+",
+    "With QTabs",
+    "Coloring",
+    "With vertical QTabs and QSplitter",
+    "Custom transitions",
+    "Swipeable and infinite",
+    "Vertical swipeable and infinite"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

@@ -1,0 +1,655 @@
+{
+  "version": 1,
+  "generator": "scripts/gen_usage_demos.py",
+  "ok": 137,
+  "sized": 2,
+  "nonvisual": 4,
+  "error": 1,
+  "singleton": 17,
+  "results": {
+    "NovaClosePopup": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaFocusRing": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaIntersection": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaLiveRegion": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaMorph": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaMorphPool": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaMorphPool is not creatable."
+    },
+    "NovaRipple": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaScrollFire": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaScrollObserver": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTouchHold": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTouchPan": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTouchRepeat": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTouchSwipe": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBlankPage": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCardGrid": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCompare": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaDrawerPanel": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaDualSide": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaMediaPlayer": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaModal": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSidebar": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTabShell": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaThreeColumn": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTopNavigation": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaWindow": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaAjaxBar": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaAudio": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaAvatar": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBadge": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBanner": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBar": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBottomSheet": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBreadcrumbs": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBreadcrumbsEl": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBtn": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBtnDropdown": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBtnGroup": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaBtnToggle": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCalendar": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCard": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCardActions": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCardSection": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCarousel": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCarouselControl": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCarouselSlide": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaChatMessage": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCheckbox": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaChip": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCircularProgress": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaCol": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaColorPicker": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaContextMenu": {
+      "status": "error",
+      "error": "file:///D:/Porjects/PyCharm/PySide6/Nova/pyside-nova/src/pyside_nova/qml/Nova/Controls/NovaContextMenu.qml:17:5: Unable to assign [undefined] to QAccessible::Role"
+    },
+    "NovaDate": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaDateTime": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaDialogShell": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaDrawer": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaEditor": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaExpansionItem": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaFab": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaFabAction": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaField": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaFile": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaFlashcard": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaFooter": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaForm": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaGrid": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaHeader": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaIcon": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaIconPicker": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaImg": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaInfiniteScroll": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaInnerLoading": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaInput": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaItem": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaItemLabel": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaItemSection": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaKnob": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaLayout": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaLinearProgress": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaList": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaMarkdown": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaMarkupTable": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaMenu": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaNoSsr": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaOptionGroup": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPage": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPageContainer": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPageScroller": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPageSticky": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPagination": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPanel": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaParallax": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPdfViewer": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPopover": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPopupEdit": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPopupProxy": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaPullToRefresh": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaRadio": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaRange": {
+      "status": "sized",
+      "error": "独立实例化需显式 width/height（生成器已统一注入，坑位 127）"
+    },
+    "NovaRating": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaResizeObserver": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaResponsive": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaRouteTab": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaRow": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaScrollArea": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaScroller": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSection": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSelect": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSeparator": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSkeleton": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSlideItem": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSlideTransition": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSlider": {
+      "status": "sized",
+      "error": "独立实例化需显式 width/height（生成器已统一注入，坑位 127）"
+    },
+    "NovaSpace": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSpinner": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaSplitter": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaStep": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaStepper": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaStepperNavigation": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTab": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTabPanel": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTabPanels": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTable": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTabs": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTd": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaText": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTh": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTime": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTimeline": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTimelineEntry": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaToggle": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaToolbar": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaToolbarTitle": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTooltip": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTr": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTransition": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaTree": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaUploader": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaVideo": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaVirtualScroll": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaVisible": {
+      "status": "ok",
+      "error": ""
+    },
+    "NovaA11y": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaA11y is not creatable."
+    },
+    "NovaIconSet": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaIconSet is not creatable."
+    },
+    "NovaMotion": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaMotion is not creatable."
+    },
+    "NovaUtils": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaUtils is not creatable."
+    },
+    "NovaApp": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaApp is not creatable."
+    },
+    "NovaDialog": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaDialog is not creatable."
+    },
+    "NovaDialogHandle": {
+      "status": "nonvisual",
+      "error": "非可视 QtObject（无 width/height），按公开 API 契约展示"
+    },
+    "NovaI18n": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaI18n is not creatable."
+    },
+    "NovaIntersectionPool": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaIntersectionPool is not creatable."
+    },
+    "NovaLoading": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaLoading is not creatable."
+    },
+    "NovaLoadingBar": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaLoadingBar is not creatable."
+    },
+    "NovaLoadingHandle": {
+      "status": "nonvisual",
+      "error": "非可视 QtObject（无 width/height），按公开 API 契约展示"
+    },
+    "NovaNotify": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaNotify is not creatable."
+    },
+    "NovaNotifyAction": {
+      "status": "nonvisual",
+      "error": "非可视 QtObject（无 width/height），按公开 API 契约展示"
+    },
+    "NovaNotifyHandle": {
+      "status": "nonvisual",
+      "error": "非可视 QtObject（无 width/height），按公开 API 契约展示"
+    },
+    "NovaOverlayHost": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaOverlayHost is not creatable."
+    },
+    "NovaPlatform": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaPlatform is not creatable."
+    },
+    "NovaScreen": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaScreen is not creatable."
+    },
+    "NovaStorage": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaStorage is not creatable."
+    },
+    "NovaTheme": {
+      "status": "singleton",
+      "error": "file:///probe.qml:3:8: Composite Singleton Type NovaTheme is not creatable."
+    }
+  }
+}

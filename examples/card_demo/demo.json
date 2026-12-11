@@ -1,0 +1,21 @@
+{
+  "name": "card_demo",
+  "component": "NovaCard",
+  "quasar": "QCard",
+  "usageSource": "upstream/cache/usage-2.35.5/QCard.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "With actions",
+    "Media content",
+    "Horizontal",
+    "Various content",
+    "Expandable"
+  ],
+  "tier": "interactive-handcrafted",
+  "interactive": true,
+  "interactiveSections": 6,
+  "exerciseContract": "snapshot(idx)/exercise(idx)",
+  "note": "T100 手写真交互标杆页（NovaImg/NovaRating 同款标准）：6 节逐字对标 Quasar dev 分支 docs/src/examples/QCard/ 的 12 份 Vue 源码（逐字留档 output/_qcard_src/），每节=真实 NovaCard 实例+可操作控件+可见状态反馈+signal 接线，按钮与 exercise 同路径；页级 snapshot/exercise 供门禁逐节真机取证。01 Basic 四型 border 真变（探针 B 组）、02 With actions 的 NovaCardActions.align 真生效（探针 C 组）+ Action 计数、03 Media 标题位置/类型切换、04 Horizontal+竖分隔线、05 NovaMarkupTable 数据切行+NovaTabs/NovaTabPanels 受控联动、06 Expandable 用 NovaSlideTransition.show 显式绑定并以显式 implicitHeight 容器规避 F-14（薄壳直放不传导高度致卡片不长高）。如实标注 QML 无 v-show / around 对齐 / CDN 媒体离线占位不虚报 1:1。非生成物。"
+}

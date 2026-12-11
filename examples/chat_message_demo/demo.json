@@ -1,0 +1,16 @@
+{
+  "name": "chat_message_demo",
+  "component": "NovaChatMessage",
+  "quasar": "QChatMessage",
+  "usageSource": "upstream/cache/usage-2.35.5/QChatMessage.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "The basics",
+    "Customization",
+    "Slots",
+    "Sanitization"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

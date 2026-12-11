@@ -94,6 +94,9 @@ Item {
 
     readonly property bool hasError: error || errorMessage !== ""
     readonly property bool _focused: dragArea.drag.active || keyboardFocus
+    // hover 输入层→视觉层桥梁：`_` 私有，不进冻结面。dragArea 早开 hoverEnabled:true
+    // 却无 containsMouse 消费方（断链）；此处消费它驱动 thumb 的三层霓虹辉光。
+    readonly property bool _hovered: dragArea.containsMouse
 
     signal valueChanged(var value)           // 对标 update:model-value
     signal changed()                         // 拖拽结束/键盘释放提交（对标 @change）
@@ -236,6 +239,7 @@ Item {
         border.color: NovaTheme.surface
         opacity: root.disable ? 0.5 : 1
         scale: root._focused ? 1.15 : 1
+        z: 1  // 滑块压在霓虹辉光之上，保持 thumb 清晰不被柔光糊住
         Behavior on scale { NumberAnimation { duration: 130; easing.type: Easing.OutQuad } }
 
         // label 气泡（拖拽/键盘/labelAlways 显示）
@@ -257,6 +261,39 @@ Item {
                 font.weight: Font.DemiBold
             }
         }
+    }
+
+    // hover 霓虹辉光（Neon · 选型定稿）：与 NovaToggle/Checkbox/Radio/Segmented 同款
+    // 三层同心柔光，由内到外 alpha .24/.13/.07、直径按 thumb ×3.0、三层 100%/74%/50%，
+    // 400ms OutQuart + scale 0.7→1 展开；静态全隐。消费私有 _hovered。
+    Item {
+        anchors.centerIn: thumb
+        width: root._thumbSize * 3.0; height: width
+        Rectangle {
+            anchors.fill: parent
+            radius: width / 2
+            color: Qt.rgba(root.tint.r, root.tint.g, root.tint.b,
+                           root._hovered && !root.disable && !root.readonly ? 0.07 : 0)
+            Behavior on color { ColorAnimation { duration: 400; easing.type: Easing.OutQuart } }
+        }
+        Rectangle {
+            anchors.centerIn: parent
+            width: parent.width * 0.74; height: width
+            radius: width / 2
+            color: Qt.rgba(root.tint.r, root.tint.g, root.tint.b,
+                           root._hovered && !root.disable && !root.readonly ? 0.13 : 0)
+            Behavior on color { ColorAnimation { duration: 400; easing.type: Easing.OutQuart } }
+        }
+        Rectangle {
+            anchors.centerIn: parent
+            width: parent.width * 0.5; height: width
+            radius: width / 2
+            color: Qt.rgba(root.tint.r, root.tint.g, root.tint.b,
+                           root._hovered && !root.disable && !root.readonly ? 0.24 : 0)
+            Behavior on color { ColorAnimation { duration: 400; easing.type: Easing.OutQuart } }
+        }
+        scale: (root._hovered && !root.disable && !root.readonly) ? 1 : 0.7
+        Behavior on scale { NumberAnimation { duration: 400; easing.type: Easing.OutQuart } }
     }
 
     // ── 交互 ──────────────────────────────────────────────────

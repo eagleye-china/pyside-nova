@@ -1,0 +1,23 @@
+{
+  "name": "file_demo",
+  "component": "NovaFile",
+  "quasar": "QFile",
+  "usageSource": "upstream/cache/usage-2.35.5/QFile.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Decorators",
+    "Coloring",
+    "Clearable",
+    "Disable and readonly",
+    "Basic",
+    "Appending files",
+    "Counters",
+    "Using chips",
+    "Using file slot",
+    "Restricting files",
+    "Native form submit"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

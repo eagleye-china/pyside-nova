@@ -1,0 +1,23 @@
+{
+  "name": "img_demo",
+  "component": "NovaImg",
+  "quasar": "QImg",
+  "usageSource": "upstream/cache/usage-2.35.5/QImg.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Aspect ratio",
+    "Captions",
+    "Image style",
+    "Fit mode",
+    "Loading states",
+    "Responsive",
+    "No native context menu"
+  ],
+  "tier": "interactive-handcrafted",
+  "interactive": true,
+  "interactiveSections": 8,
+  "exerciseContract": "snapshot(idx)/exercise(idx)",
+  "note": "T98b 手写真交互标杆页：8 节全部使用真实 Lorem Picsum URL（https://picsum.photos/...），零本地占位图。Basic 逐字对标 Quasar Basic.vue：url = 'https://picsum.photos/500/300'，点 CHANGE IMAGE 设 url = base + '?t=' + Math.random()，直接绑 NovaImg.src，QML Image 重新联网请求、picsum 302 网关随机抽图，画面真换一张。非生成物；生成物禁手改铁律下先改法源登记再重写页面。"
+}

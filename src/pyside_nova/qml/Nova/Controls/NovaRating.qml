@@ -173,9 +173,21 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     hoverEnabled: true
-                    enabled: !rating.disable && !rating.readonly
+                    // T99 F-12：readonly 展示态仍应能 hover 看逐星 tips（对标
+                    // Quasar SlotTip.vue 的 #tip-N 气泡）。取值不会误触发，因为
+                    // tapAt() 内部已有 readonly 守卫；故此处只按 disable 关交互，
+                    // 不再连带 readonly（否则 onEntered 不触发、气泡死链）。
+                    enabled: !rating.disable
                     cursorShape: rating.disable || rating.readonly ? Qt.ArrowCursor : Qt.PointingHandCursor
-                    onClicked: (m) => rating.tapAt(star.index, m.x / Math.max(1, star.width))
+                    onClicked: (m) => {
+                        // T99 F-11：点击选中后把焦点交回评分根，键盘
+                        // ←/→ / Home / End 才能接上（Quasar WAI-ARIA
+                        // radiogroup 的 roving tabindex 语义）。readonly 态
+                        // 不抢焦点，避免只读展示态出现键盘焦点环。
+                        if (!rating.readonly)
+                            rating.forceActiveFocus()
+                        rating.tapAt(star.index, m.x / Math.max(1, star.width))
+                    }
                     onEntered: rating._hoverIndex = star.index
                     onExited: if (rating._hoverIndex === star.index) rating._hoverIndex = -1
                 }

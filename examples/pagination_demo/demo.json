@@ -1,0 +1,17 @@
+{
+  "name": "pagination_demo",
+  "component": "NovaPagination",
+  "quasar": "QPagination",
+  "usageSource": "upstream/cache/usage-2.35.5/QPagination.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Design",
+    "Custom icons",
+    "With input",
+    "Max pages shown",
+    "Handling boundary",
+    "Custom ellipsis v2.30+",
+    "Localized digits v2.31+"
+  ]
+}

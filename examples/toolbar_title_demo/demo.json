@@ -1,0 +1,13 @@
+{
+  "name": "toolbar_title_demo",
+  "component": "NovaToolbarTitle",
+  "quasar": "QToolbarTitle",
+  "usageSource": "upstream/cache/usage-2.35.5/QToolbarTitle.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Usage"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

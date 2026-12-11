@@ -1,0 +1,16 @@
+{
+  "name": "btn_toggle_demo",
+  "component": "NovaBtnToggle",
+  "quasar": "QBtnToggle",
+  "usageSource": "upstream/cache/usage-2.35.5/QBtnToggle.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Design",
+    "Custom content",
+    "Disable and readonly",
+    "Native form submit"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

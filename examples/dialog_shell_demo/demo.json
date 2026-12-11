@@ -1,0 +1,20 @@
+{
+  "name": "dialog_shell_demo",
+  "component": "NovaDialogShell",
+  "quasar": "QDialog",
+  "usageSource": "upstream/cache/usage-2.35.5/QDialog.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Styling",
+    "Positioning",
+    "Various content",
+    "Handling scroll",
+    "Different modes",
+    "Dialog in dialog",
+    "Sizing"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

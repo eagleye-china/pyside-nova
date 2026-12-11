@@ -57,6 +57,10 @@ Item {
     readonly property real _size: dense ? 16 : 18
     readonly property int _fs: dense ? 12 : 14
 
+    // hover 输入层→视觉层桥梁（与 NovaCheckbox 同构）：`_` 私有不进冻结面。
+    // 修复 MouseArea 开了 hoverEnabled 却无 containsMouse 消费方的断链。
+    readonly property bool _hovered: ma.containsMouse
+
     signal valueChanged(var value)           // 对标 update:model-value（宿主负责写回，对标 v-model）
     signal selected()
 
@@ -99,7 +103,40 @@ Item {
                 border.width: 2
                 border.color: root.hasError ? NovaTheme.negative
                             : (root.checked || root.keepColor) ? root.tint : NovaTheme.outline
+                z: 1  // 圆环压在霓虹辉光之上，保持轮廓清晰
                 Behavior on border.color { ColorAnimation { duration: 150 } }
+            }
+            // hover 霓虹辉光（Neon · 选型定稿）：与 NovaToggle 同款三层同心柔光，
+            // 由内到外 alpha .24/.13/.07、直径按 ring ×3.0、三层 100%/74%/50%，
+            // 400ms OutQuart + scale 0.7→1。仅 hover 且非禁用/只读时显形。
+            Item {
+                anchors.centerIn: ring
+                width: root._size * 3.0; height: width
+                Rectangle {
+                    anchors.fill: parent
+                    radius: width / 2
+                    color: Qt.rgba(root.tint.r, root.tint.g, root.tint.b,
+                                   (root._hovered && !root.disable && !root.readonly) ? 0.07 : 0)
+                    Behavior on color { ColorAnimation { duration: 400; easing.type: Easing.OutQuart } }
+                }
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: parent.width * 0.74; height: width
+                    radius: width / 2
+                    color: Qt.rgba(root.tint.r, root.tint.g, root.tint.b,
+                                   (root._hovered && !root.disable && !root.readonly) ? 0.13 : 0)
+                    Behavior on color { ColorAnimation { duration: 400; easing.type: Easing.OutQuart } }
+                }
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: parent.width * 0.5; height: width
+                    radius: width / 2
+                    color: Qt.rgba(root.tint.r, root.tint.g, root.tint.b,
+                                   (root._hovered && !root.disable && !root.readonly) ? 0.24 : 0)
+                    Behavior on color { ColorAnimation { duration: 400; easing.type: Easing.OutQuart } }
+                }
+                scale: (root._hovered && !root.disable && !root.readonly) ? 1 : 0.7
+                Behavior on scale { NumberAnimation { duration: 400; easing.type: Easing.OutQuart } }
             }
             Rectangle {
                 anchors.centerIn: parent
@@ -107,6 +144,7 @@ Item {
                 visible: root.checked
                 color: root.hasError ? NovaTheme.negative : root.tint
                 scale: root.checked ? 1 : 0
+                z: 2  // 与 ring 的 z:1 配套，实心点压在圆环之上
                 Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutQuad } }
             }
             // 对标 checked-icon / unchecked-icon（显式指定时以图标渲染）
@@ -115,12 +153,14 @@ Item {
                 visible: root.checked && root.checkedIcon !== ""
                 icon: root.checkedIcon; size: root._size
                 color: root.hasError ? NovaTheme.negative : root.tint
+                z: 2
             }
             NovaIcon {
                 anchors.centerIn: parent
                 visible: !root.checked && root.uncheckedIcon !== ""
                 icon: root.uncheckedIcon; size: root._size
                 color: root.keepColor ? root.tint : NovaTheme.outline
+                z: 2
             }
         }
 
@@ -154,6 +194,7 @@ Item {
     }
 
     MouseArea {
+        id: ma
         anchors.fill: row
         enabled: !root.disable && !root.readonly
         cursorShape: Qt.PointingHandCursor

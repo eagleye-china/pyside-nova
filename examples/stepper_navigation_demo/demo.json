@@ -1,0 +1,20 @@
+{
+  "name": "stepper_navigation_demo",
+  "component": "NovaStepperNavigation",
+  "quasar": "QStepperNavigation",
+  "usageSource": "upstream/cache/usage-2.35.5/QStepperNavigation.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Horizontal",
+    "Vertical",
+    "Responsive",
+    "Header navigation",
+    "Accessibility v2.25+",
+    "Header options",
+    "Style",
+    "Message slot"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

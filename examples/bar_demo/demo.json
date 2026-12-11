@@ -1,0 +1,13 @@
+{
+  "name": "bar_demo",
+  "component": "NovaBar",
+  "quasar": "QBar",
+  "usageSource": "upstream/cache/usage-2.35.5/QBar.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Styling",
+    "With other components",
+    "Frameless Electron Window"
+  ]
+}

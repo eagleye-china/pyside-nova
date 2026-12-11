@@ -1,0 +1,20 @@
+{
+  "name": "virtual_scroll_demo",
+  "component": "NovaVirtualScroll",
+  "quasar": "QVirtualScroll",
+  "usageSource": "upstream/cache/usage-2.35.5/QVirtualScroll.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Horizontal",
+    "Different templates",
+    "Table type",
+    "Scroll target",
+    "Scroll to position",
+    "Sync and async",
+    "Utility classes"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

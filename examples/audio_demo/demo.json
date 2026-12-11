@@ -1,0 +1,18 @@
+{
+  "name": "audio_demo",
+  "component": "NovaAudio",
+  "quasar": "",
+  "usageSource": "examples/_catalog/native-usage/NovaAudio.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "基本用法",
+    "属性配置",
+    "状态镜像",
+    "只读派生",
+    "信号契约",
+    "方法契约"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

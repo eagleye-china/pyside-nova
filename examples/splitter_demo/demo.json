@@ -1,0 +1,22 @@
+{
+  "name": "splitter_demo",
+  "component": "NovaSplitter",
+  "quasar": "QSplitter",
+  "usageSource": "upstream/cache/usage-2.35.5/QSplitter.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Horizontal",
+    "Custom dragging limits",
+    "Model units",
+    "Reverse model",
+    "Adding content to separator",
+    "Dark design",
+    "Embedded",
+    "Fun examples",
+    "Keyboard navigation"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "knob_demo",
+  "component": "NovaKnob",
+  "quasar": "QKnob",
+  "usageSource": "upstream/cache/usage-2.35.5/QKnob.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Show value",
+    "Min and max",
+    "Inner min/max",
+    "Custom step",
+    "Offset angle",
+    "Disable and readonly",
+    "Native form submit"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

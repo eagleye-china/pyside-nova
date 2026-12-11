@@ -1,0 +1,24 @@
+{
+  "name": "menu_demo",
+  "component": "NovaMenu",
+  "quasar": "QMenu",
+  "usageSource": "upstream/cache/usage-2.35.5/QMenu.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Hover v2.26+",
+    "Submenus",
+    "Sizing and styling",
+    "Context menu",
+    "Persistent",
+    "Transitions",
+    "Reusable",
+    "Positioning",
+    "Semantics",
+    "Anchor semantics",
+    "Keyboard navigation"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

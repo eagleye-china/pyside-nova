@@ -1,0 +1,27 @@
+{
+  "name": "slider_demo",
+  "component": "NovaSlider",
+  "quasar": "QSlider",
+  "usageSource": "upstream/cache/usage-2.35.5/QSlider.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Standard",
+    "Vertical",
+    "With inner min/max",
+    "With step",
+    "With label",
+    "Markers",
+    "Marker labels",
+    "Other customizations",
+    "Lazy input",
+    "Null value",
+    "Reverse",
+    "Force dark mode",
+    "Readonly and disable",
+    "With QItem",
+    "Native form submit"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

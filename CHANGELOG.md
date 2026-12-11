@@ -4,6 +4,253 @@ All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 > **📌 现行版本：1.19.0**（API 1.19.0 · 161 公共类型 · 冻结指纹 `e3806f07d68ef65d`）—— 1.19.0 是 **CSA 明示的破坏性退场清理**（14 个 orbit 转发展开件删除，按 minor 发布并登记已知破坏面）；commit / push / tag / PyPI 仍由 CSA 执行。
+## [Unreleased] — 12-11 13:4x · T100 收口 · card_demo 第 3 个逐节真交互标杆（零冻结面漂移 · 零发布）
+
+- **交付**：`examples/card_demo/main.qml` 重写为 6 节逐节真交互（逐字对标 QCard 12 例），每节真实 `NovaCard` + 可操作控件 + 状态行可见反馈 + `on[A-Z]` 接线；页级 `snapshot(idx)/exercise(idx)` 契约、按钮与 exercise 同路径；`demo.json` 升 `interactive-handcrafted` / `interactive:true` / `interactiveSections:6`。非生成物。
+- **F-14 规避（demo 层，非组件改动）**：中段坐实「展开内容不撑高卡片」根因（`NovaCard.implicitHeight: body.implicitHeight` 只累加子项 implicitHeight，薄壳 `NovaSlideTransition` 无 implicitHeight）；06 节展开区外包显式 `implicitHeight:0↔72` 容器传导，真机端到端 `s6Card.height` **70→142**（+72），卡片随展开真长高。组件 `NovaSlideTransition.qml` 零 diff，库内根因未修、公共面修复须 CSA 拍板，如实标注不虚报组件已修。
+- **判据全实测**：`--static` PASS / `--page 18` `{"ok":true,"sections":6,"exercised":6,"interactive":true}`（0 消息 0 噪声）/ 端到端 6/6 节状态行可见反馈变化 / qmllint 双根 0 error 0 warning / 冻结面 161 零漂移 `e3806f07d68ef65d` / a11y 161/161 / 全量 **161/161 PASS、真机失败 0**、交互完现 **3/161 demo · 24/1092 节**（img 8 + rating 10 + card 6）、164 资源噪声如实 / 三张 `t100_card_*.png` 目检通过。
+- **环境修复（工作空间迁移善后）**：conda `pyside6_nova` 的 `__editable__.pyside_orbit-0.3.0.pth` 原指旧路径 `D:\Porjects\PyCharm\...` 致全量门禁子进程 `No module named pyside_orbit`（首轮 161 页全 FAIL），已改写 → `D:\Porjects\Nova\PySide6\pyside-orbit\src`（坑位 90：bash 写 `.pth` 反斜杠被吞，须走 Python），重跑全量 PASS；非代码缺陷。
+- **残影清理**：临时探针 `_t100_card_e2e.py`/`_t100_card_shot.py`/`_append_recheck.py` 清理；保留法源 `output/_qcard_src/` 12 份 + `_t100_write_qcard_src.py`、三张 `t100_card_*.png`、`_full_gate_t100.log`。投影指纹 `9721f046d145` → **`eaed818f435c`**。**零发布**：无 commit / push / 升版（仍 1.19.0）/ tag / PyPI / 站点发布。
+
+## [Unreleased] — 12-11 13:1x · T100 中段转场（进行中，非收口 · 零冻结面漂移 · 零发布）
+
+- **状态**：伙伴「转场，马上🤝」→ 中段进度转场；**`card_demo` 至今仍为 T97 生成基线页、未完现，如实不虚报**。投影指纹 `96e481acac2e` → **`9721f046d145`**。
+- **已完成 #48 事实源**：Quasar `dev` `docs/src/examples/QCard/` 12 份 `.vue` 经 Contents API 列全 + `WebFetch` 逐字取回 + 落盘 `output/_qcard_src/`，**12/12 字节数与 API size 逐一吻合**（`Table.vue` 首轮漏抄 `4.3`→`4` 差 2 字节，已勘误复跑吻合）；`QCard.json` = 6 节 / 12 例；门禁索引 `card_demo = 18`（img 57 / rating 103 对照）。
+- **已完成 #49 真机组件探针**（`output/_t100_card_probe2/3.py`，offscreen + `init_orbit` 双根 + `QQmlExpression` 逐态读回）：**B 组真生效** `flat=true` → `border.width 1→0`、`elevation 2→5` → `border.color #ced0d6→#b6b7bc`；**C 组真生效** `NovaCardActions.align` right→left→right → 内部 `Row.x 278→8→278`；**F-14 真实缺陷坐实** —— 展开时 `plain.height`/`NovaSlideTransition.height` 0→72，但 `NovaCard.height` 恒 100、`body.childrenRect.height` 恒 100、`cardS.height` 恒 56（`implicitHeight: body.implicitHeight` 只累加子项 implicitHeight，薄壳无 implicitHeight、只给 height 的子项不计入 Column 隐式高度），**点展开卡片不长高、内容溢出卡片**；对照显式 `implicitHeight:64` 后高度 80 正常。
+- **实验性 PATCH 勘误（半成品不入库）**：曾对 `NovaSlideTransition.qml` 试加私有 `_contentHeight`/`implicitHeight`/`visible: show||_leaving`，同一探针复跑证明**完全未生效**（`cardS.height` 仍 56、`slide.visible` 恒 True）→ 整段回退，`git diff` 该文件为空、组件零改动；冻结面 161 零漂移 `e3806f07d68ef65d`、a11y 161/161。**F-14 仍为待修真缺陷**，不把未奏效试验记成已修。
+- **未完成（新会话继续）**：#50 重写 `card_demo/main.qml` 为 6 节逐节真交互（真实实例 + 控件 + 状态行可见反馈 + `snapshot/exercise` 契约，按钮与 exercise 同路径）；`demo.json` 升级 `interactive-handcrafted` / `interactive:true` / `interactiveSections:6` / `exerciseContract`；#51 自验（`--static` / `--page 18` / qmllint 双根 / 冻结面 / a11y / 全量 161/161 / 三象截图 / 六处账本收口）+ `docs/USAGE_DEMO_FINDINGS.md` 第七节 + 进度 3/161 demo。
+- **零发布**：无 commit / push / 升版（仍 1.19.0）/ tag / PyPI / 站点发布。
+
+## [Unreleased] — 12-11 12:4x · T100 转场锚点（新批次起点 · 进行中，非成果）
+
+- **转场基线**：T99 已收口，投影指纹 `b663ca1a23da` → **`96e481acac2e`**；交互完现 **2/161 demo · 18/1092 节**（img 8 + rating 10），冻结面 161 / `e3806f07d68ef65d`、a11y 161/161、全量 161/161 PASS 真机失败 0；零发布（仍 1.19.0）。
+- **伙伴纠偏（认账）**：「我看了一下 NovaCard 演示程序，没有按要求完现啊！」——核实 `examples/card_demo/` 仍为 T97 生成基线页：`demo.json` 无 `tier`/`interactive`/`exerciseContract`，`main.qml` 6 节中 5 节为静态卡片 + T38 状态镜像 JSON 文案，仅 06 节一个按钮，无 `snapshot/exercise` 契约、无逐节真交互、无信号接线。未按「逐节真交互（NovaImg 同款）」标准完现，本批点名优先重做，不虚报覆盖。
+- **本批目标（进行中，半成品不入库）**：事实源 Quasar `dev` `docs/src/examples/QCard/*.vue` + `usage-2.35.5/QCard.json`（6 节 / 12 例）→ 重写 `card_demo/main.qml` 为 6 节逐节真交互；写演示中发现即 `_` 私有 PATCH 打磨 `NovaCard`（公共面零改动）；`demo.json` 升级 `interactive-handcrafted`；判据 = `--static` / `--page` 逐节真机 / qmllint 双根 0/0 / 冻结面 161 零漂移 / a11y 161/161 / 全量 161/161 / 三象截图 / 六处账本收口。成果以收口段为准。
+- **任务锚点**：#47 转场准备 / #48 QCard 事实源 / #49 组件探针与打磨 + findings 第七节 / #50 重写 card_demo / #51 自验与账本收口。零发布边界不变。
+
+## [Unreleased] — 12-11 12:3x · T99 系统标题栏暗色 + `rating_demo` 逐节真交互 + 组件打磨（零冻结面漂移 · 零发布）
+
+> **账实校准补记（T98b / T99 前段代码此前已落盘未记账，史料段逐字不回改）**：
+> - **T98b 真联网改造**：按 CSA「删 `_kit/assets/` 图片、`picsum.photos/500/300?t=' + Math.random()` 动态显示」认账撤除离线等效/两跳脚手架；实测 QML `Image` 联网加载 picsum 全通（初次 Ready 500×300、换 `?t=` 三次 loads 1→2→3→4、0 错误/0 噪声、SSL/302 自动跟随）；删除 6 张本地 PNG 与 `scripts/gen_demo_assets.py`；`examples/img_demo/main.qml` 8 节全改真实 picsum URL，Basic 回归 Vue 原始两行直接绑 `NovaImg.src`；独立进程截图取证点 CHANGE IMAGE 真换图。`docs/USAGE_DEMO_FINDINGS.md` append **F-09（撤回 F-07「离线 CDN 不可用」错误结论）/ F-08 两跳脚手架勘误**。
+> - **T99 前段 系统原生标题栏暗色**：内部顶栏已跟随三象，亮的是 Windows DWM 绘制的系统标题栏（不读 QML 色板）。`examples/gallery_launch.py` 增 `TitleBarBridge(QObject)`，经 `DwmSetWindowAttribute` 设 `DWMWA_USE_IMMERSIVE_DARK_MODE`(20/19 兼容) + `DWMWA_CAPTION_COLOR`(35，对齐 `DemoPalette.surface`)，`SetWindowPos(FRAMECHANGED)` 重绘；`usage_host.qml` 在 `applyTheme()` / `Component.onCompleted` 用 `typeof` 守卫调 `syncTheme(code)`。真窗口 `light→deepspace→dark→light` 读回 `0→1→1→0`；`captionColor` 本机 `hr=0x80070057`（该版本不支持精确色，静默降级）如实标注。**F-10** + 坑位 130~132 挂账。
+>
+> **新增 / 改动**：`examples/rating_demo/main.qml` 重写为 10 节逐节真交互标杆（667 行，事实源 Quasar `dev` 分支 `docs/src/examples/QRating/` 12 份 `.vue`，逐字留档 `output/_qrating_src/`）；`examples/rating_demo/demo.json` 改 `tier=interactive-handcrafted` + `interactive: true` + `interactiveSections: 10` + `exerciseContract`；`src/pyside_nova/qml/Nova/Controls/NovaRating.qml` 私有 PATCH 修 F-11/F-12；`docs/USAGE_DEMO_FINDINGS.md` 追加第六节（F-11/F-12/F-13 + 探针自身勘误 + 分批计划）。
+> **写演示中发现 → 真打磨组件（私有 PATCH，零公共面改动）**：**F-11** 点击星星后 `activeFocus=False` 致键盘 ←/→/Home/End 失效（违反 Quasar WAI-ARIA radiogroup roving tabindex）→ 非 readonly 时 `forceActiveFocus()`，真实鼠标取证 `A4=True` / `A5 键盘 ← 3.5→3.0`；**F-12** `MouseArea.enabled: !disable && !readonly` 连带关掉 `onEntered`，readonly 态 tips 气泡死链（T97 基线页恰好把 Tooltips 节写成 readonly）→ 改 `enabled: !disable`，取值拦截仍由 `tapAt()` 内部守卫承担，取证 `hoverIndex=3` / 点击值不变 / 宿主内 `tipOf(2)="Very good!"` 气泡可见。**F-13 如实挂账**：部分 Unicode 字形被 emoji 字体接管致 `tint` 失效（坑位 126 延伸），demo 层改几何字形，不擅自改组件公共面。
+> **判据**：`--static` PASS；`--page 103` `{"ok":true,"exercised":10,"interactive":true}`（10/10 节全变化、0 消息/0 噪声/0 错误）；真实宿主端到端 10/10 节状态行可见反馈都变化；qmllint 双根 `rating_demo/main.qml` / `img_demo/main.qml` / `NovaRating.qml` 全 0/0；`check_api_freeze` 161 零漂移 `e3806f07d68ef65d`；`check_a11y` 161/161；全量 `verify_usage_gallery.py` **161/161 PASS、真机失败 0**；三张 `t99_rating_*.png` 目检通过（深空指示器同步、几何字形 tint 生效、零遮挡）。
+> **进度与边界**：交互完现 **2/161 demo · 18/1092 节**（`img_demo` 8 + `rating_demo` 10），其余 159 组件 / 1074 节如实挂账，按「高交互控件→状态展示→容器布局→服务复合」四批推进。零 commit / push / 升版（仍 1.19.0）/ tag / PyPI / 站点发布；封版 / 发布须 CSA 拍板。
+>
+## [Unreleased] — 12-11 10:2x · T98 演示程序方向纠偏 + URL 机制校准（真交互标杆 + 组件打磨 · 零冻结面漂移 · 零发布）
+
+> **勘误（史料不圆场）**：上一版（T97）所报 161/161 / 100.0% 仅为**实例化覆盖**；142 个 `generated-baseline` 页只列 Usage 节标题与 API 清单，未复现示例交互。伙伴点名 QImg Basic「点 CHANGE IMAGE 切图」为判据，并要求写演示过程中发现组件问题即打磨。该口径如实降级，基线页记为「说明基线，未完现」；18 个 T96 手写深度页未按 T98 契约取证、不计入完现。
+> **新增**：`examples/img_demo/main.qml`（按 Quasar `dev` 分支 10 份 `QImg/*.vue` 官方源码手写全 8 节真交互，`tier=interactive-handcrafted`、`interactive: true`、`snapshot(idx)/exercise(idx)` 契约）；`scripts/gen_demo_assets.py` + `examples/_kit/assets/` 6 张离线 PNG（纯标准库、零 CDN、`--check` 幂等）；`docs/USAGE_DEMO_FINDINGS.md` 打磨发现清单（F-01~F-08）。
+> **改动**：`scripts/verify_usage_gallery.py` 升为四层门禁（交互锚点静态判据 + 逐节真机 exercise 取证 + 覆盖率双口径）；`examples/img_demo/demo.json` 与 `_catalog/catalog.json` 改登记（`--catalog/--generate/--check` 重跑幂等，生成器不再覆盖该页）；`NovaImg.qml` 私有 PATCH 修切 `src` 旧图闪暗（F-01）与 spinner qmllint 债（F-02）。
+> **F-08 URL 机制校准（伙伴追问 `?t=109` 实际跳到 `fastly…/id/563/…?hmac=…`）**：`curl -I` 实测 `picsum.photos/500/300` 为 302 网关，每次请求随机抽 id 并算确定性 hmac（`/id/237` 两次全同；去 hmac → 400 / 带上 → 200 jpeg 18646 B）；同一 `?t=109` 两次抽到 id/869 与 996；`?t=109&grayscale` 的 Location 含 grayscale 不含 t ⇒ `?t=` 为第一跳 cache-buster。据此把 Basic 改为**两跳等效**：`st.imageUrl` = 恒定 base + `?t=Math.random()`（逐字对标 Vue），`st.resolvedUrl` = 随机抽本地图（等效 302 到不同 id）真正绑 `NovaImg.src`；新增「仅刷新（同 URL）」对照。修掉上一版「只重载不换图」的语义缺口。
+> **判据**：8 节逐节 exercise 状态全变化；Change image 真机① 请求 url 的 base 恒定、仅 `?t=` 变化，② 等效 302 Location 指向另一张本地图，画面真换图；「仅刷新」后画面不变而 `loaded` 计数 +1；单页 `--page 57` 返回 `{"ok": true, "exercised": 8, "interactive": true}`；`NovaImg.qml` 与 `img_demo/main.qml` qmllint 双根 0/0；ruff 净；`check_api_freeze` 161 零漂移 `e3806f07d68ef65d`；`check_a11y` 161/161；生成器 `--check` 幂等；四张离屏截图逐张目检通过。
+> **进度与边界**：交互完现 **1/161 demo、8/1092 节**；其余 160 组件 / 1084 节按同一范式分批（伙伴本轮明确「其他组件之后再说」）。零 commit / push / 升版（仍 1.19.0）/ tag / PyPI / 站点发布。
+>
+## [Unreleased] — 12-11 08:5x · T97 全量演示程序补齐（161/161 · 零冻结面漂移 · 零发布）
+
+> 伙伴「组件的演示程序都全了吗？」→「全部演示程序都像 Toggle 演示程序那样实现🤝」；两问拍板统一宿主做深 + 161 全量，宿主 `usage_host.qml` 与门禁 `verify_usage_gallery.py` 不变。
+
+### ✨ Added
+- **`examples/_catalog/catalog.json`**：161 组件全量账本（A 类 100 / 803 节、B 类 61 / 289 节；逐条 component / module / quasar / kind / class / dir / usageSource / sections / tier / apiDoc 等）。
+- **`examples/_catalog/native-usage/*.json`（61 份）**：B 类等效 Usage 事实源，由 `docs/ai/api/*.json` 的属性·信号·方法派生六类节，`upstream_type=nova-native`、`baseline` 明确「无 Quasar Usage 对标，非上游史料」。
+- **`examples/_catalog/instantiability.json`**：离屏逐组件实例化探测事实源（ok=137 / sized=2 / nonvisual=4 / error=1 / singleton=17）。
+- **`scripts/gen_usage_demos.py`**：`--catalog` / `--probe` / `--generate` / `--check` 四子命令；生成物禁手改、`--check` 幂等、必删孤儿、18 个手写精调页不覆盖。
+- **143 个 `*_demo` / 286 文件**：`demo.json` + `main.qml`，每节一张 DemoCard；真实组件实例（139）或如实 API 契约卡片（22）+ 公开属性/信号/方法清单 + 状态行 CAPABILITY / DOC_NOTE / INTEGRATION「可配置可观测状态镜像、非视觉复刻」。
+
+### 📐 口径与修复
+- 分级如实标注：`tier=handcrafted` 18 个逐节针对性设计；`tier=generated-baseline` 143 个节全展开但模板化，**不宣称逐节手工精调、不虚报 1:1**。后续逐页升级只需替换 `main.qml` 改 tier，自动发现与门禁不变。
+- 实例统一注入 `width:220; height:44`，消除 `implicitHeight` binding loop（坑位 127 同款；NovaSlider / NovaRange 记 `sized`）；`SECTION_HINTS` 把节标题语义映射到公开标量属性作变体、`BLOCK_PROPS` 屏蔽风险属性。
+- 首轮真机门禁 4 页 FAIL（`Cannot assign to non-existent property "height"`）：NovaDialogHandle / NovaLoadingHandle / NovaNotifyAction / NovaNotifyHandle 是 QtObject 派生句柄对象，改 `nonvisual` 契约卡片；17 个服务单例 `singleton` 由 import 引用；NovaContextMenu 需宿主上下文记 `error`。
+- 账实校准更正：8 个「1 节」页是上游事实源本身单节（156 中 49 个单节），`DRIFT_COUNT 0` 非偷工；`examples/gallery/main.qml` 是旧 23 页分组总览、非 161 逐组件页。
+
+### ✅ 判据
+- `verify_usage_gallery.py` **161/161 PASS**（静态零漂移 + 逐 demo 独立子进程真机 + 覆盖率 161/161 = 100.0% / 1092 节 / 真机失败 0）；117 条 Qt 资源噪声如实（离线图标集缺失，非 QML 错误）。
+- `gen_usage_demos.py --check` PASS 幂等（286 生成文件 / 18 手写页）· ruff `All checks passed!`（FURB188 → `removeprefix`）· **143 生成页 qmllint 双根 0 error / 0 warning** · `check_api_freeze` 161 零漂移 `e3806f07d68ef65d` · `check_a11y` 161/161 · `gen_prompt.py --check` 同步 ✓（新指纹 `271b08bfcccf`）· 三张离屏截图逐张目检通过。
+- **存量挂账**：`examples/controls/` 下 3 个旧 demo 的 7 条 qmllint warning（中文注释误判 / 旧 id 遮蔽）不在本轮新增、且 `check_qmllint.py` 只扫 `src/`；`check_all` qmllint 预算 FAIL 为 6.12 全库旧债（1112 warning / 0 error、6 类超预算），存量不修、如实标注。
+
+### 边界
+零 commit / push / 升版（仍 1.19.0）/ tag / PyPI / 封版 / 站点发布；临时取证交付前清理，三张 `t97_*.png` 交付截图保留。
+
+## [Unreleased] — 12-11 07:1x · T96 Usage Gallery 生产线（零冻结面漂移 · 零发布）
+
+> 伙伴「继续打磨库组件、每组件 *_demo、完现各 Quasar Usage、统一在 gallery_launch.py 调用」+「若有更好的打磨方式就依照你的」→ 自主定稿可持续生产线，替代「165 个独立 ApplicationWindow + 5 件套脚手架 + 165 进程」的原方案。
+
+### ✨ Added
+- **`examples/_kit/`**：`DemoCard.qml`（Quasar doc-card 四段结构：标题 / 说明 / 示例 / 状态行，`pal` 注入、未注入回落 NovaTheme）、`DemoPalette.qml`（三象应用色板，从 toggle_demo 的 `appPal` 提升、逐值不变）。
+- **`examples/gallery/usage_host.qml`**：统一宿主单窗口多页 —— 左导航（Repeater over 自动发现清单）+ 右 `Loader` + 顶栏三象 `NovaSegmented` + 底栏当前组件状态；`demoCatalogJson` 以 JSON 字符串注入、QML 侧 `JSON.parse` 得真数组（避坑位 70）；`demoNav` / `demoLoader` 供离屏门禁取证；`standaloneWindows` 持有 window 模式动态窗口引用（防 GC + 取证）。
+- **`examples/gallery_launch.py`** 重写为发现器 + 统一入口：`--demo` / `--list` / `--verify` / `--legacy`；`resource_root()` 保持 PyInstaller（`scripts/build_app.py` 打包目标）兼容；`init_orbit(engine)` 一处注册双根。
+- **`scripts/verify_usage_gallery.py`**：三层门禁 —— 静态事实源零漂移（`demo.json.sections` 与 `upstream/cache/usage-2.35.5/*.json` 逐字比对、DemoCard 数、冻结面、entry）+ 逐 demo 独立子进程真机实例化（坑位 49 隔离）+ 覆盖率报告（不把清单当页面）。
+- **18 个 `*_demo`**：`btn_demo` 16、`toggle_demo` 14（window 模式，既有）、`rating_demo` 10、`pagination_demo` 7、`card_demo` 6、`linear_progress_demo` 6、`skeleton_demo` 5、`tooltip_demo` 4、`bar_demo` 3、`breadcrumbs_demo` 3、以及 chip / badge / avatar / banner / separator / spinner / circular_progress / space 各 1 节 —— **合计 82 节 Quasar Usage 完现**。每个 `demo.json` 自描述 name / component / quasar / usageSource / entry / mode / sections。
+
+### 📐 口径与修复
+- CAPABILITY / DOC_NOTE / INTEGRATION 位（T38 / T47 `t*Caps*` 状态镜像）逐条如实标注，不虚报视觉复刻；Vue Router / 原生 form / 本地化数字 / 独立组件级 dark 等由宿主接线并注明。
+- 修复 6 处真机门禁抓出的真实缺陷：根属性遮蔽 context property、`autoColor`/`step`/`spacing` 只读属性误用、`inputStyle` 是 string、`NovaBreadcrumbs` 的 stash 只认直接子项（Repeater 误注入刷 183 条错误）、`NovaBar` 槽依赖父 height 的 binding loop、`NovaRating` ligature 图标缺字体（改字形直出，噪声 110→1 条）。
+- 动态创建的 ApplicationWindow 不进 `QQmlApplicationEngine.rootObjects()`，改用宿主 `standaloneWindows` 取证；`qmllint disable unqualified missing-property` 如实标注 QObject 静态类型限制；`pagination_demo` 页根 id 改 `root` 消 `id-shadows-member`。
+
+### ✅ 判据
+- `verify_usage_gallery.py` **18/18 PASS**（静态 PASS / 真机零失败 / 82 节 / 覆盖率 11.2%）；`gallery_launch.py --list` 18 行清单正确。
+- 新增 2 个 Python 文件 ruff `All checks passed!`；新增 **20 个 QML qmllint 双根 0 error / 0 warning**；`check_api_freeze` 161 类型零漂移 `e3806f07d68ef65d`；`check_a11y` 161/161；`gen_prompt.py --check` 同步 ✓（新指纹 `b407b9977974`）；亮 / 深空 / 切页三张离屏截图逐张目检通过。
+- **存量挂账**：`check_all` 的 qmllint 预算 FAIL 为 PySide6 6.12 升级后全库旧债（1112 warning / 0 error、6 类超预算），本轮未改库组件且 `examples/` 不在扫描范围，存量不修、如实标注。
+
+### 🚧 边界
+零 commit / push / 升版（仍 1.19.0）/ tag / PyPI / 站点发布；覆盖率 18/161 为首批，剩余组件按同一 `demo.json` 约定增量补齐即可自动进画廊与门禁。
+>
+## [Unreleased] — 12-10 20:5x · hover 断链清零 + 文字遮挡回归修复（零冻结面漂移）
+
+> 伙伴截图「文字被遮住了；hover 断链的都补上」触发本轮。审计粒度从**文件级**细化到**每个 MouseArea / HoverHandler 的 id 级**，逐件确认「输入 → 消费 → 可见反馈」链；本仓补最后一条真断链 `NovaChip`，跨仓文字遮挡修复见 `pyside-orbit/CHANGELOG.md` 同日段。
+
+### 🐛 Fixed（NovaChip hover 断链清零）
+- **根因**：`NovaChip.qml` 的 `chipMa` / `removeMa` 两处 MouseArea **均未开 `hoverEnabled`**，可交互 chip（clickable / removable）悬停零反馈，是全库 hover id 级审计后**唯一剩余真断链**。
+- **修法**：加私有 `readonly bool _hovered: (chipMa.containsMouse || removeMa.containsMouse) && (clickable || removable) && !disable`（`_` 不进冻结面），两处 MouseArea 补 `hoverEnabled`；`color` 按 outlined / filled / tinted 三态做**背景色变**并加 `Behavior on color { ColorAnimation { duration: 150 } }`。反馈语言对标 QChip、与 `NovaBtn` 同族 —— chip 是标签/片而非离散选择状态指示块，**不套 Neon**。
+- **零漂移**：零新增公开属性，冻结面 161 类型 / `e3806f07d68ef65d` 零漂移。
+
+### 🔁 Reverted（NovaMenu 误判 · 史料不圆场）
+- 曾把 `menuHov`（`target: null` 的悬空 `HoverHandler`）当断链接上 `onHoveredChanged: root.updateHover(hovered)`。复核判定它是**刻意的「宿主外部驱动」行为契约**（公开 `updateHover(bool)` 由 target ∪ 菜单命中区的宿主调用，`hover=false` 默认零影响），自驱动会引入双源驱动风险且超诉求范围 → **已回退到 HEAD 原状、零 diff**。
+
+### ✅ 验证
+- 全库 hover id 级审计结论：**5 件 Neon**（toggle / checkbox / radio / slider / segmented）+ btn / bottomsheet / editor / field / datagrid（背景色）、range（scale）、rating（`onEntered` 气泡）、drawer / fab / tooltip（HoverHandler 行为反馈）链全完整，断链归零。
+- 离屏 QTest 真 `mouseMove` 硬取证：`NovaChip._hovered False→True→False`、背景 alpha `0.119997→0.200000→0.119997`；亮 / 深空 / 暗三档 `NovaSegmented` 选中段文字完整清晰（截图放大目检）。
+- `check_api_freeze` **161 类型零漂移** `e3806f07d68ef65d` · `check_a11y` **161/161** · `verify_offscreen.py` **PASS**（Qt 消息 0/0/0）· 改动文件 qmllint **0 error 且 warning 与 HEAD 基线逐文件相等（零新增）**。零 commit/push/tag/PyPI。
+
+## [Unreleased] — 12-10 19:5x · hover Neon 覆盖补全：NovaSlider 断链根治（零冻结面漂移）
+
+> 伙伴两问「NovaSegment 没应用这个效果吗？其他该应用的都确保了吗？」触发全库 hover 审计。NovaSegmented（orbit）漏 Neon、NovaSlider（本仓）断链，两件均补齐。
+
+### ✨ Improved（NovaSlider hover 断链根治）
+- **根因**：`NovaSlider` 的 `dragArea` 早开 `hoverEnabled:true` 却无 `containsMouse` 消费方（与 17:4x `NovaCheckbox`/`NovaRadio` 同款断链），hover 从输入层到视觉层完全断开。
+- **修法**：加私有 `readonly bool _hovered: dragArea.containsMouse`（`_` 不进冻结面），thumb 加 **Neon 三层同心柔光**——内→外 alpha `.24/.13/.07`、`_thumbSize×3.0`、三层 `100%/74%/50%`、400ms `Easing.OutQuart` + scale `.7→1`、静态全隐；thumb `z:1` 压在辉光之上。与 `NovaToggle`/`NovaCheckbox`/`NovaRadio` 语言统一。
+- **零漂移**：零新增公开属性，冻结面 161 类型 / `e3806f07d68ef65d` 零漂移；qmllint warning 与基线一致零新增。
+
+### ✅ 验证
+- 离屏 QTest 真 `mouseMove`：`_hovered=False→True→False`、辉光 alpha `[]→[0.07,0.13,0.24]→[]`（硬取证）+ 特写目检通过；`check_api_freeze` 零漂移 · `check_a11y` 161/161 · `verify_offscreen.py` PASS。
+
+## [Unreleased] — 12-10 19:4x · hover 观感定稿为 Neon 霓虹辉光（用户 6 选 1，零冻结面漂移）
+
+> 伙伴要看不同 hover 风格备选：临时做 6 种风格实验室（`output/hover_lab/`，不入库）并排渲染
+> 「常态 vs 悬停」对比图，用户选定 **Neon 霓虹辉光**，自主落地 + 自验闭环。
+
+### ✨ Improved（Neon 三层同心辉光）
+- **三控件 halo 定稿**：`NovaToggle` thumb / `NovaCheckbox` box / `NovaRadio` ring 的 hover 效果
+  由双层柔光改为 **Neon 三层同心柔光**——内→外 alpha `.24/.13/.07`、直径按各控件真实基准 `×3.0`、
+  三层占比 `100%/74%/50%`，400ms `Easing.OutQuart` 缓出 + scale `0.7→1` 展开，静态态全隐。
+- **层级**：滑块/方框/圆环 `z:1`、图标/勾选标记 `z:2` 压在辉光之上，保证主体清晰不被柔光糊住。
+- **零漂移**：继续消费基类私有 `_hovered`、经 `v.host` 显式限定（坑位 116）；零新增公开属性，
+  冻结面 161 类型 / `e3806f07d68ef65d` 零漂移；qmllint 五文件 warning 数与基线一致、零新增。
+
+### ✅ 验证
+- `verify_offscreen.py` **PASS** · `check_api_freeze` 零漂移 · `check_a11y` 161/161 ·
+  全库 qmllint **1112 warning / 0 error**（与基线一致，零新增）；亮色/深空真鼠标 hover 特写逐张目检通过。
+
+## [Unreleased] — 12-10 19:0x · hover 对齐 Quasar 灵动感 + 深空真三档（返工两项，零冻结面漂移）
+
+> 伙伴反馈两点：① 深空与暗色视觉无差别；② hover 圆环太小、不如 Quasar 灵动。自主复刻 + 自验闭环。
+
+### ✨ Improved（hover 双层柔光 · 对齐 Quasar）
+- **根因（观感）**：上一轮 halo 是 `_thumbD + 12`（26px）细描边 + 180ms 线性 `ColorAnimation`，
+  对照 Quasar `q-focus-helper` 三项全输——Quasar 铺满控件（`width/height:100%`）、
+  hover `opacity .15`、过渡 `opacity .4s cubic-bezier(.25,.8,.5,1)`、另有黑白双层 `.1/.4` 叠出层次。
+- **修法**：三处 halo（`NovaToggle` thumb / `NovaCheckbox` box / `NovaRadio` ring）统一改为**双层柔光**：
+  外层淡实心（tint alpha .13）+ 内层细环（alpha .34），尺寸放大到 `thumb×2+10` / `box+18`（约 2.6×），
+  `opacity`/`scale` 走 **400ms `Easing.OutQuart`** 缓出、`scale 0.62→1` 展开；静态态全隐。
+  经离屏注入真实鼠标事件截图自验（`_hovered=True`），悬停开关柔光点亮、其余干净，观感灵动。
+
+### ✨ Added（深空真三档色板 · 不再是暗色别名）
+- **根因**：`applyTheme` 中深空与暗色都走 `NovaTheme.setDark(true)`，而 `NovaTheme` 只有明/暗二态、
+  表面组是 1.18.0 冻结只读令牌——深空从来只是暗色别名，视觉零差别。
+- **修法**：画廊新增 demo 层应用色板 `appPal`（按 `nova-forge` prescript 既定架构：库表面组是冻结令牌，
+  应用色板下沉宿主，`setBrand`/`setDark` 同步库组件色相与明暗）。深空色板逐值取
+  `nova-ndd` MDD-Studio 立项书 `:root`：`page #070B18` / `brand #38E8FF`（青光）/ 紫罗兰补光；
+  暗色保持 NovaTheme 灰黑 `#121216` + 品牌蓝。三档**真·互异**，亮/暗共用品牌蓝符合事实源。
+  `DemoCard.qml` 加 `pal` 属性接入（带 NovaTheme 兜底，`card.pal` 显式限定零 unqualified）。
+- `verify_offscreen.py` 加三档色值**硬断言**（三底色互异 + 深空青光独特 + 深空≠暗色），
+  防止未来把 deepspace 偷懒映射回 dark；四张截图（亮/深空/暗/滚动）。
+
+### 🔒 零漂移 / 判据
+- **冻结面 161 类型 / `e3806f07d68ef65d` 零漂移**（hover 与色板均为 `_` 私有 / demo 层，无公开成员）。
+- `verify_offscreen.py` **PASS**（三档色板互异 + 14/14 + 交互链 + 四截图 + Qt 消息 0/0/0）；
+  五改动文件双根 qmllint **0 error**，main/DemoCard **0 warning**，三组件告警与上一轮末态一致；
+  全库 **1112 warning / 0 error** 与 17:4x 基线完全相同（零新增、零净增）。
+
+## [Unreleased] — 12-10 17:3x · hover 断链根治 + 布局 Dogfooding + 跨仓三象分段（零冻结面漂移）
+
+> 伙伴「按节奏完成三项任务」——#113 hover 根治（重点）/ #111 布局 Dogfooding / #112 接入 NovaSegment，自主闭环。
+
+### 🐛 Fixed（hover 断链根治 · 重点）
+- **根因**：`NovaCheckbox.qml`（基类）与 `NovaRadio.qml` 的 `MouseArea` 早已 `hoverEnabled: true`，
+  但**无任何 `containsMouse` / `onEntered` 消费方**——hover 状态从输入层到视觉层完全断链，
+  鼠标移上毫无反馈。`NovaRipple` 是 TapHandler 点击水波纹、`NovaFocusRing` 仅键盘焦点，均非 hover，
+  不能复用；库内正确范式在 `NovaBtn`（`readonly isHovered: ma.containsMouse` + `_bg` 消费）。
+- **修法**：两基类各加私有 `readonly property bool _hovered: ma.containsMouse`（MouseArea 补 `id: ma`），
+  视觉层 `NovaToggle` thumb / `NovaCheckbox` box / `NovaRadio` ring 各加以自身为心的 hover 圆环光环
+  （对标 Quasar QToggle hover halo），仅 hover 且非 disable/readonly 时显形，带 `ColorAnimation`。
+  `_` 前缀不进冻结面（`gen_api_freeze._is_public` / `check_api_freeze._root_tokens` 同口径），
+  落实「`_` 私有 PATCH 优先」——**零新增公开属性、161 类型零漂移**。
+
+### ♻️ Changed（布局 Dogfooding · 零 QtQuick.Layouts）
+- `toggle_demo/main.qml`：删 `import QtQuick.Layouts`；顶层 `ColumnLayout` → `Column` + 显式高度，
+  顶栏 `RowLayout` → `NovaRow`×`NovaCol`（cols 5/2/2/3）、主体左右分栏 → `NovaRow` 骨架 + anchors
+  （左 248px 固定 + 右 fill）、底栏 `Layout.*` → width/height。14 组卡片与交互链零改动。
+
+### ✨ Added（跨仓 NovaSegment 接入）
+- 顶栏接入 `NovaSegmented`「三象」分段选择器（亮色/深空/暗色，真身在 `pyside-orbit`），
+  `main.py` / `verify_offscreen.py` 走 `init_orbit()`（自动 `init_nova()` 并挂双根，坑位 42）；
+  受控 `modelValue` + `valueChanged` → `st.applyTheme()` → `NovaTheme.setDark()`。
+  **边界**：NovaTheme 只有明/暗二面，深空档无独立令牌（色板归 forge `AppTheme`），只演示受控切换、不虚报配色。
+- `verify_offscreen.py` 增三象判据（options=3、受控切换驱动暗色、分段值回读）；截图/交互 14/14 + Qt 0/0/0 PASS。
+
+### 判据与边界
+- `check_api_freeze` 161 类型零漂移 `e3806f07d68ef65d` · `check_a11y` 161/161 ·
+  五改动文件 qmllint 0 error/0 warning/0 info（双根 `-I`）· demo 三张截图目检通过 ·
+  `main.py` 源文件直跑无 ImportError（进主循环）· verify_offscreen PASS。
+- qmllint 预算仍为存量 FAIL（1112 warning/0 error、6 类超预算，PySide6 6.12 全库旧债）；
+  本轮改动五文件告警净降 31（vs git HEAD），无新增——只降不升，未扩大范围。
+- **零** commit / push / tag / PyPI；改动全在工作树。
+
+## [Unreleased] — 12-10 17:0x · NovaToggle 专门画廊 + 组件内部打磨（不改冻结面）
+
+> 伙伴「打磨 pyside-nova 组件，这次 NovaToggle，在 examples\controls\toggle_demo 创建演示程序，
+> 完全仿照 Quasar QToggle 的 Usage，相当于创建一个 NovaToggle 专门画廊」。
+
+### ✨ Added
+- `examples/controls/toggle_demo/`：`main.qml` + `DemoCard.qml` + `main.py` + `verify_offscreen.py`
+  + `README.md` + 三张截图（`toggle_demo.png` / `_scroll.png` / `_dark.png`）。
+- **14 组 Quasar Usage 1:1 对照**：Basic / With labels / Keeping color / With icons /
+  Custom model values / Indeterminate state / Toggle order / Array model / Dark design /
+  Disable / Sizes / With QOptionGroup / With QItem / Native form submit；左栏 14 节导航、
+  顶栏全局明暗切换、底栏事实源说明；颜色全取 `NovaTheme` 令牌、图标走 `NovaIconSet` SVG path 直出。
+- `verify_offscreen.py`：真实 `QQmlApplicationEngine` 加载 → 14/14 卡片取证 →
+  数组模型增删 / 三态循环 / 表单提交事件链 → 亮/滚动/暗三张截图 → Qt 消息分类统计。
+
+### 🔧 Changed（组件内部打磨，零新增公开属性）
+- `NovaToggle.qml`：`visual` 换装现在真实读取基类 `keepColor`（关态轨道/滑块仍以 tint 着色）与
+  三态图标 `checkedIcon` / `uncheckedIcon` / `indeterminateIcon`；`icon` 仅作三态全空时的回落。
+- `NovaCheckbox.qml`：`checked` 支持数组模型「包含 `val`」判定；`toggle()` 在数组模型下增删 `val`
+  并返回**新数组**（不就地改共享模型，仍只发 `valueChanged` / `toggled`，与 `use-checkbox` 语义一致）。
+- 移除原生 `ScrollBar.vertical`，改为 `NovaTheme.outlineStrong` 细滚动指示器：消除 offscreen 下
+  `OpenThemeData() failed ... (SCROLLBAR)` 平台噪声与粗黑/白竖条；左栏改用短英文标题避免裁切。
+
+### 🧹 新增必净（lint 债务只降不升）
+- 新增代码 7 处 `var` → `let` / `const`，清零 `block-scope-var-declaration`；
+- 新增只读属性统一走 `v.host` 显式限定，避免嵌套 `Component` 内 `root.xxx` 与隐式自身属性访问
+  被判 `unqualified`；注释不以 lint 指令前缀开头，清零 `invalid-lint-directive`（**新坑位 116**）。
+- 全库 qmllint **1120 → 1111 warning / 0 error**（净降 9；本轮峰值 1127 时降 16）；
+  demo 两文件 **0 error / 0 warning**；4 文件复核仅剩存量同类 `unqualified` 等。
+
+### ✅ 判据
+- `verify_offscreen.py` **PASS**（14/14 卡片、交互链 6 次、Qt 消息 0/0/0、三张截图目检通过）。
+- `check_api_freeze` **PASS**（161 类型零漂移 · 指纹 `e3806f07d68ef65d`）· `check_a11y` **161/161**。
+- `check_all`：a11y + API 冻结 **2 PASS** / qmllint 预算 **1 FAIL**（1111 warning / 0 error，
+  7 类超预算，PySide6 6.12 升级后的全库存量债务，按口径不擅自扩大范围修复）。
+
+### ⚠️ 如实标注（不虚报复刻）
+- 组件级 `dark`、`size` 档位、原生 form `name` 未假实现：以局部深色容器 / dense+scale 近似、
+  `objectName` + 宿主序列化对标，均在卡片说明与 README 对照表标注。
+
+### 边界
+- 零 commit / push / tag / PyPI；本轮只改工作树。
+
 ## [Unreleased] — 12-09 19:4x · 开发环境升级 PySide6 6.12.1（地板不变）
 
 > 伙伴「修正PySide6最新版是6.12.1开发升级到最新版？」→ 选定「升环境·地板不动」。

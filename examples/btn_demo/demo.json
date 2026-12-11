@@ -1,0 +1,26 @@
+{
+  "name": "btn_demo",
+  "component": "NovaBtn",
+  "quasar": "QBtn",
+  "usageSource": "upstream/cache/usage-2.35.5/QBtn.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Standard",
+    "Custom colors",
+    "With icon",
+    "Round",
+    "Square",
+    "Custom content",
+    "Design",
+    "Alignment",
+    "Size",
+    "Padding",
+    "Progress related",
+    "Custom ripple",
+    "Connecting to Vue Router",
+    "Other options",
+    "Disable",
+    "Controlling the button for form submission"
+  ]
+}

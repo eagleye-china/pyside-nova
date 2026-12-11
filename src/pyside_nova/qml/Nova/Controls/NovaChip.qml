@@ -54,16 +54,28 @@ Rectangle {
     readonly property real _h: dense ? 26 : 34
     readonly property color _fg: filled ? "#FFFFFF" : tint
 
+    // hover 输入层→视觉层桥梁：可交互 chip 的两处命中区各开 hoverEnabled，
+    // 统一汇到私有 _hovered（`_` 不进冻结面）。反馈语言 = 背景色变（对标 QChip，
+    // 与 NovaBtn 同族），不套 Neon——chip 是标签/片，不是离散选择状态指示块。
+    readonly property bool _hovered:
+        (chipMa.containsMouse || removeMa.containsMouse)
+        && (root.clickable || root.removable) && !root.disable
+
     implicitHeight: _h
     implicitWidth: content.implicitWidth + (dense ? 16 : 22)
     radius: _h / 2
     color: {
         if (outlined)
-            return "transparent"
+            return root._hovered ? Qt.rgba(tint.r, tint.g, tint.b, 0.10) : "transparent"
         if (filled)
-            return selected ? Qt.darker(tint, 1.10) : tint
-        return Qt.rgba(tint.r, tint.g, tint.b, selected ? 0.22 : 0.12)
+            return root._hovered
+                ? Qt.darker(selected ? Qt.darker(tint, 1.10) : tint, 1.06)
+                : (selected ? Qt.darker(tint, 1.10) : tint)
+        return Qt.rgba(tint.r, tint.g, tint.b,
+                       root._hovered ? (selected ? 0.30 : 0.20)
+                                     : (selected ? 0.22 : 0.12))
     }
+    Behavior on color { ColorAnimation { duration: 150 } }
     border.width: outlined ? 1.2 : 0
     border.color: tint
 
@@ -95,9 +107,11 @@ Rectangle {
             color: root._fg
             font.pixelSize: 11
             MouseArea {
+                id: removeMa
                 anchors.fill: parent
                 anchors.margins: -6
                 enabled: !root.disable
+                hoverEnabled: root.removable && !root.disable
                 cursorShape: Qt.PointingHandCursor
                 onClicked: root.removed()
             }
@@ -108,8 +122,10 @@ Rectangle {
     Item { id: extraHost; anchors.fill: parent }
 
     MouseArea {
+        id: chipMa
         anchors.fill: parent
         enabled: root.clickable && !root.disable
+        hoverEnabled: root.clickable && !root.disable
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
     }

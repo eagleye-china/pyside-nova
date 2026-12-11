@@ -1,0 +1,46 @@
+{
+  "name": "NovaI18n",
+  "upstream_type": "nova-native",
+  "source": "docs/ai/api/Nova.Services.NovaI18n.json",
+  "pinned_version": "1.19.0",
+  "baseline": "本库 API 事实源（无 Quasar Usage 对标，非上游史料）",
+  "section_count": 4,
+  "usage_sections": [
+    {
+      "id": "native-1",
+      "title": "基本用法",
+      "group": "本库 API",
+      "group_id": "nova-native",
+      "summary": "NovaI18n · 基本用法（由 docs/ai/api 属性/信号/方法派生）",
+      "example_count": 0,
+      "examples": []
+    },
+    {
+      "id": "native-2",
+      "title": "属性配置",
+      "group": "本库 API",
+      "group_id": "nova-native",
+      "summary": "NovaI18n · 属性配置（由 docs/ai/api 属性/信号/方法派生）",
+      "example_count": 0,
+      "examples": []
+    },
+    {
+      "id": "native-3",
+      "title": "只读派生",
+      "group": "本库 API",
+      "group_id": "nova-native",
+      "summary": "NovaI18n · 只读派生（由 docs/ai/api 属性/信号/方法派生）",
+      "example_count": 0,
+      "examples": []
+    },
+    {
+      "id": "native-4",
+      "title": "方法契约",
+      "group": "本库 API",
+      "group_id": "nova-native",
+      "summary": "NovaI18n · 方法契约（由 docs/ai/api 属性/信号/方法派生）",
+      "example_count": 0,
+      "examples": []
+    }
+  ]
+}

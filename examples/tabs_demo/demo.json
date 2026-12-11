@@ -1,0 +1,28 @@
+{
+  "name": "tabs_demo",
+  "component": "NovaTabs",
+  "quasar": "QTabs",
+  "usageSource": "upstream/cache/usage-2.35.5/QTabs.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Accessibility v2.25+",
+    "Outside, inside and visible on mobile arrows",
+    "Vertical",
+    "Dense",
+    "Individual colors",
+    "Ripple",
+    "Custom indicator",
+    "Tab notifications",
+    "Alignment",
+    "With dropdown",
+    "On QToolbar",
+    "Dynamic update",
+    "Along with QTabsPanel",
+    "Matching QRouteTab to current route",
+    "Handling custom navigation"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

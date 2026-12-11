@@ -1,0 +1,11 @@
+{
+  "name": "circular_progress_demo",
+  "component": "NovaCircularProgress",
+  "quasar": "QCircularProgress",
+  "usageSource": "upstream/cache/usage-2.35.5/QCircularProgress.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Usage"
+  ]
+}

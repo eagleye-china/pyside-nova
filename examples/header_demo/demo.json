@@ -1,0 +1,16 @@
+{
+  "name": "header_demo",
+  "component": "NovaHeader",
+  "quasar": "QHeader",
+  "usageSource": "upstream/cache/usage-2.35.5/QHeader.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Various content",
+    "Reveal property",
+    "iOS look and feel",
+    "Desktop app look and feel"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "expansion_item_demo",
+  "component": "NovaExpansionItem",
+  "quasar": "QExpansionItem",
+  "usageSource": "upstream/cache/usage-2.35.5/QExpansionItem.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Controlling expansion state",
+    "Style",
+    "Options",
+    "Behavior"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

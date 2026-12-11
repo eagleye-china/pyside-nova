@@ -39,22 +39,36 @@ def snapshot_meta(text: str) -> dict:
 
 
 def snapshot_body(text: str) -> str:
-    """把快照转成可内联的正文：去掉 H1 标题与使用说明引用块，标题降一级。"""
+    """把快照转成可内联的正文：去掉 H1 标题与使用说明引用块，标题降一级。
+
+    首个 H2 之前的 ``>`` 块只丢弃「文件用途说明」那一段：一旦遇到
+    ``**🆕`` 现行交接段首行，之后所有引用块必须保留。T69 起的现行段都写成
+    ``> **🆕 …**`` 引用块放在头部，旧实现会把它们整段吞掉，使投影停在 T68。
+    """
     body: list[str] = []
     seen_heading = False
+    seen_current = False
     for ln in text.split("\n"):
         if ln.startswith("# "):
             continue                                  # 去 H1（由提示词结构接管）
         if ln.startswith("## "):
             seen_heading = True
-        if ln.startswith(">") and not seen_heading:
-            continue                                  # 去首个 H2 之前的使用说明引用块
+        if ln.startswith(">") and not seen_heading and not seen_current:
+            if "🆕" in ln:
+                seen_current = True                   # 现行段开始，此后不再丢弃引用块
+            else:
+                continue                              # 去首个 H2 之前的使用说明引用块
         if ln.startswith("## "):
             ln = "#" + ln                             # H2 → H3，嵌套进"第一步"
         elif ln.startswith("### "):
             ln = "#" + ln
         body.append(ln)
     return "\n".join(body).strip()
+
+
+def current_section_titles(text: str) -> list[str]:
+    """快照中所有现行交接段的标题行（供 --check 防「现行段被吞」）。"""
+    return [ln for ln in text.split("\n") if ln.startswith(">") and "**🆕" in ln]
 
 
 def fingerprint(text: str) -> str:
@@ -68,7 +82,7 @@ def git_head() -> str:
             ["git", "rev-parse", "--short", "HEAD"],
             cwd=str(ROOT), capture_output=True, text=True, check=True,
         ).stdout.strip()
-    except Exception:
+    except (subprocess.SubprocessError, OSError):
         return "unknown"
 
 
@@ -105,10 +119,14 @@ def main() -> None:
     fresh = render(meta, snapshot_body(text), fp)
 
     if args.check:
-        stale = (not OUTPUT.exists()
-                 or fp not in OUTPUT.read_text(encoding="utf-8"))
+        out = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
+        missing = [t for t in current_section_titles(text) if t not in out]
+        stale = fp not in out or bool(missing)
         print(f"[check] 快照 v{meta['VERSION']}（{meta['DATE']}）指纹 {fp} → "
               f"PROMPT.md {'过期，请运行 gen_prompt.py' if stale else '同步 ✓'}")
+        if missing:
+            print(f"[check] 现行段缺失 {len(missing)} 条（首条：{missing[0][:70]}）"
+                  f"—— 投影不完整，仅比指纹发现不了")
         raise SystemExit(1 if stale else 0)
 
     OUTPUT.write_text(fresh, encoding="utf-8")

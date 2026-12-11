@@ -1,0 +1,14 @@
+{
+  "name": "page_sticky_demo",
+  "component": "NovaPageSticky",
+  "quasar": "QPageSticky",
+  "usageSource": "upstream/cache/usage-2.35.5/QPageSticky.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Expanded"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

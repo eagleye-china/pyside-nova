@@ -1,0 +1,13 @@
+{
+  "name": "slide_transition_demo",
+  "component": "NovaSlideTransition",
+  "quasar": "QSlideTransition",
+  "usageSource": "upstream/cache/usage-2.35.5/QSlideTransition.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Usage"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

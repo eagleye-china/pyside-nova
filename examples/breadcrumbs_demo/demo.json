@@ -1,0 +1,13 @@
+{
+  "name": "breadcrumbs_demo",
+  "component": "NovaBreadcrumbs",
+  "quasar": "QBreadcrumbs",
+  "usageSource": "upstream/cache/usage-2.35.5/QBreadcrumbs.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Design",
+    "Connecting to Vue Router"
+  ]
+}

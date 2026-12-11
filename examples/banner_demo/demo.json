@@ -1,0 +1,11 @@
+{
+  "name": "banner_demo",
+  "component": "NovaBanner",
+  "quasar": "QBanner",
+  "usageSource": "upstream/cache/usage-2.35.5/QBanner.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Usage"
+  ]
+}

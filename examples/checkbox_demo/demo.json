@@ -1,0 +1,27 @@
+{
+  "name": "checkbox_demo",
+  "component": "NovaCheckbox",
+  "quasar": "QCheckbox",
+  "usageSource": "upstream/cache/usage-2.35.5/QCheckbox.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Standard",
+    "With custom icons",
+    "Label",
+    "Coloring",
+    "Dense",
+    "Force dark mode",
+    "Sizes",
+    "Indeterminate state",
+    "Toggle order",
+    "Array model",
+    "Custom model values",
+    "With QOptionGroup",
+    "With QItem",
+    "Disable",
+    "Native form submit"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

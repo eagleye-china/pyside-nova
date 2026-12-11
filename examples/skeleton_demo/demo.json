@@ -1,0 +1,15 @@
+{
+  "name": "skeleton_demo",
+  "component": "NovaSkeleton",
+  "quasar": "QSkeleton",
+  "usageSource": "upstream/cache/usage-2.35.5/QSkeleton.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Predefined types",
+    "Animations",
+    "Sizing",
+    "Styling",
+    "Recipes"
+  ]
+}

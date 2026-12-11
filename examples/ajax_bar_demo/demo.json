@@ -1,0 +1,14 @@
+{
+  "name": "ajax_bar_demo",
+  "component": "NovaAjaxBar",
+  "quasar": "QAjaxBar",
+  "usageSource": "upstream/cache/usage-2.35.5/QAjaxBar.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Ajax filter"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}

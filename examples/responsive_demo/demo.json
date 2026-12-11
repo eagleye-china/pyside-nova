@@ -1,0 +1,16 @@
+{
+  "name": "responsive_demo",
+  "component": "NovaResponsive",
+  "quasar": "QResponsive",
+  "usageSource": "upstream/cache/usage-2.35.5/QResponsive.json",
+  "entry": "main.qml",
+  "mode": "page",
+  "sections": [
+    "Basic",
+    "Flex row",
+    "On some components",
+    "Maximum height"
+  ],
+  "tier": "generated-baseline",
+  "generator": "scripts/gen_usage_demos.py"
+}
