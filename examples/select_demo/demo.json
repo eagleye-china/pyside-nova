@@ -32,6 +32,16 @@
     "Render performance",
     "Native form submit"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 25,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 N 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后"
+  },
+  "handcrafted": true,
+  "note": "T104 手写逐节真交互标杆（非生成物）；25 节真实 NovaSelect + 受控写回（_pick 内部写 modelValue 会断绑定，故 onModelValueChanged 回写 st）+ 演练条 + 三象。F-16：写演示中发现并真修 NovaSelect 缺 onCleared 接线（clearable 只发信号不清值），组件私有层补 onCleared 单选→null/多选→[]，公共面零改动。事实源 output/_qselect_src/ 43 份逐字留档（25 节/43 例；第 06 节 Quasar examples=0 为说明性用法）。"
 }

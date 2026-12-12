@@ -33,6 +33,16 @@
     "Exporting data",
     "Keyboard navigation"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 26,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..26 按钮与 exercise(idx) 走同一页函数；各节按钮调用该节受控写回/切档函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；NovaTable 受控 requestSort/toggleRowSelection/toggleRowExpand/requestPage/requestRowsPerPage 只发信号、宿主在 on<Signal> 写回（探针 _t116_probe.py 已验证 4 类写回回路）；t38CapsNovaTable/t47CapsNovaTable 只读镜像真实读回"
+  },
+  "handcrafted": true,
+  "note": "T116 手写逐节真交互标杆（非生成物）；事实源 output/_qtable_src/ 47 份 .vue 逐字留档，QTable.json 26 节/46 例。受控语义（坑位 22）：requestSort→sortChanged / toggleRowSelection→updateSelected / toggleRowExpand→updateExpanded / requestPage→pageRequested / requestRowsPerPage→rowsPerPageRequested 均只发信号不自写，宿主在 on<Signal> 写回（离屏探针 _t116_probe.py 验证 sort/selected/page/expand 四类回路真实生效）。如实标注：Quasar 的 CSS 视觉类 / QMenu 编辑弹窗 / Vue 响应式断点 / 服务端分页请求，本库以 NovaTable 属性位与 signal 等效，不虚报 1:1。"
 }

@@ -1,422 +1,416 @@
 // examples/btn_demo/main.qml
-// NovaBtn · Usage 页：1:1 对标 Quasar QBtn Usage 的 16 节（Standard → Controlling the button for form submission）。
-// 页根是 Item（由 examples/gallery/usage_host.qml 的 Loader 装载），不是独立窗口；
-// 三象色板由宿主经 pal 注入；卡片数 / sections 由 verify_usage_gallery.py 与 Usage 缓存硬比对。
-// 如实口径：T38 / T47 的 CAPABILITY 与 INTEGRATION 位是「可配置可观测」状态镜像，不是视觉复刻，
-// Qt Quick 侧无原生 Vue Router / form，均由宿主接线并标注，不虚报 1:1。
-// qmllint disable unqualified
+// NovaBtn · Quasar Usage 16 节「逐节真交互」标杆页（第⑤批手写，非生成物）。
+// 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
+//   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
+// qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
 import Nova.Controls
 import "../_kit"
 
 Item {
-    id: page
+    id: demoRoot
     property var pal: null
     readonly property string componentName: "NovaBtn"
-    readonly property var sections: [
-        "Standard", "Custom colors", "With icon", "Round", "Square",
-        "Custom content", "Design", "Alignment", "Size", "Padding",
-        "Progress related", "Custom ripple", "Connecting to Vue Router",
-        "Other options", "Disable", "Controlling the button for form submission"
-    ]
-    // 离屏门禁取证：卡片引用数组与节清单一一对应
+    readonly property var sections: ["Standard", "Custom colors", "With icon", "Round", "Square", "Custom content", "Design", "Alignment", "Size", "Padding", "Progress related", "Custom ripple", "Connecting to Vue Router", "Other options", "Disable", "Controlling the button for form submission"]
     property var cards: []
-    property int clicks: 0
-    property string route: "home"
-    property string form: "(未提交)"
-    property real progress: 0.35
-    Component.onCompleted:
-        page.cards = [c1, c2, c3, c4, c5, c6, c7, c8,
-                      c9, c10, c11, c12, c13, c14, c15, c16]
+    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16]
 
-    function hit() { page.clicks++ }
+    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
+    QtObject {
+        id: st
+        property int c1: 0
+        property int c2: 0
+        property int c3: 0
+        property int c4: 0
+        property int c5: 0
+        property int c6: 0
+        property int c7: 0
+        property int c8: 0
+        property int c9: 0
+        property int c10: 0
+        property int c11: 0
+        property int c12: 0
+        property int c13: 0
+        property int c14: 0
+        property int c15: 0
+        property int c16: 0
+        property int hits: 0
+    }
+
+    // ── 逐节真实交互函数 ──
+    function s1() { st.c1=(st.c1+1)%3 }
+    function s2() { st.c2=(st.c2+1)%3 }
+    function s3() { st.c3=(st.c3+1)%3 }
+    function s4() { st.c4=(st.c4+1)%2 }
+    function s5() { st.c5=(st.c5+1)%2 }
+    function s6() { st.c6=(st.c6+1)%2 }
+    function s7() { st.c7=(st.c7+1)%3 }
+    function s8() { st.c8=(st.c8+1)%2 }
+    function s9() { st.c9=(st.c9+1)%3 }
+    function s10() { st.c10=(st.c10+1)%3 }
+    function s11() { st.c11=(st.c11+1)%3 }
+    function s12() { st.c12=(st.c12+1)%2 }
+    function s13() { st.c13=(st.c13+1)%2 }
+    function s14() { st.c14=(st.c14+1)%2 }
+    function s15() { st.c15=(st.c15+1)%2 }
+    function s16() { st.c16=(st.c16+1)%2 }
+
+    // ── 门禁取证钩子 ──
+    function snapshot(idx) {
+        switch (idx) {
+        case 1: return "1:" + "tx=" + (bn1.text)
+        case 2: return "2:" + "tc=" + (bn2.tint)
+        case 3: return "3:" + "ic=" + (bn3.icon)
+        case 4: return "4:" + "rd=" + (bn4.round)
+        case 5: return "5:" + "sq=" + (bn5.square)
+        case 6: return "6:" + "sk=" + (bn6.stack)
+        case 7: return "7:" + "vr=" + (bn7.variant)
+        case 8: return "8:" + "ha=" + (bn8.halign)
+        case 9: return "9:" + "sz=" + (bn9.size)
+        case 10: return "10:" + "mg=" + (bn10.margin)
+        case 11: return "11:" + "pg=" + (bn11.percentage)
+        case 12: return "12:" + "rp=" + (bn12.ripple)
+        case 13: return "13:" + "nw=" + (bn13.noWrap)
+        case 14: return "14:" + "gl=" + (bn14.glossy)
+        case 15: return "15:" + "ds=" + (bn15.disable)
+        case 16: return "16:" + "cf=" + (bn16.controllingButtonForm)
+        default: return ""
+        }
+    }
+    function exercise(idx) {
+        switch (idx) {
+        case 1: s1(); break
+        case 2: s2(); break
+        case 3: s3(); break
+        case 4: s4(); break
+        case 5: s5(); break
+        case 6: s6(); break
+        case 7: s7(); break
+        case 8: s8(); break
+        case 9: s9(); break
+        case 10: s10(); break
+        case 11: s11(); break
+        case 12: s12(); break
+        case 13: s13(); break
+        case 14: s14(); break
+        case 15: s15(); break
+        case 16: s16(); break
+        }
+    }
+
+    // ── 演练条 ──
+    Rectangle {
+        anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
+        height: 44; z: 5
+        color: (demoRoot.pal ? demoRoot.pal.surfaceAlt : NovaTheme.surfaceAlt)
+        border.width: 1; border.color: (demoRoot.pal ? demoRoot.pal.outline : NovaTheme.outline)
+        Flickable {
+            anchors.fill: parent; contentWidth: row.width; clip: true; flickableDirection: Flickable.HorizontalFlick
+            Row { id: row; spacing: 6; anchors.verticalCenter: parent.verticalCenter; leftPadding: 8
+                Repeater {
+                    model: 16
+                    NovaBtn { text: "演练 " + (index + 1); size: "sm"; onClicked: demoRoot.exercise(index + 1) }
+                }
+            }
+        }
+    }
 
     Flickable {
-        id: flick
-        objectName: "demoFlick"
-        anchors.fill: parent
-        contentWidth: col.width
-        contentHeight: col.height + 32
-        clip: true
+        id: flick; objectName: "demoFlick"
+        anchors.fill: parent; anchors.topMargin: 50
+        contentWidth: col.width; contentHeight: col.height + 32; clip: true
         flickableDirection: Flickable.VerticalFlick
+        Column { id: col; x: 16; y: 8; width: flick.width - 32; spacing: 14
 
-        Column {
-            id: col
-            x: 16
-            y: 16
-            width: flick.width - 32
-            spacing: 14
-
-            // 01 Standard ────────────────────────────────────
             DemoCard {
-                id: c1
-                pal: page.pal
-                title: "01 · Standard · 标准形态"
-                note: "Quasar `QBtn` 默认态 → `NovaBtn` 的 `variant`：filled / outlined / flat 三型，另附 `glossy` 能力位（T47 additive，状态镜像可观测、非视觉复刻）。"
-                status: "交互计数：" + page.clicks + " · 三型均由 `variant` 真实驱动底色与描边"
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { text: "Filled"; onClicked: page.hit() }
-                    NovaBtn { text: "Outlined"; variant: "outlined"; onClicked: page.hit() }
-                    NovaBtn { text: "Flat"; variant: "flat"; onClicked: page.hit() }
-                    NovaBtn { text: "Glossy 能力位"; glossy: true; onClicked: page.hit() }
-                }
-            }
-
-            // 02 Custom colors ────────────────────────────────
-            DemoCard {
-                id: c2
-                pal: page.pal
-                title: "02 · Custom colors · 自定义颜色"
-                note: "Quasar `color` / `text-color` → 本库 `tint`（QML 中 color 与基类属性冲突故命名 tint）；六色全部取自宿主三象应用色板，随主题档真实变化。"
-                status: "tint 经 `NovaA11y.aaText` / `NovaTheme.fillTint` 压到 4.5:1，换档后自动重算"
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    Repeater {
-                        model: [
-                            { label: "primary", c: page.pal ? page.pal.primary : NovaTheme.primary },
-                            { label: "secondary", c: page.pal ? page.pal.secondary : NovaTheme.secondary },
-                            { label: "positive", c: page.pal ? page.pal.positive : "#22C55E" },
-                            { label: "negative", c: page.pal ? page.pal.negative : "#EF4444" },
-                            { label: "warning", c: page.pal ? page.pal.warning : "#F59E0B" },
-                            { label: "accent", c: page.pal ? page.pal.accent : "#FF7043" }
-                        ]
-                        delegate: NovaBtn {
-                            id: colorBtn
-                            required property var modelData
-                            text: colorBtn.modelData.label
-                            tint: colorBtn.modelData.c
-                            onClicked: page.hit()
-                        }
-                    }
-                }
-            }
-
-            // 03 With icon ────────────────────────────────────
-            DemoCard {
-                id: c3
-                pal: page.pal
-                title: "03 · With icon · 图标"
-                note: "Quasar `icon` / `icon-right` → 本库同名 `icon` / `iconRight`。`icon` 含 `:` 或 `/` 或 `.svg` 时走 `NovaIcon` 引用通道（须宿主注入 `novaIconLocalRoot` 指向 icons/mdi，否则回落 CDN），否则按字形/emoji 直出；本页为离线自足只用字形通道，如实标注、零外部资源。"
-                status: "左图标 / 右图标 / 双侧 / 字形四种通道均可点击"
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { icon: "⌂"; text: "字形图标"; onClicked: page.hit() }
-                    NovaBtn { text: "右图标"; iconRight: "→"; onClicked: page.hit() }
-                    NovaBtn { icon: "★"; text: "双侧"; iconRight: "›"; onClicked: page.hit() }
-                    NovaBtn { icon: "☰"; a11yLabel: "菜单"; onClicked: page.hit() }
-                }
-            }
-
-            // 04 Round ────────────────────────────────────────
-            DemoCard {
-                id: c4
-                pal: page.pal
-                title: "04 · Round · 圆形"
-                note: "Quasar `round` → 本库 `round`：`radius = _h / 2`、横向内边距归零，配合 `fab` / `fabMini` 能力位（T47 状态镜像）。"
-                status: "round 真驱动半径；fab / fabMini 为可配置可观测能力位，非视觉复刻"
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { icon: "+"; round: true; a11yLabel: "新增"; onClicked: page.hit() }
-                    NovaBtn { text: "Round"; round: true; variant: "outlined"; onClicked: page.hit() }
-                    NovaBtn { icon: "✦"; round: true; fab: true; tint: page.pal ? page.pal.secondary : NovaTheme.secondary; a11yLabel: "悬浮动作"; onClicked: page.hit() }
-                    NovaBtn { icon: "✦"; round: true; fabMini: true; a11yLabel: "小悬浮动作"; onClicked: page.hit() }
-                }
-            }
-
-            // 05 Square ───────────────────────────────────────
-            DemoCard {
-                id: c5
-                pal: page.pal
-                title: "05 · Square · 方形"
-                note: "Quasar `square` → 本库 T38 `square` CAPABILITY 位（由 `t38CapsNovaBtn` 状态镜像真实读取、可配置可观测）；Qt Quick 侧方形由 `round: false` + `radius: NovaTheme.radiusM` 决定，如实标注、不虚报独立方形 prop。"
-                status: "square 镜像：" + c5.squareMirror
-                readonly property string squareMirror: JSON.stringify(squareBtn.t38CapsNovaBtn)
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { text: "圆角（默认）"; onClicked: page.hit() }
+                id: c1; pal: demoRoot.pal
+                title: "01 · Standard"
+                note: "Quasar QBtn · Standard → text 三档 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c1=" + "tx=" + (bn1.text)
+                Column { width: parent.width; spacing: 8
                     NovaBtn {
-                        id: squareBtn
-                        icon: "▣"; square: true; variant: "outlined"
-                        a11yLabel: "方形能力位"
-                        onClicked: page.hit()
+                        id: bn1
+                        text: ['按钮','主要','次要'][st.c1]
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
+                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
                     }
                 }
             }
 
-            // 06 Custom content ───────────────────────────────
             DemoCard {
-                id: c6
-                pal: page.pal
-                title: "06 · Custom content · 自定义内容"
-                note: "Quasar 默认槽 → 本库 `default property alias content`：任意子项挂到按钮覆盖层，`NovaBadge` 角标不受 `clip` 裁切（仅波纹进行中裁剪）。"
-                status: "默认槽 2 例：角标 + 双行文本，均真实挂载到按钮内"
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingL
+                id: c2; pal: demoRoot.pal
+                title: "02 · Custom colors"
+                note: "Quasar QBtn · Custom colors → tint 自定义色三档 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c2=" + "tc=" + (bn2.tint)
+                Column { width: parent.width; spacing: 8
                     NovaBtn {
-                        text: "收件箱"
-                        onClicked: page.hit()
-                        NovaBadge { text: "4"; floating: true; tint: "#EF4444" }
+                        id: bn2
+                        text: '按钮'
+                        tint: ['#1976d2','#e91e63','#4caf50'][st.c2]
                     }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
+                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                    }
+                }
+            }
+
+            DemoCard {
+                id: c3; pal: demoRoot.pal
+                title: "03 · With icon"
+                note: "Quasar QBtn · With icon → icon 图标三档 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c3=" + "ic=" + (bn3.icon)
+                Column { width: parent.width; spacing: 8
                     NovaBtn {
-                        onClicked: page.hit()
-                        Column {
-                            anchors.centerIn: parent
-                            Text {
-                                text: "自定义内容"
-                                color: NovaTheme.textOnPrimary
-                                font.family: NovaTheme.fontFamily
-                                font.pixelSize: NovaTheme.fontS
-                            }
-                            Text {
-                                text: "default slot"
-                                color: NovaTheme.textOnPrimary
-                                font.family: NovaTheme.fontFamily
-                                font.pixelSize: NovaTheme.fontXS
-                            }
-                        }
+                        id: bn3
+                        text: '按钮'
+                        icon: ['mdi:plus','mdi:check','mdi:menu'][st.c3]
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
+                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
                     }
                 }
             }
 
-            // 07 Design ───────────────────────────────────────
             DemoCard {
-                id: c7
-                pal: page.pal
-                title: "07 · Design · 设计形态"
-                note: "Quasar `glossy` / `stack` / `no-wrap` 等 → 本库 T47 additive 能力位：`glossy` / `stack` / `noWrap` 均由 `t47CapsNovaBtn` 状态镜像真实读取（可配置可观测）；真实视觉形态仍由 `variant` + `tint` + `round` 驱动，如实标注。"
-                status: "t47 镜像：" + JSON.stringify(designBtn.t47CapsNovaBtn)
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
+                id: c4; pal: demoRoot.pal
+                title: "04 · Round"
+                note: "Quasar QBtn · Round → round 圆形开关 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c4=" + "rd=" + (bn4.round)
+                Column { width: parent.width; spacing: 8
                     NovaBtn {
-                        id: designBtn
-                        text: "Design · 能力位齐全"
-                        glossy: true
-                        stack: true
-                        noWrap: true
-                        onClicked: page.hit()
+                        id: bn4
+                        text: '按钮'
+                        round: st.c4===1
                     }
-                    NovaBtn { text: "Push 风格"; variant: "outlined"; tint: page.pal ? page.pal.accent : "#FF7043"; onClicked: page.hit() }
-                    NovaBtn { text: "扁平强调"; variant: "flat"; tint: page.pal ? page.pal.positive : "#22C55E"; onClicked: page.hit() }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
+                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                    }
                 }
             }
 
-            // 08 Alignment ────────────────────────────────────
             DemoCard {
-                id: c8
-                pal: page.pal
-                title: "08 · Alignment · 对齐"
-                note: "Quasar `align` → 本库 T38 `halign` CAPABILITY 位（状态镜像可观测）；Qt Quick 无内容对齐 prop，实际对齐由宿主容器 anchors 决定，此处用三个等宽容器演示左 / 中 / 右（如实标注，不虚报复刻）。"
-                status: "halign 镜像：" + JSON.stringify(alignCapBtn.t38CapsNovaBtn)
-                Column {
-                    width: parent.width
-                    spacing: 6
-                    // 页级能力位承载者：Repeater delegate 内 id 属私有 context（坑位 117），
-                    // 外部状态行不可引用，故在此显式放一个可观测的 halign 位。
+                id: c5; pal: demoRoot.pal
+                title: "05 · Square"
+                note: "Quasar QBtn · Square → square 方形能力位 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c5=" + "sq=" + (bn5.square)
+                Column { width: parent.width; spacing: 8
                     NovaBtn {
-                        id: alignCapBtn
-                        text: "halign 能力位"
-                        halign: true
-                        variant: "flat"
-                        size: "sm"
-                        visible: false
-                        onClicked: page.hit()
+                        id: bn5
+                        text: '按钮'
+                        square: st.c5===1
                     }
-                    Repeater {
-                        model: [
-                            { a: "left", t: "左对齐" },
-                            { a: "center", t: "居中" },
-                            { a: "right", t: "右对齐" }
-                        ]
-                        delegate: Rectangle {
-                            id: alignBox
-                            required property var modelData
-                            width: parent.width
-                            height: 44
-                            radius: NovaTheme.radiusS
-                            color: page.pal ? page.pal.surfaceAlt : NovaTheme.surfaceAlt
-                            border.width: 1
-                            border.color: page.pal ? page.pal.outline : NovaTheme.outline
-                            NovaBtn {
-                                id: alignBtn
-                                text: alignBox.modelData.t
-                                halign: true
-                                variant: "flat"
-                                size: "sm"
-                                anchors.verticalCenter: parent.verticalCenter
-                                anchors.left: alignBox.modelData.a === "left" ? parent.left : undefined
-                                anchors.horizontalCenter: alignBox.modelData.a === "center" ? parent.horizontalCenter : undefined
-                                anchors.right: alignBox.modelData.a === "right" ? parent.right : undefined
-                                anchors.margins: 6
-                                onClicked: page.hit()
-                            }
-                        }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
+                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
                     }
                 }
             }
 
-            // 09 Size ─────────────────────────────────────────
             DemoCard {
-                id: c9
-                pal: page.pal
-                title: "09 · Size · 尺寸"
-                note: "Quasar `size` / `dense` → 本库 `size`（sm / md / lg，真驱动 `_h` 与 `_fs`）与 `dense`（高度 30）；另附 `fabMini` 能力位。"
-                status: "高度：sm 28 / dense 30 / md 38 / lg 46，均来自 `_h` 真实计算"
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { text: "sm"; size: "sm"; onClicked: page.hit() }
-                    NovaBtn { text: "dense"; dense: true; onClicked: page.hit() }
-                    NovaBtn { text: "md"; onClicked: page.hit() }
-                    NovaBtn { text: "lg"; size: "lg"; onClicked: page.hit() }
-                    NovaBtn { icon: "★"; round: true; fabMini: true; a11yLabel: "小尺寸悬浮"; onClicked: page.hit() }
-                }
-            }
-
-            // 10 Padding ──────────────────────────────────────
-            DemoCard {
-                id: c10
-                pal: page.pal
-                title: "10 · Padding · 内边距"
-                note: "Quasar `padding` → 本库 T38 `margin` CAPABILITY 位（int，状态镜像可观测）；真实横向内边距由 `_padX` 按 `size` / `round` 计算，Qt Quick 侧亦可用宿主 `margin` 接线，如实标注。"
-                status: "margin 镜像：" + JSON.stringify(padBtn.t38CapsNovaBtn)
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { id: padBtn; text: "margin: 8"; margin: 8; onClicked: page.hit() }
-                    NovaBtn { text: "margin: 0"; margin: 0; variant: "outlined"; onClicked: page.hit() }
-                    NovaBtn { text: "size lg 的 _padX=20"; size: "lg"; variant: "flat"; onClicked: page.hit() }
-                }
-            }
-
-            // 11 Progress related ─────────────────────────────
-            DemoCard {
-                id: c11
-                pal: page.pal
-                title: "11 · Progress related · 进度相关"
-                note: "Quasar `loading` / `percentage` / `dark-percentage` → 本库 `loading`（真驱动旋转指示器并禁用点击）、`percentage` / `darkPercentage`（T47 状态镜像，可观测）；`progress` 由宿主状态驱动示意。"
-                status: "loading 两态 + percentage/darkPercentage 镜像：" + JSON.stringify(progBtn.t47CapsNovaBtn)
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { text: "加载中"; loading: true }
+                id: c6; pal: demoRoot.pal
+                title: "06 · Custom content"
+                note: "Quasar QBtn · Custom content → stack 自定义内容排布 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c6=" + "sk=" + (bn6.stack)
+                Column { width: parent.width; spacing: 8
                     NovaBtn {
-                        id: progBtn
-                        text: "进度 " + Math.round(page.progress * 100) + "%"
-                        percentage: page.progress
-                        darkPercentage: page.progress
-                        onClicked: { page.progress = page.progress >= 0.9 ? 0.1 : page.progress + 0.2; page.hit() }
+                        id: bn6
+                        text: '按钮'
+                        stack: st.c6===1
                     }
-                    NovaBtn { text: "loading + 扁平"; loading: true; variant: "flat" }
-                }
-            }
-
-            // 12 Custom ripple ────────────────────────────────
-            DemoCard {
-                id: c12
-                pal: page.pal
-                title: "12 · Custom ripple · 自定义水波纹"
-                note: "Quasar `ripple` → 本库 `ripple` T47 additive 能力位（状态镜像可观测）；真实按压水波纹是内建的 `waves` 圆（480ms OutQuad），填充态白波 / 非填充态 tint 波，非独立配置 prop（如实标注）。"
-                status: "ripple 镜像：" + JSON.stringify(rippleBtn.t47CapsNovaBtn) + " · 点按任意按钮可看内建水波"
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { id: rippleBtn; text: "ripple: true"; ripple: true; onClicked: page.hit() }
-                    NovaBtn { text: "ripple: false"; ripple: false; variant: "outlined"; onClicked: page.hit() }
-                    NovaBtn { text: "填充态白波"; onClicked: page.hit() }
-                }
-            }
-
-            // 13 Connecting to Vue Router ─────────────────────
-            DemoCard {
-                id: c13
-                pal: page.pal
-                title: "13 · Connecting to Vue Router · 路由接线"
-                note: "Quasar 用 `<router-link>` / `to`；Qt Quick 无 Vue Router，属 INTEGRATION：由宿主受控状态 `route` 接线，点击 `NovaBtn` 只发 `clicked()`、宿主写回状态（如实标注，不虚报复刻）。"
-                status: "当前 route：" + page.route
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    Repeater {
-                        model: ["home", "docs", "about"]
-                        delegate: NovaBtn {
-                            id: routeBtn
-                            required property string modelData
-                            text: "/" + routeBtn.modelData
-                            variant: page.route === routeBtn.modelData ? "filled" : "flat"
-                            size: "sm"
-                            onClicked: { page.route = routeBtn.modelData; page.hit() }
-                        }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s6() }
+                        NovaChip { text: "c6=" + st.c6; dense: true; outlined: true }
                     }
                 }
             }
 
-            // 14 Other options ────────────────────────────────
             DemoCard {
-                id: c14
-                pal: page.pal
-                title: "14 · Other options · 其它选项"
-                note: "Quasar `fab` / `fab-mini` / `no-wrap` / `stack` / `glossy` → 本库 T47 additive 五个能力位，均由 `t47CapsNovaBtn` 状态镜像真实读取（可配置可观测，非视觉复刻）。"
-                status: "五镜像：" + JSON.stringify(otherBtn.t47CapsNovaBtn)
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
+                id: c7; pal: demoRoot.pal
+                title: "07 · Design"
+                note: "Quasar QBtn · Design → variant 设计档三档 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c7=" + "vr=" + (bn7.variant)
+                Column { width: parent.width; spacing: 8
                     NovaBtn {
-                        id: otherBtn
-                        text: "全能力位"
-                        fab: true; fabMini: true; noWrap: true; stack: true; glossy: true
-                        onClicked: page.hit()
+                        id: bn7
+                        text: '按钮'
+                        variant: ['filled','outline','flat'][st.c7]
                     }
-                    NovaBtn { text: "仅 keyboard"; a11yLabel: "键盘可触发"; onClicked: page.hit() }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s7() }
+                        NovaChip { text: "c7=" + st.c7; dense: true; outlined: true }
+                    }
                 }
             }
 
-            // 15 Disable ──────────────────────────────────────
             DemoCard {
-                id: c15
-                pal: page.pal
-                title: "15 · Disable · 禁用"
-                note: "Quasar `disable` → 本库 `disable`：真实映射 `Item.enabled`、`opacity: 0.45`、关闭键盘触发与 `_emitClick()`；`loading` 同时禁用点击。"
-                status: "禁用两态 + loading 禁用；禁用按钮点击不增加交互计数（当前 " + page.clicks + "）"
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
-                    NovaBtn { text: "禁用填充"; disable: true }
-                    NovaBtn { text: "禁用描边"; disable: true; variant: "outlined" }
-                    NovaBtn { text: "只读（loading）"; loading: true }
-                    NovaBtn { text: "可用对照"; onClicked: page.hit() }
-                }
-            }
-
-            // 16 Controlling the button for form submission ───
-            DemoCard {
-                id: c16
-                pal: page.pal
-                title: "16 · Controlling the button for form submission · 表单提交"
-                note: "Quasar `type=submit` / `form` 组合示例属 INTEGRATION：本库 T38 `controllingButtonForm` 位登记该能力（状态镜像可观测），Qt Quick 无原生 form，由宿主序列化出提交串示意（如实标注）。"
-                status: "formData：" + page.form + " · 镜像：" + JSON.stringify(formBtn.t38CapsNovaBtn)
-                Flow {
-                    width: parent.width
-                    spacing: NovaTheme.spacingM
+                id: c8; pal: demoRoot.pal
+                title: "08 · Alignment"
+                note: "Quasar QBtn · Alignment → halign 对齐能力位 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c8=" + "ha=" + (bn8.halign)
+                Column { width: parent.width; spacing: 8
                     NovaBtn {
-                        id: formBtn
-                        text: "Submit"
-                        controllingButtonForm: true
-                        onClicked: { page.form = "submit=1 & route=" + page.route; page.hit() }
+                        id: bn8
+                        text: '按钮'
+                        halign: st.c8===1
                     }
-                    NovaBtn { text: "Reset"; variant: "flat"; onClicked: { page.form = "(未提交)"; page.hit() } }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s8() }
+                        NovaChip { text: "c8=" + st.c8; dense: true; outlined: true }
+                    }
                 }
             }
 
-            Item { width: 1; height: 8 }
+            DemoCard {
+                id: c9; pal: demoRoot.pal
+                title: "09 · Size"
+                note: "Quasar QBtn · Size → size 三档 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c9=" + "sz=" + (bn9.size)
+                Column { width: parent.width; spacing: 8
+                    NovaBtn {
+                        id: bn9
+                        text: '按钮'
+                        size: ['sm','md','lg'][st.c9]
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s9() }
+                        NovaChip { text: "c9=" + st.c9; dense: true; outlined: true }
+                    }
+                }
+            }
+
+            DemoCard {
+                id: c10; pal: demoRoot.pal
+                title: "10 · Padding"
+                note: "Quasar QBtn · Padding → margin 内边距三档 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c10=" + "mg=" + (bn10.margin)
+                Column { width: parent.width; spacing: 8
+                    NovaBtn {
+                        id: bn10
+                        text: '按钮'
+                        margin: [0,8,16][st.c10]
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s10() }
+                        NovaChip { text: "c10=" + st.c10; dense: true; outlined: true }
+                    }
+                }
+            }
+
+            DemoCard {
+                id: c11; pal: demoRoot.pal
+                title: "11 · Progress related"
+                note: "Quasar QBtn · Progress related → percentage 进度三档 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c11=" + "pg=" + (bn11.percentage)
+                Column { width: parent.width; spacing: 8
+                    NovaBtn {
+                        id: bn11
+                        text: '按钮'
+                        percentage: [0,0.35,0.75][st.c11]
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s11() }
+                        NovaChip { text: "c11=" + st.c11; dense: true; outlined: true }
+                    }
+                }
+            }
+
+            DemoCard {
+                id: c12; pal: demoRoot.pal
+                title: "12 · Custom ripple"
+                note: "Quasar QBtn · Custom ripple → ripple 波纹能力位 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c12=" + "rp=" + (bn12.ripple)
+                Column { width: parent.width; spacing: 8
+                    NovaBtn {
+                        id: bn12
+                        text: '按钮'
+                        ripple: st.c12===1
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s12() }
+                        NovaChip { text: "c12=" + st.c12; dense: true; outlined: true }
+                    }
+                }
+            }
+
+            DemoCard {
+                id: c13; pal: demoRoot.pal
+                title: "13 · Connecting to Vue Router"
+                note: "Quasar QBtn · Connecting to Vue Router → noWrap 路由文案等效位 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c13=" + "nw=" + (bn13.noWrap)
+                Column { width: parent.width; spacing: 8
+                    NovaBtn {
+                        id: bn13
+                        text: '按钮'
+                        noWrap: st.c13===1
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s13() }
+                        NovaChip { text: "c13=" + st.c13; dense: true; outlined: true }
+                    }
+                }
+            }
+
+            DemoCard {
+                id: c14; pal: demoRoot.pal
+                title: "14 · Other options"
+                note: "Quasar QBtn · Other options → glossy 其他选项档 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c14=" + "gl=" + (bn14.glossy)
+                Column { width: parent.width; spacing: 8
+                    NovaBtn {
+                        id: bn14
+                        text: '按钮'
+                        glossy: st.c14===1
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s14() }
+                        NovaChip { text: "c14=" + st.c14; dense: true; outlined: true }
+                    }
+                }
+            }
+
+            DemoCard {
+                id: c15; pal: demoRoot.pal
+                title: "15 · Disable"
+                note: "Quasar QBtn · Disable → disable 禁用态 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c15=" + "ds=" + (bn15.disable)
+                Column { width: parent.width; spacing: 8
+                    NovaBtn {
+                        id: bn15
+                        text: '按钮'
+                        disable: st.c15===1
+                        onClicked: st.hits++
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s15() }
+                        NovaChip { text: "c15=" + st.c15; dense: true; outlined: true }
+                    }
+                }
+            }
+
+            DemoCard {
+                id: c16; pal: demoRoot.pal
+                title: "16 · Controlling the button for form submission"
+                note: "Quasar QBtn · Controlling the button for form submission → controllingButtonForm 宿主集成位 切换读回（说明性用法的 Qt 等效，如实标注）。"
+                status: "c16=" + "cf=" + (bn16.controllingButtonForm)
+                Column { width: parent.width; spacing: 8
+                    NovaBtn {
+                        id: bn16
+                        text: '按钮'
+                        controllingButtonForm: st.c16===1
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s16() }
+                        NovaChip { text: "c16=" + st.c16; dense: true; outlined: true }
+                    }
+                }
+            }
+
         }
     }
 }

@@ -136,42 +136,47 @@ QtObject {
     // ── provider 注册表（图标资源的渲染来源）──────────────────
     // spec: { kind: "svg" | "ligature", url: "模板含 %1" 或 function(name), colorize: bool,
     //         family: 字体族（ligature）, src: 字体文件 url（ligature）, ligature: bool }
+    // 资源根统一走 Iconify REST：原 jsdelivr 分发在本机 curl/Qt 网络栈均握手失败（000），
+    //   Iconify api.iconify.design/<集合>/<name>.svg 实测 200 且支持 ?color= 自带色。
+    //   color 由 NovaIcon 按当前 color 自动注入 URL（在线 SVG 经 MultiEffect 着色在本宿主失效，
+    //   故带色 URL 直接以原色呈现，不重复注入）；各集合的命名差异在函数式 url 内归一。
     property var _providers: ({
         // MDI 系列（实心）
         "mdi": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/%1.svg"
+            url: "https://api.iconify.design/mdi/%1.svg"
         },
         // Material Icons / Symbols（同一套命名，按字形风格分 provider）
+        //   Iconify 集合名为 material-symbols：实心无后缀，其余 outline/rounded/sharp 后缀。
         "material": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@material-design-icons/svg/filled/%1.svg"
+            url: "https://api.iconify.design/material-symbols/%1.svg"
         },
         "material-outlined": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@material-design-icons/svg/outlined/%1.svg"
+            url: "https://api.iconify.design/material-symbols/%1-outline.svg"
         },
         "material-round": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@material-design-icons/svg/round/%1.svg"
+            url: "https://api.iconify.design/material-symbols/%1-rounded.svg"
         },
         "material-sharp": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@material-design-icons/svg/sharp/%1.svg"
+            url: "https://api.iconify.design/material-symbols/%1-sharp.svg"
         },
         "material-symbols-rounded": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@material-symbols/svg-400/rounded/%1.svg"
+            url: "https://api.iconify.design/material-symbols/%1.svg"
         },
         "material-symbols-outlined": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@material-symbols/svg-400/outlined/%1.svg"
+            url: "https://api.iconify.design/material-symbols/%1-outline.svg"
         },
         "material-symbols-sharp": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@material-symbols/svg-400/sharp/%1.svg"
+            url: "https://api.iconify.design/material-symbols/%1-sharp.svg"
         },
-        // Ionicons：Quasar 内置图标集为 v4 类名（ion-md-*/ion-ios-*），SVG 通道取 v7 分发，
+        // Ionicons：Quasar 内置图标集为 v4 类名（ion-md-*/ion-ios-*），SVG 通道取 Iconify ion 集合，
         // 名称按 v4→v7 语义映射：md-X → X（filled）、ios-X → X-outline
         "ionicons": {
             kind: "svg", colorize: true,
@@ -183,10 +188,10 @@ QtObject {
                     n = n.slice(3)
                 else if (n.indexOf("ios-") === 0)
                     n = n.slice(4) + "-outline"
-                return "https://cdn.jsdelivr.net/npm/ionicons@7/dist/svg/" + n + ".svg"
+                return "https://api.iconify.design/ion/" + n + ".svg"
             }
         },
-        // Eva Icons（outline 目录 + svg 子目录，实测路径；分发文件名为 <name>-outline.svg）
+        // Eva Icons（Iconify eva 集合，分发文件名为 <name>-outline.svg）
         "eva": {
             kind: "svg", colorize: true,
             url: function (name) {
@@ -195,38 +200,36 @@ QtObject {
                     n = n.slice(4)
                 if (n.slice(-8) !== "-outline")
                     n = n + "-outline"
-                return "https://cdn.jsdelivr.net/npm/eva-icons@1.1.3/outline/svg/" + n + ".svg"
+                return "https://api.iconify.design/eva/" + n + ".svg"
             }
         },
         // Font Awesome 6 Free 三风格（v6 起大量图标改名：home→house 等，内置别名表见 _faAlias）
         "fontawesome-solid": {
             kind: "svg", colorize: true,
             url: function (name) {
-                return "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/svgs/solid/"
-                        + root._faResolve(name) + ".svg"
+                return "https://api.iconify.design/fa6-solid/" + root._faResolve(name) + ".svg"
             }
         },
         "fontawesome-regular": {
             kind: "svg", colorize: true,
             url: function (name) {
-                return "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/svgs/regular/"
-                        + root._faResolve(name) + ".svg"
+                return "https://api.iconify.design/fa6-regular/" + root._faResolve(name) + ".svg"
             }
         },
         "fontawesome-brands": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/svgs/brands/%1.svg"
+            url: "https://api.iconify.design/fa6-brands/%1.svg"
         },
         // Bootstrap Icons
         "bootstrap": {
             kind: "svg", colorize: true,
-            url: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/%1.svg"
+            url: "https://api.iconify.design/bi/%1.svg"
         },
-        // Line Awesome（实际分发为 <name>-solid.svg）
+        // Line Awesome（Iconify la 集合无 -solid 后缀）
         "line-awesome": {
             kind: "svg", colorize: true,
             url: function (name) {
-                return "https://cdn.jsdelivr.net/npm/line-awesome@1/svg/" + name + "-solid.svg"
+                return "https://api.iconify.design/la/" + name + ".svg"
             }
         }
     })

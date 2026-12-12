@@ -70,8 +70,22 @@ Item {
         return s
     }
 
-    readonly property string _remote: providerId !== ""
-                                       ? NovaIconSet.providerUrl(providerId, iconName) : ""
+    // 在线 SVG 自带色：本机 MultiEffect 对在线 SVG 着色失效（全黑），故把当前 color 注入 URL；
+    //   provider 已带 color=（如 icon_demo 页级覆盖）不重复注入。color 在绑定块内显式读取，
+    //   以便 color 变化时 URL 重算（QML 绑定不追踪函数内部读取）。
+    readonly property string _remote: {
+        var base = providerId !== "" ? NovaIconSet.providerUrl(providerId, iconName) : ""
+        var c = root.color
+        var s = base.toString()
+        if (s.indexOf("http") !== 0 || s.indexOf("color=") >= 0)
+            return s
+        return s + (s.indexOf("?") >= 0 ? "&" : "?") + "color=" + encodeURIComponent(c)
+    }
+    // 自带色的在线 SVG：保留 SVG 原色（= 注入的 color），不再叠加 MultiEffect；
+    //   本地图标包（file://）无 color= 参数，仍走 monochrome 单色化着色。
+    readonly property bool _coloredOnline: kind === "svg"
+                                           && _url.toString().indexOf("http") === 0
+                                           && _url.toString().indexOf("color=") >= 0
 
     readonly property string _local: {
         if (NovaTheme.iconLocalRoot.toString() === "" || kind !== "svg")
@@ -112,7 +126,7 @@ Item {
         anchors.fill: parent
         visible: img.visible
         source: img
-        colorization: root.monochrome ? 1.0 : 0.0
+        colorization: (root.monochrome && !root._coloredOnline) ? 1.0 : 0.0
         colorizationColor: root.color
     }
 

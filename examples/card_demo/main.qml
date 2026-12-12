@@ -7,7 +7,8 @@
 //   HorizontalMoreInvolved/Table/Tabs/VariousContent/Expandable，逐字留档 output/_qcard_src/）。
 //   section 标题逐字对齐 upstream/cache/usage-2.35.5/QCard.json（6 节 / 12 例）。
 // 如实标注：QML 无 v-show 指令，Expandable 用 NovaSlideTransition.show 显式绑定；
-//   媒体 CDN 图离线不加载，用占位色块 + 组件契约等效呈现，不虚报 1:1。
+//   媒体 img 档按伙伴要求用在线 URL（cdn.quasar.dev/img/mountains.jpg）真实网络加载；
+//   parallax/video 档离线无对应素材，用占位色块 + 组件契约等效呈现，不虚报 1:1。
 // F-14 规避（写演示中发现，见 docs/USAGE_DEMO_FINDINGS.md 第七节）：NovaSlideTransition
 //   是无 implicitHeight 的薄壳，直接放进 NovaCard 的 body Column 不传导高度（展开内容溢出）。
 //   06 节展开区外包一层显式 implicitHeight 容器承担高度传导，卡片随展开真正长高。
@@ -23,7 +24,12 @@ Item {
     readonly property string componentName: "NovaCard"
     readonly property var sections: ["Basic", "With actions", "Media content", "Horizontal", "Various content", "Expandable"]
     property var cards: []
-    Component.onCompleted: page.cards = [c1, c2, c3, c4, c5, c6]
+    Component.onCompleted: {
+        page.cards = [c1, c2, c3, c4, c5, c6]
+        // 本地图标包（docs/assets/icons/）：组件内默认 mdi:chevron-* 等走本地 SVG 真实渲染，
+        // 缺失图标自动回落 CDN，不影响其他页。
+        NovaTheme.iconLocalRoot = Qt.resolvedUrl("../../docs/assets/icons")
+    }
 
     // ── 交互状态模型（受控：组件只发信号 / 宿主写回共享状态，坑位 22）──
     QtObject {
@@ -189,15 +195,30 @@ Item {
                 id: c3
                 pal: page.pal
                 title: "03 · Media content"
-                note: "逐字对标 Media / Parallax / Video.vue：媒体区 + 覆盖标题（absolute-bottom/top）+ 视差 + 视频。本机离线不加载 CDN，媒体区用占位色块呈现，不虚报 1:1；按钮切标题位置与媒体类型，均有可见反馈。"
+                note: "逐字对标 Media / Parallax / Video.vue：媒体区 + 覆盖标题（absolute-bottom/top）+ 视差 + 视频。img 档用 Quasar Media.vue 官方配图在线 URL（cdn.quasar.dev/img/mountains.jpg，真实 Image 走 Qt 网络栈加载，非本地副本），等效 <q-card-section><img src>；parallax/video 离线无对应素材，保留色块 + 契约等效，如实标注不虚报 1:1。按钮切标题位置与媒体类型，均有可见反馈。"
                 status: "标题位置=" + st.s3Pos + " · 媒体=" + ["img", "parallax", "video"][st.s3Media]
                 NovaCard {
                     width: parent.width
-                    Rectangle {
+                    Item {
                         width: parent.width
                         height: 100
-                        radius: NovaTheme.radiusS
-                        color: st.s3Media === 2 ? "#37474F" : (page.pal ? page.pal.secondary : NovaTheme.secondary)
+                        clip: true
+                        // img 档（st.s3Media===0）：在线 URL（cdn.quasar.dev/img/mountains.jpg，Media.vue 官方配图）
+                        // 经真实 Image 走 Qt 网络栈加载，等效 <q-card-section><img src>；非本地副本。
+                        // parallax/video 档：离线无对应素材，用色块 + 契约等效，如实标注不虚报 1:1。
+                        Image {
+                            anchors.fill: parent
+                            visible: st.s3Media === 0
+                            source: "https://cdn.quasar.dev/img/mountains.jpg"
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                        }
+                        Rectangle {
+                            anchors.fill: parent
+                            visible: st.s3Media !== 0
+                            radius: NovaTheme.radiusS
+                            color: st.s3Media === 2 ? "#37474F" : (page.pal ? page.pal.secondary : NovaTheme.secondary)
+                        }
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
                             y: st.s3Pos === "bottom" ? parent.height - 32 : 8

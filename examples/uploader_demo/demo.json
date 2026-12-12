@@ -21,6 +21,16 @@
     "Julia/Genie",
     "Perl/Mojolicious"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 14,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..14 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；受控信号宿主写回，属性位真实切换读回。"
+  },
+  "handcrafted": true,
+  "note": "T117 手写逐节真交互标杆（非生成物）；事实源 output/_quploader_src/ 12 份 .vue 逐字留档，QUploader.json 14 节/12 例。版本化/说明性用法（hover v2.26+/v2.30+/v2.25+、semantics、后端服务端示例）以属性位等效，如实标注不虚报 1:1。"
 }

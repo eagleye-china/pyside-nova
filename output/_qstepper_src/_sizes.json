@@ -1,0 +1,119 @@
+{
+  "AlternativeLabels.vue": {
+    "size": 1803,
+    "sha": "c01b0a5dc057fb2b0b4e1c59036b893bed3c41cb",
+    "localBytes": 1803,
+    "match": true,
+    "localSha": "c01b0a5dc057fb2b0b4e1c59036b893bed3c41cb",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "Coloring.vue": {
+    "size": 1856,
+    "sha": "ab0f09a0c6937dd98135105d2cfe62b6ce7513da",
+    "localBytes": 1856,
+    "match": true,
+    "localSha": "ab0f09a0c6937dd98135105d2cfe62b6ce7513da",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "Contracted.vue": {
+    "size": 1795,
+    "sha": "8b52c96c3b0ee23278df17db8dc43301ea5e4b0e",
+    "localBytes": 1795,
+    "match": true,
+    "localSha": "8b52c96c3b0ee23278df17db8dc43301ea5e4b0e",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "Dark.vue": {
+    "size": 1861,
+    "sha": "8d740c799194d5ef82f061f53b5537074b4c2773",
+    "localBytes": 1861,
+    "match": true,
+    "localSha": "8d740c799194d5ef82f061f53b5537074b4c2773",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "HeaderClass.vue": {
+    "size": 1953,
+    "sha": "22094f7aee949b9297480dd612e76ecbd0eced6e",
+    "localBytes": 1953,
+    "match": true,
+    "localSha": "22094f7aee949b9297480dd612e76ecbd0eced6e",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "LinearNavigation.vue": {
+    "size": 2495,
+    "sha": "398b93ceff9eaac3efb524ee230e0bdd0185524b",
+    "localBytes": 2495,
+    "match": true,
+    "localSha": "398b93ceff9eaac3efb524ee230e0bdd0185524b",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "MessageSlot.vue": {
+    "size": 2719,
+    "sha": "d1dde8c13f2ec51ffaf820138e7195dd5e9d24a2",
+    "localBytes": 2719,
+    "match": true,
+    "localSha": "d1dde8c13f2ec51ffaf820138e7195dd5e9d24a2",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "NonLinearNavigation.vue": {
+    "size": 2556,
+    "sha": "74d775bb35c0f5dd0dc6537d86d126cc476026cc",
+    "localBytes": 2556,
+    "match": true,
+    "localSha": "74d775bb35c0f5dd0dc6537d86d126cc476026cc",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "Prefix.vue": {
+    "size": 1655,
+    "sha": "8905508acd0d9f8e7e7fed12fb4252e9bdaabd3d",
+    "localBytes": 1655,
+    "match": true,
+    "localSha": "8905508acd0d9f8e7e7fed12fb4252e9bdaabd3d",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "Responsive.vue": {
+    "size": 1625,
+    "sha": "c3efaee28c443e1f99241ca1b3ff72db60e0a14b",
+    "localBytes": 1625,
+    "match": true,
+    "localSha": "c3efaee28c443e1f99241ca1b3ff72db60e0a14b",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "StepError.vue": {
+    "size": 1821,
+    "sha": "39cd2bca31fe25f91a348358a371a829fddd308c",
+    "localBytes": 1821,
+    "match": true,
+    "localSha": "39cd2bca31fe25f91a348358a371a829fddd308c",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "TypeHorizontal.vue": {
+    "size": 1893,
+    "sha": "7e7f4bd48ac8b02ed7f2d9c67c3562aa0c33ec61",
+    "localBytes": 1893,
+    "match": true,
+    "localSha": "7e7f4bd48ac8b02ed7f2d9c67c3562aa0c33ec61",
+    "sizeMatch": true,
+    "shaMatch": true
+  },
+  "TypeVertical.vue": {
+    "size": 2062,
+    "sha": "b54b487ba3b1c11d3b03eb1f068eb388ef77cbef",
+    "localBytes": 2062,
+    "match": true,
+    "localSha": "b54b487ba3b1c11d3b03eb1f068eb388ef77cbef",
+    "sizeMatch": true,
+    "shaMatch": true
+  }
+}

@@ -1,0 +1,180 @@
+Usage Gallery 覆盖门禁 · 发现 161 个 demo / 1092 节 Quasar Usage
+
+== ① 事实源零漂移（静态） ==
+  PASS · sections 逐字对齐 Usage 缓存 / DemoCard 数相等 / component 在冻结面内 / entry 齐备
+
+== ② 真机实例化（逐 demo 独立子进程 · 坑位 49 隔离） ==
+  [01/161] PASS  a11y_demo                   4 节 · page   
+  [02/161] PASS  ajax_bar_demo               2 节 · page   
+  [03/161] PASS  app_demo                    4 节 · page   
+  [04/161] PASS  audio_demo                  6 节 · page   
+  [05/161] PASS  avatar_demo                 1 节 · page   
+  [06/161] PASS  badge_demo                  1 节 · page   
+  [07/161] PASS  banner_demo                 1 节 · page   
+  [08/161] PASS  bar_demo                    3 节 · page   
+  [09/161] PASS  blank_page_demo             3 节 · page   
+  [10/161] PASS  bottom_sheet_demo           5 节 · page   
+  [11/161] PASS  breadcrumbs_demo            3 节 · page   
+  [12/161] PASS  breadcrumbs_el_demo         3 节 · page   
+  [13/161] PASS  btn_demo                   16 节 · page   
+  [14/161] PASS  btn_dropdown_demo           5 节 · page   
+  [15/161] PASS  btn_group_demo              1 节 · page   
+  [16/161] PASS  btn_toggle_demo             4 节 · page   
+  [17/161] PASS  calendar_demo               6 节 · page   
+  [18/161] PASS  card_actions_demo           6 节 · page   
+  [19/161] PASS  card_demo                   6 节 · page   
+  [20/161] PASS  card_grid_demo              3 节 · page   
+  [21/161] PASS  card_section_demo           6 节 · page   
+  [22/161] PASS  carousel_control_demo      13 节 · page   
+  [23/161] PASS  carousel_demo              13 节 · page   
+  [24/161] PASS  carousel_slide_demo        13 节 · page   
+  [25/161] PASS  chat_message_demo           4 节 · page   
+  [26/161] PASS  checkbox_demo              15 节 · page   
+  [27/161] PASS  chip_demo                   1 节 · page   
+  [28/161] PASS  circular_progress_demo      1 节 · page   
+  [29/161] PASS  close_popup_demo            6 节 · page   
+  [30/161] PASS  col_demo                    3 节 · page   
+  [31/161] PASS  color_picker_demo          11 节 · page   
+  [32/161] PASS  compare_demo                5 节 · page   
+  [33/161] PASS  context_menu_demo           6 节 · page   
+  [34/161] PASS  date_demo                  17 节 · page   
+  [35/161] PASS  date_time_demo              6 节 · page   
+  [36/161] PASS  dialog_demo                 5 节 · page   
+  [37/161] PASS  dialog_handle_demo          5 节 · page   
+  [38/161] PASS  dialog_shell_demo           8 节 · page   
+  [39/161] PASS  drawer_demo                 6 节 · page   
+  [40/161] PASS  drawer_panel_demo           5 节 · page   
+  [41/161] PASS  dual_side_demo              5 节 · page   
+  [42/161] PASS  editor_demo                12 节 · page   
+  [43/161] PASS  expansion_item_demo         5 节 · page   
+  [44/161] PASS  fab_action_demo            12 节 · page   
+  [45/161] PASS  fab_demo                   12 节 · page   
+  [46/161] PASS  field_demo                 18 节 · page   
+  [47/161] PASS  file_demo                  11 节 · page   
+  [48/161] PASS  flashcard_demo              6 节 · page   
+  [49/161] PASS  focus_ring_demo             3 节 · page   
+  [50/161] PASS  footer_demo                 4 节 · page   
+  [51/161] PASS  form_demo                   1 节 · page   
+  [52/161] PASS  grid_demo                   4 节 · page   
+  [53/161] PASS  header_demo                 4 节 · page   
+  [54/161] PASS  i18n_demo                   4 节 · page   
+  [55/161] PASS  icon_demo                  10 节 · page   
+  [56/161] PASS  icon_picker_demo            6 节 · page   
+  [57/161] PASS  icon_set_demo               5 节 · page   
+  [58/161] PASS  img_demo                    8 节 · page   
+  [59/161] PASS  infinite_scroll_demo        2 节 · page   
+  [60/161] PASS  inner_loading_demo          2 节 · page   
+  [61/161] PASS  input_demo                 26 节 · page   
+  [62/161] PASS  intersection_demo           6 节 · page   
+  [63/161] PASS  intersection_pool_demo      4 节 · page   
+  [64/161] PASS  item_demo                   6 节 · page   
+  [65/161] PASS  item_label_demo             6 节 · page   
+  [66/161] PASS  item_section_demo           6 节 · page   
+  [67/161] PASS  knob_demo                   8 节 · page   
+  [68/161] PASS  layout_demo                 2 节 · page   
+  [69/161] PASS  linear_progress_demo        6 节 · page   
+  [70/161] PASS  list_demo                   6 节 · page   
+  [71/161] PASS  live_region_demo            4 节 · page   
+  [72/161] PASS  loading_bar_demo            5 节 · page   
+  [73/161] PASS  loading_demo                5 节 · page   
+  [74/161] PASS  loading_handle_demo         4 节 · page   
+  [75/161] PASS  markdown_demo               5 节 · page   
+  [76/161] PASS  markup_table_demo           1 节 · page   
+  [77/161] PASS  media_player_demo           6 节 · page   
+  [78/161] PASS  menu_demo                  12 节 · page   
+  [79/161] PASS  modal_demo                  8 节 · page   
+  [80/161] PASS  morph_demo                  5 节 · page   
+  [81/161] PASS  morph_pool_demo             3 节 · page   
+  [82/161] PASS  motion_demo                 4 节 · page   
+  [83/161] PASS  no_ssr_demo                 7 节 · page   
+  [84/161] PASS  notify_action_demo          3 节 · page   
+  [85/161] PASS  notify_demo                 5 节 · page   
+  [86/161] PASS  notify_handle_demo          4 节 · page   
+  [87/161] PASS  option_group_demo          12 节 · page   
+  [88/161] PASS  overlay_host_demo           4 节 · page   
+  [89/161] PASS  page_container_demo         2 节 · page   
+  [90/161] PASS  page_demo                   2 节 · page   
+  [91/161] PASS  page_scroller_demo          3 节 · page   
+  [92/161] PASS  page_sticky_demo            2 节 · page   
+  [93/161] PASS  pagination_demo             7 节 · page   
+  [94/161] PASS  panel_demo                  6 节 · page   
+  [95/161] PASS  parallax_demo               5 节 · page   
+  [96/161] PASS  pdf_viewer_demo             6 节 · page   
+  [97/161] PASS  platform_demo               4 节 · page   
+  [98/161] PASS  popover_demo                6 节 · page   
+  [99/161] PASS  popup_edit_demo             7 节 · page   
+  [100/161] PASS  popup_proxy_demo            4 节 · page   
+  [101/161] PASS  pull_to_refresh_demo        5 节 · page   
+  [102/161] PASS  radio_demo                 11 节 · page   
+  [103/161] PASS  range_demo                 17 节 · page   
+  [104/161] PASS  rating_demo                10 节 · page   
+  [105/161] PASS  resize_observer_demo        1 节 · page   
+  [106/161] PASS  responsive_demo             4 节 · page   
+  [107/161] PASS  ripple_demo                 5 节 · page   
+  [108/161] PASS  route_tab_demo             16 节 · page   
+  [109/161] PASS  row_demo                    3 节 · page   
+  [110/161] PASS  screen_demo                 5 节 · page   
+  [111/161] PASS  scroll_area_demo            7 节 · page   
+  [112/161] PASS  scroll_fire_demo            6 节 · page   
+  [113/161] PASS  scroll_observer_demo        5 节 · page   
+  [114/161] PASS  scroller_demo               6 节 · page   
+  [115/161] PASS  section_demo                4 节 · page   
+  [116/161] PASS  select_demo                25 节 · page   
+  [117/161] PASS  separator_demo              1 节 · page   
+  [118/161] PASS  sidebar_demo                2 节 · page   
+  [119/161] PASS  skeleton_demo               5 节 · page   
+  [120/161] PASS  slide_item_demo             1 节 · page   
+  [121/161] PASS  slide_transition_demo       1 节 · page   
+  [122/161] PASS  slider_demo                15 节 · page   
+  [123/161] PASS  space_demo                  1 节 · page   
+  [124/161] PASS  spinner_demo                1 节 · page   
+  [125/161] PASS  splitter_demo              10 节 · page   
+  [126/161] PASS  step_demo                   8 节 · page   
+  [127/161] PASS  stepper_demo                8 节 · page   
+  [128/161] PASS  stepper_navigation_demo     8 节 · page   
+  [129/161] PASS  storage_demo                4 节 · page   
+  [130/161] PASS  tab_demo                   16 节 · page   
+  [131/161] PASS  tab_panel_demo              8 节 · page   
+  [132/161] PASS  tab_panels_demo             8 节 · page   
+  [133/161] PASS  tab_shell_demo             16 节 · page   
+  [134/161] PASS  table_demo                 26 节 · page   
+  [135/161] PASS  tabs_demo                  16 节 · page   
+  [136/161] PASS  td_demo                    26 节 · page   
+  [137/161] PASS  text_demo                   3 节 · page   
+  [138/161] PASS  th_demo                    26 节 · page   
+  [139/161] PASS  theme_demo                  4 节 · page   
+  [140/161] PASS  three_column_demo           4 节 · page   
+  [141/161] PASS  time_demo                  10 节 · page   
+  [142/161] PASS  timeline_demo               6 节 · page   
+  [143/161] PASS  timeline_entry_demo         6 节 · page   
+  [144/161] PASS  toggle_demo                14 节 · page   
+  [145/161] PASS  toolbar_demo                1 节 · page   
+  [146/161] PASS  toolbar_title_demo          1 节 · page   
+  [147/161] PASS  tooltip_demo                4 节 · page   
+  [148/161] PASS  top_navigation_demo         2 节 · page   
+  [149/161] PASS  touch_hold_demo             5 节 · page   
+  [150/161] PASS  touch_pan_demo              6 节 · page   
+  [151/161] PASS  touch_repeat_demo           6 节 · page   
+  [152/161] PASS  touch_swipe_demo            6 节 · page   
+  [153/161] PASS  tr_demo                    26 节 · page   
+  [154/161] PASS  transition_demo             5 节 · page   
+  [155/161] PASS  tree_demo                  15 节 · page   
+  [156/161] PASS  uploader_demo              14 节 · page   
+  [157/161] PASS  utils_demo                  4 节 · page   
+  [158/161] PASS  video_demo                  3 节 · page   
+  [159/161] PASS  virtual_scroll_demo         8 节 · page   
+  [160/161] PASS  visible_demo                3 节 · page   
+  [161/161] PASS  window_demo                 6 节 · page   
+
+== ③ 覆盖率报告（如实：实例化覆盖 != Usage 交互完现） ==
+  实例化覆盖（低层）    : 161 / 161 页可加载 （161 组件 / 1092 节有页面）
+  交互完现 demo         : 15 / 161 (9.3%)
+  交互完现声明节        : 161 节（真机取证通过 161 节）
+  交互完现节（真机取证）: 161 / 1092 (14.7%)
+  生成说明基线页        : 136 个 —— 仅列标题/API，须按 T98 标杆逐节补齐交互
+  手写深度页（未取证）  : 10 个 —— T96 逐节设计（含 toggle_demo / btn_demo），未按 T98 契约取证、不计入完现
+  覆盖冻结面组件        : 161 / 161 (100.0%)
+  Qt 资源噪声（如实）   : 75 条（离线图标集缺失，非 QML 错误）
+  真机失败页            : 0
+
+结论： PASS

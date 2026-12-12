@@ -23,6 +23,16 @@
     "Matching QRouteTab to current route",
     "Handling custom navigation"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 16,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..16 按钮与 exercise(idx) 走同一页函数；各节按钮调用该节受控写回/切档函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；NovaTabs 受控 updateModelValue(var name) 宿主写回 + currentIndex 派生；t49CapsNovaRouteTab / _arrowsVisible / _justify / _tabH 等真实读回"
+  },
+  "handcrafted": true,
+  "note": "T115 手写逐节真交互标杆（非生成物）；事实源 output/_qtabs_src/ 13 份 .vue 逐字留档，QTab.json 16 节/13 例（Accessibility v2.25+ / Matching QRouteTab to current route / Handling custom navigation 三节 examples=0 为说明性用法，如实标注不硬凑）。受控语义（坑位 22）：NovaTabs._goToTab() 只发 updateModelValue(var name) 不自写 modelValue，宿主在 onUpdateModelValue 写回；currentIndex 由 _indexOfValue(modelValue) 派生，_tabs 由 _collectTabs 从 isNovaTab 子项平铺（坑位 28 显式失效）。如实标注 Quasar 的 CSS 配色 class / 外部 QBadge 通知 / QMenu 下拉 / QToolbar 集成 / Vue 路由匹配 / 自定义导航事件，本库以 activeColor/activeBgColor/indicatorColor、alert/alertIcon、默认槽浮层、集成容器命中位、NovaRouteTab.activeRoute/exact、disable + 程序化写回等效，不虚报 1:1。"
 }

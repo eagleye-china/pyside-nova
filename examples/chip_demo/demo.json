@@ -7,5 +7,17 @@
   "mode": "page",
   "sections": [
     "Usage"
-  ]
+  ],
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 1,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1 按钮与各例内按钮均调用 ex1..ex9，与 exercise(1) 同路径",
+    "note": "上游只有 1 节，静态门禁要求 sections 逐字一致且 DemoCard 数 = 1；故在唯一卡片内做 9 官方例逐例真交互，snapshot(1)→exercise(1)→snapshot(1) 必变，状态行可见反馈前≠后"
+  },
+  "handcrafted": true,
+  "note": "T110 手写「唯一节内逐例真交互」标杆（非生成物）；事实源 output/_qchip_src/ 9 份逐字留档（9/9 字节 + git blob SHA-1 双校验吻合），QChip.json 1 节/9 例且文件名与 example id 精确对应。受控语义：clicked()/removed() 只发信号、selected 与 visible 由宿主写回（坑位 22）。如实标注无 size 枚举档/square/icon-right/glossy/label/q-tooltip，以显式 height 档、Rectangle.radius、左侧几何字形、width+clip 截断等效；filled/outlined/dense/selected/clickable/removable/disable/tint 为真实公开契约，不虚报 1:1。"
 }

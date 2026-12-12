@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "pyside-nova"
 dynamic = ["version"]
-description = "pyside-nova is the Quasar of the QML world — an enterprise-grade Qt Quick component library for PySide6."
+description = "pyside-nova is the Quasar of the QML world — an enterprise-grade Qt Quick component library for PySide6, sharing one QML core with the Qt6 C++ host distribution."
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "pyside-nova contributors" }]

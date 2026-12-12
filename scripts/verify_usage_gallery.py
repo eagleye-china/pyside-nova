@@ -69,8 +69,8 @@ def discover() -> list[dict]:
 
 
 def frozen_types() -> set[str]:
-    """API 冻结面事实源：api/nova-api-1.19.0.json 的 161 个公共类型。"""
-    api = ROOT / "api" / "nova-api-1.19.0.json"
+    """API 冻结面事实源：api/nova-api-1.20.0.json 的 161 个公共类型。"""
+    api = ROOT / "api" / "nova-api-1.20.0.json"
     data = json.loads(api.read_text(encoding="utf-8"))
     # 键是模块全限定名（如 Nova.Controls.NovaBtn），demo.json 记裸组件名
     return {k.rsplit(".", 1)[-1] for k in data["types"]}

@@ -242,7 +242,7 @@
    "readonly": false,
    "default": ": ({",
    "doc": null,
-   "line": 139
+   "line": 143
   },
   {
    "name": "_faAlias",
@@ -250,7 +250,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 235
+   "line": 238
   },
   {
    "name": "providers",
@@ -258,7 +258,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 267
+   "line": 270
   },
   {
    "name": "_libMap",
@@ -266,7 +266,7 @@
    "readonly": false,
    "default": ": ({",
    "doc": null,
-   "line": 321
+   "line": 324
   },
   {
    "name": "_matMap",
@@ -274,7 +274,7 @@
    "readonly": false,
    "default": ": ({ \"o_\": \"material-outlined\", \"r_\": \"material-round\", \"s_\": \"material-sharp\" })",
    "doc": null,
-   "line": 333
+   "line": 336
   },
   {
    "name": "_symMap",
@@ -282,7 +282,7 @@
    "readonly": false,
    "default": ": ({ \"sym_o_\": \"material-symbols-outlined\",",
    "doc": null,
-   "line": 334
+   "line": 337
   }
  ],
  "signals": [],

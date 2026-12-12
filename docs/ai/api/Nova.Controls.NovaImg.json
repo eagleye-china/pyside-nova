@@ -165,12 +165,28 @@
    "line": 56
   },
   {
+   "name": "_hasContent",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 62
+  },
+  {
+   "name": "_switching",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 63
+  },
+  {
    "name": "status",
    "type": "string",
    "readonly": true,
    "default": ": img.status === Image.Ready ? \"loaded\"",
    "doc": null,
-   "line": 60
+   "line": 71
   },
   {
    "name": "busy",
@@ -178,7 +194,7 @@
    "readonly": true,
    "default": ": status === \"loading\"",
    "doc": null,
-   "line": 62
+   "line": 73
   }
  ],
  "signals": [

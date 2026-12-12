@@ -1,0 +1,318 @@
+{
+  "pages": [
+    {
+      "name": "notify_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:false",
+          "after": "1:true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:false",
+          "after": "2:true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:false",
+          "after": "3:true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:5",
+          "after": "4:3"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "5:false",
+          "after": "5:true"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "notify_action_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:操作一",
+          "after": "1:操作二"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:false",
+          "after": "2:true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:h=0",
+          "after": "3:h=1"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "notify_handle_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:false",
+          "after": "1:true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:通知一",
+          "after": "2:通知二"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:false",
+          "after": "3:true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:A",
+          "after": "4:B"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "dialog_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:",
+          "after": "1:cancel"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:null",
+          "after": "2:true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:null",
+          "after": "3:true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:undefined",
+          "after": "4:2"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "5:cancel",
+          "after": "5:escape"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "dialog_handle_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:false",
+          "after": "1:true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:对话一",
+          "after": "2:对话二"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:false",
+          "after": "3:true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:h=0",
+          "after": "4:h=1"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "5:X",
+          "after": "5:Y"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "popover_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:false",
+          "after": "1:true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:bottom",
+          "after": "2:top"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:false",
+          "after": "3:true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:false",
+          "after": "4:true"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "5:h=0",
+          "after": "5:h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "6:4",
+          "after": "6:8"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    }
+  ],
+  "grand_all_status": true,
+  "grand_all_theme": true
+}

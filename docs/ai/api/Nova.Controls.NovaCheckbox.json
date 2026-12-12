@@ -96,9 +96,9 @@
    "name": "checked",
    "type": "bool",
    "readonly": true,
-   "default": ": _valMode ? modelValue === val",
+   "default": ": _valMode",
    "doc": null,
-   "line": 43
+   "line": 46
   },
   {
    "name": "indeterminate",
@@ -106,7 +106,7 @@
    "readonly": true,
    "default": ": !_valMode && indeterminateValue !== null",
    "doc": null,
-   "line": 45
+   "line": 49
   },
   {
    "name": "label",
@@ -114,7 +114,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 49
+   "line": 53
   },
   {
    "name": "leftLabel",
@@ -122,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 50
+   "line": 54
   },
   {
    "name": "checkedIcon",
@@ -130,7 +130,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "对标 checked-icon（空=内置绘制勾）",
-   "line": 51
+   "line": 55
   },
   {
    "name": "uncheckedIcon",
@@ -138,7 +138,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 52
+   "line": 56
   },
   {
    "name": "indeterminateIcon",
@@ -146,7 +146,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 53
+   "line": 57
   },
   {
    "name": "tint",
@@ -154,7 +154,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 color",
-   "line": 54
+   "line": 58
   },
   {
    "name": "keepColor",
@@ -162,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 keep-color（未选中仍着色）",
-   "line": 55
+   "line": 59
   },
   {
    "name": "dense",
@@ -170,7 +170,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 56
+   "line": 60
   },
   {
    "name": "disable",
@@ -178,7 +178,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 57
+   "line": 61
   },
   {
    "name": "readonly",
@@ -186,7 +186,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 58
+   "line": 62
   },
   {
    "name": "activeTab",
@@ -194,7 +194,7 @@
    "readonly": false,
    "default": ": !disable",
    "doc": "对标 tabindex（QML 化：是否入 Tab 链）",
-   "line": 59
+   "line": 63
   },
   {
    "name": "hint",
@@ -202,7 +202,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "契约统一",
-   "line": 60
+   "line": 64
   },
   {
    "name": "error",
@@ -210,7 +210,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 61
+   "line": 65
   },
   {
    "name": "errorMessage",
@@ -218,7 +218,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 62
+   "line": 66
   },
   {
    "name": "hasError",
@@ -226,7 +226,7 @@
    "readonly": true,
    "default": ": error || errorMessage !== \"\"",
    "doc": null,
-   "line": 64
+   "line": 68
   },
   {
    "name": "_boxSize",
@@ -234,7 +234,7 @@
    "readonly": true,
    "default": ": dense ? 16 : 18",
    "doc": null,
-   "line": 65
+   "line": 69
   },
   {
    "name": "_fs",
@@ -242,7 +242,15 @@
    "readonly": true,
    "default": ": dense ? 12 : 14",
    "doc": null,
-   "line": 66
+   "line": 70
+  },
+  {
+   "name": "_hovered",
+   "type": "bool",
+   "readonly": true,
+   "default": ": ma.containsMouse",
+   "doc": null,
+   "line": 75
   },
   {
    "name": "visualWidth",
@@ -250,7 +258,7 @@
    "readonly": false,
    "default": ": _boxSize",
    "doc": null,
-   "line": 68
+   "line": 77
   },
   {
    "name": "_visualWidth",
@@ -258,7 +266,7 @@
    "readonly": true,
    "default": ": Math.max(0, root.visualWidth)",
    "doc": null,
-   "line": 70
+   "line": 79
   },
   {
    "name": "visual",
@@ -266,7 +274,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 76
+   "line": 85
   },
   {
    "name": "_borderBox",
@@ -274,7 +282,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 143
+   "line": 188
   },
   {
    "name": "_fgBox",
@@ -282,7 +290,7 @@
    "readonly": true,
    "default": ": (root.checked || root.indeterminate) && !root.readonly",
    "doc": null,
-   "line": 148
+   "line": 193
   },
   {
    "name": "_valMode",
@@ -290,7 +298,7 @@
    "readonly": true,
    "default": ": val !== null && val !== undefined",
    "doc": null,
-   "line": 173
+   "line": 234
   },
   {
    "name": "_hasInd",
@@ -298,7 +306,7 @@
    "readonly": true,
    "default": ": indeterminateValue !== null && !_valMode",
    "doc": null,
-   "line": 174
+   "line": 235
   }
  ],
  "signals": [

@@ -19,6 +19,15 @@
     "With QPageSticky",
     "Draggable"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "interactive": true,
+  "interactiveSections": 12,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..12 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；组件属性位真实切换读回，信号接线生效。"
+  },
+  "handcrafted": true,
+  "note": "T120 第⑤批按钮/动作类手写逐节真交互标杆（非生成物）；事实源 Quasar dev output/_qfabaction_src/ 逐字留档，QFabAction.json 12 节。Quasar 说明性用法/CSS class/组合示例/服务端示例 Qt 无 1:1，以属性位与 signal 等效，如实标注不虚报。"
 }

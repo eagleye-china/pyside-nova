@@ -22,6 +22,16 @@
     "With QItem",
     "Native form submit"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 15,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 N 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后"
+  },
+  "handcrafted": true,
+  "note": "T103 手写逐节真交互标杆（非生成物）；15 节真实 NovaSlider + 受控写回 + 演练条 + 三象。写演示中发现并真修 F-15：labelAlways 独立于 label（气泡内部渲染私有 PATCH，公共面零改动）。事实源 output/_qslider_src/ 25 份逐字留档。"
 }

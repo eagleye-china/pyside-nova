@@ -1,0 +1,264 @@
+{
+  "pages": [
+    {
+      "name": "audio_demo",
+      "component": "NovaAudio",
+      "sections": 6,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=0.2",
+          "after": "c1=0.5"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=false",
+          "after": "c2=true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=false",
+          "after": "c3=true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=false",
+          "after": "c4=true"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "c6=0.9",
+          "after": "c6=0.5"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "media_player_demo",
+      "component": "NovaMediaPlayer",
+      "sections": 6,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=0.2",
+          "after": "c1=0.6"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=false",
+          "after": "c2=true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=false",
+          "after": "c3=true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=false",
+          "after": "c4=true"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "c6=0.9",
+          "after": "c6=0.6"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "pdf_viewer_demo",
+      "component": "NovaPdfViewer",
+      "sections": 6,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=1",
+          "after": "c1=2"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=0.8",
+          "after": "c2=1"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=false",
+          "after": "c3=true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=false",
+          "after": "c4=true"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "c6=1.5",
+          "after": "c6=1"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "flashcard_demo",
+      "component": "NovaFlashcard",
+      "sections": 6,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=false",
+          "after": "c1=true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=false",
+          "after": "c2=true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=false",
+          "after": "c3=true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=200",
+          "after": "c4=400"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "c6=600",
+          "after": "c6=400"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "compare_demo",
+      "component": "NovaCompare",
+      "sections": 5,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=false",
+          "after": "c1=true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=false",
+          "after": "c2=true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=false",
+          "after": "c3=true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=32",
+          "after": "c4=44"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "transition_demo",
+      "component": "NovaTransition",
+      "sections": 5,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=150",
+          "after": "c1=300"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=false",
+          "after": "c2=true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=false",
+          "after": "c3=true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=fade",
+          "after": "c4=scale"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        }
+      ],
+      "all_theme_synced": true
+    }
+  ],
+  "grand_all_status": true,
+  "grand_all_theme": true
+}

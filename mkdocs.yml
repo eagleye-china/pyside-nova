@@ -4,7 +4,7 @@
 #    site_url 为按 repo_url 推导的 GitHub Pages 规范值（去 example.com 占位）；
 #    若 CSA 采用自定义域名，仅需改 site_url 一行，部署动作本轮不执行。
 site_name: pyside-nova
-site_description: 面向 PySide6 的企业级 QML 组件库（对标 Quasar Framework）
+site_description: Nova 双宿主发行版矩阵中的 PySide6 宿主版 — 企业级 QML 组件库（对标 Quasar Framework）
 site_url: https://eagleye-china.github.io/pyside-nova/
 repo_url: https://github.com/eagleye-china/pyside-nova
 repo_name: eagleye-china/pyside-nova

@@ -1,0 +1,264 @@
+{
+  "pages": [
+    {
+      "name": "close_popup_demo",
+      "component": "NovaClosePopup",
+      "sections": 6,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=0",
+          "after": "c1=1"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=1",
+          "after": "c2=2"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=api",
+          "after": "c3=escape"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=true",
+          "after": "c4=false"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "c6=3",
+          "after": "c6=2"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "ripple_demo",
+      "component": "NovaRipple",
+      "sections": 5,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=350",
+          "after": "c1=550"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=false",
+          "after": "c2=true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=false",
+          "after": "c3=true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=false",
+          "after": "c4=true"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=750",
+          "after": "c5=550"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "touch_hold_demo",
+      "component": "NovaTouchHold",
+      "sections": 5,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=400",
+          "after": "c1=600"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=3",
+          "after": "c2=5"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=5",
+          "after": "c3=7"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=true",
+          "after": "c4=false"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "touch_pan_demo",
+      "component": "NovaTouchPan",
+      "sections": 6,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=6",
+          "after": "c1=8"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=false",
+          "after": "c2=true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=false",
+          "after": "c3=true"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=false",
+          "after": "c4=true"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "c6=12",
+          "after": "c6=8"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "touch_repeat_demo",
+      "component": "NovaTouchRepeat",
+      "sections": 6,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=0:600:300",
+          "after": "c1=0:400:200"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=false",
+          "after": "c2=true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=",
+          "after": "c3=32"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=false",
+          "after": "c4=true"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "c6=0:800:400",
+          "after": "c6=0:400:200"
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "touch_swipe_demo",
+      "component": "NovaTouchSwipe",
+      "sections": 6,
+      "all_status_changed": true,
+      "status_rows": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "c1=0.04",
+          "after": "c1=0.06"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "c2=4",
+          "after": "c2=6"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "c3=30",
+          "after": "c3=50"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "c4=false",
+          "after": "c4=true"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "c5=h=0",
+          "after": "c5=h=1"
+        },
+        {
+          "i": 6,
+          "changed": true,
+          "before": "c6=10",
+          "after": "c6=6"
+        }
+      ],
+      "all_theme_synced": true
+    }
+  ],
+  "grand_all_status": true,
+  "grand_all_theme": true
+}

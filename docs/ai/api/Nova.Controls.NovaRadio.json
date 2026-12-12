@@ -195,6 +195,14 @@
    "default": ": dense ? 12 : 14",
    "doc": null,
    "line": 58
+  },
+  {
+   "name": "_hovered",
+   "type": "bool",
+   "readonly": true,
+   "default": ": ma.containsMouse",
+   "doc": null,
+   "line": 62
   }
  ],
  "signals": [

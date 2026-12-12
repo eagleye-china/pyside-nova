@@ -1,6 +1,6 @@
 # NovaBlankPage · 纯净单页壳
 
-> **模块** `Nova.Composite.LayoutShell` · **分类** 独立页壳 · **pyside-nova 1.19.0** · API 冻结指纹 `e3806f07d68ef65d` · **模块内 12 项 · 六维天花板机检** · a11y `decorative`
+> **模块** `Nova.Composite.LayoutShell` · **分类** 独立页壳 · **pyside-nova 1.20.0** · API 冻结指纹 `e3806f07d68ef65d` · **模块内 12 项 · 六维天花板机检** · a11y `decorative`
 > 本页由 `scripts/gen_apidocs.py` 从冻结事实源自动生成，**禁止手工编辑**；重跑生成器即可同步。
 
 ## 概览

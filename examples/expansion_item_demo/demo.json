@@ -12,6 +12,16 @@
     "Options",
     "Behavior"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 5,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..5 按钮与 exercise(idx) 走同一页函数；各节按钮调用该节受控写回函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；t38CapsNovaExpansionItem 只读镜像真实读回 2 个能力位；updateModelValue(bool) 宿主写回、group 手风琴互斥与全六事件真实接线"
+  },
+  "handcrafted": true,
+  "note": "T113 手写逐节真交互标杆（非生成物）；事实源 output/_qexpansionitem_src/ 逐字留档，QExpansionItem.json 5 节/11 例（Basic 1 / Controlling expansion state 1 / Style 2 / Options 4 / Behavior 3）。受控语义（坑位 22）：组件 show()/hide()/toggle() 只发 updateModelValue(bool) 不自写 expanded，宿主在 onUpdateModelValue 写回；group 由 ExpansionGroups.js 注册表互斥收起，组内收起同样走各自 updateModelValue(false)。如实标注 Quasar header/默认槽的 QItem/QIcon/QBtn 组合、dark prop、to/href 路由、QSlideTransition 动画曲线，以 label/caption/icon 便捷属性 + 默认槽子项、宿主色板、height 上的 NumberAnimation(duration) 等效，不虚报 1:1。"
 }

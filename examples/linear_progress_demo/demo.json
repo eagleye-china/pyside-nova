@@ -12,5 +12,17 @@
     "Style",
     "Buffer",
     "With a label"
-  ]
+  ],
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 6,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..6 按钮与 exercise(idx) 走同一页函数；各节按钮调用该节受控写回函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；t49CapsNovaLinearProgress 只读镜像真实读回 13 个能力位"
+  },
+  "handcrafted": true,
+  "note": "T111 手写逐节真交互标杆（非生成物）；事实源 output/_qlinearprogress_src/ 10 份逐字留档，QLinearProgress.json 6 节/10 例且 10 个 example id 与文件名精确对应。受控语义：组件无对外信号，属性由宿主声明式驱动；组件内已有 onIndeterminateChanged/onQueryChanged/onStripeChanged，实例不覆盖同名 handler。如实标注 Quasar 具名色/xs..xl 档/默认槽 absolute-full badge/setInterval 自动缓冲，以 tint 颜色值、显式 size 像素、宿主 Text/NovaBadge 叠加、按钮推进等效；indeterminate/query 循环周期组件内固定，animationSpeed 仅驱动 width 补间，不虚报 1:1。"
 }

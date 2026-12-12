@@ -33,6 +33,16 @@
     "External validation",
     "Native form submit"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 26,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 N 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后"
+  },
+  "handcrafted": true,
+  "note": "T107 手写逐节真交互标杆（非生成物）；26 节真实 NovaInput + Connections 观测 modelValue/cleared（不覆盖组件内 onModelValueChanged/onCleared）+ 演练条 + 三象。事实源 output/_qinput_src/ 37 份逐字留档（QInput.json 26 节/32 例，目录实际 37 文件）。如实标注无 HTML 原生属性/命名槽/第三方 mask/异步校验/原生 FormData，以等效呈现。"
 }

@@ -11,5 +11,17 @@
     "Sizing",
     "Styling",
     "Recipes"
-  ]
+  ],
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 5,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..5 按钮与 exercise(idx) 走同一页函数；各节按钮调用该节受控写回函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；t38CapsNovaSkeleton 只读镜像真实读回 predefinedTypes/sizingMode/recipes 三个 T38 状态位"
+  },
+  "handcrafted": true,
+  "note": "T112 手写逐节真交互标杆（非生成物）；事实源 output/_qskeleton_src/ 14 份逐字留档（14/14 字节 + git blob SHA-1 双校验吻合），QSkeleton.json 5 节/13 例，目录额外 Card.vue 为上游组合示例、如实登记不硬凑 1:1。受控语义：组件无对外信号，属性与 T38 DOC_NOTE 位由宿主声明式驱动。如实标注 Quasar 14 型/7 动画/具名色 class/自定义 border-radius/QMarkupTable 组合，以 6 型、4 档、Rectangle.color 覆盖、Rectangle.radius 覆盖、多个 NovaSkeleton 拼装等效；T38 三位为文档层状态镜像非视觉复刻，不虚报 1:1。"
 }

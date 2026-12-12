@@ -115,6 +115,14 @@
    "default": ": filled ? \"#FFFFFF\" : tint",
    "doc": null,
    "line": 55
+  },
+  {
+   "name": "_hovered",
+   "type": "bool",
+   "readonly": true,
+   "default": ":",
+   "doc": null,
+   "line": 60
   }
  ],
  "signals": [

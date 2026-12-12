@@ -3,7 +3,7 @@
 """约定优于注册：把 161 个冻结面组件全部纳入 Usage Gallery。
 
 事实源（法源链不悬空）：
-  - api/nova-api-1.19.0.json          冻结面 161 公共 QML 类型（唯一权威）
+  - api/nova-api-1.20.0.json          冻结面 161 公共 QML 类型（唯一权威）
   - docs/COMPONENT_LIST.md             Nova → Quasar 对标映射
   - upstream/cache/usage-2.35.5/*.json A 类 Usage 节（上游事实源）
   - docs/ai/api/<full>.json            B 类等效事实源（本库 API 属性/信号/方法）
@@ -44,7 +44,7 @@ CATALOG_DIR = EX / "_catalog"
 NATIVE_DIR = CATALOG_DIR / "native-usage"
 CATALOG_JSON = CATALOG_DIR / "catalog.json"
 PROBE_JSON = CATALOG_DIR / "instantiability.json"
-API_JSON = ROOT / "api" / "nova-api-1.19.0.json"
+API_JSON = ROOT / "api" / "nova-api-1.20.0.json"
 API_DOCS = ROOT / "docs" / "ai" / "api"
 CACHE = ROOT / "upstream" / "cache" / "usage-2.35.5"
 COMPONENT_LIST = ROOT / "docs" / "COMPONENT_LIST.md"
@@ -150,7 +150,7 @@ def native_usage_payload(full: str, bare: str, doc: dict, secs: list[str]) -> di
         "name": bare,
         "upstream_type": "nova-native",
         "source": f"docs/ai/api/{full}.json",
-        "pinned_version": "1.19.0",
+        "pinned_version": "1.20.0",
         "baseline": "本库 API 事实源（无 Quasar Usage 对标，非上游史料）",
         "section_count": len(secs),
         "usage_sections": [
@@ -219,8 +219,8 @@ def build_catalog() -> dict:
     catalog = {
         "version": VERSION,
         "generator": GENERATOR,
-        "frozenApi": "api/nova-api-1.19.0.json",
-        "baseline": "Quasar 2.35.5 / pyside-nova 1.19.0",
+        "frozenApi": "api/nova-api-1.20.0.json",
+        "baseline": "Quasar 2.35.5 / pyside-nova 1.20.0",
         "total": len(entries),
         "aClass": sum(1 for e in entries if e["class"] == "A"),
         "bClass": sum(1 for e in entries if e["class"] == "B"),

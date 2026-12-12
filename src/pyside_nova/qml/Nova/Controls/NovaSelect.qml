@@ -183,6 +183,14 @@ NovaField {
     }
     function hidePopup() { popup.close() }
 
+    // 清空接线（F-16 · 对标 clearable）：NovaField.clear() 只发 cleared 信号，
+    // 子类须自行清值 —— 单选回落 null、多选回落 []，并收起弹层。
+    // 与 NovaInput.onCleared 同构；仅新增信号处理器，零新增公共成员。
+    onCleared: {
+        root.modelValue = root.multiple ? [] : null
+        popup.close()
+    }
+
     // ── 展示层 ────────────────────────────────────────────────
     // 选中值 / 过滤输入
     Text {

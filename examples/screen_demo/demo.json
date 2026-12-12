@@ -12,6 +12,16 @@
     "只读派生",
     "方法契约"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 5,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..5 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；组件/单例属性位真实切换读回，方法契约内省驱动生效。"
+  },
+  "handcrafted": true,
+  "note": "T132 平台/主题/无障碍服务类手写逐节真交互标杆（非生成物）；native-usage 自研契约事实源与 Quasar dev 示例目录并列留档、六项 404 如实标注不混为一谈；真实单例直读直写/零尺寸逻辑 Item 实例 + visual 占位 + 可操作控件 + 状态行可见反馈 + 页级 snapshot(idx)/exercise(idx)；六组件无信号，改属性位三档切换读回 + 契约实有方法内省驱动，受控语义（坑位 22）等效驱动，不宣称全链路 v-model 复刻。"
 }

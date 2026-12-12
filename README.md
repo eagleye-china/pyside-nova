@@ -1,11 +1,14 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/icons/pyside-nova-logo-sealed.svg" alt="pyside-nova flagship seal · CARF · v1.19.0" width="200" />
+<img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/icons/pyside-nova-logo-sealed.svg" alt="pyside-nova flagship seal · CARF · v1.20.0" width="200" />
 
 # pyside-nova
 
 > **pyside-nova is the Quasar of the QML world.**
 > **pyside-nova，QML 世界的 Quasar。**
+>
+> **Nova — one QML core, two host distributions: PySide6 and Qt6 C++.**
+> **Nova · 同一套 QML 内核，PySide6 与 Qt6 C++ 双宿主发行版。**
 
 **An enterprise-grade, cross-platform Qt Quick component library for PySide6.**
 *Inspired by Quasar · Built on Qt Quick for PySide6.*

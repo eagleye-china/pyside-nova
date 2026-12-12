@@ -15,6 +15,16 @@
     "Style",
     "Message slot"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 8,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..8 按钮与 exercise(idx) 走同一页函数；各节按钮调用该节受控写回/切档函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；updateModelValue(var name) 宿主写回 + beforeTransition direction 真实读回；t38CapsNovaStep 只读镜像真实读回 4 个能力位"
+  },
+  "handcrafted": true,
+  "note": "T114 手写逐节真交互标杆（非生成物）；事实源 output/_qstepper_src/ 逐字留档，QStepper.json 8 节/13 例（Accessibility v2.25+ 节 examples=0 为说明性用法，如实标注不硬凑）。受控语义（坑位 22）：goTo()/next()/previous() 只发 updateModelValue(var name) 不自写 modelValue，宿主在 onUpdateModelValue 写回；currentIndex 由 _indexOfValue(modelValue) 派生，_steps 由 _refreshSteps 平铺（坑位 28）。如实标注 Quasar md 断点响应式 / dark prop / header-class / keep-alive / Vue 命名槽，以按钮切 vertical、flat+bordered、宿主色板、NovaStep.prefix / Component message 命名槽等效，不虚报 1:1。"
 }

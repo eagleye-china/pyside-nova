@@ -2,7 +2,7 @@
   "name": "NovaClosePopup",
   "upstream_type": "nova-native",
   "source": "docs/ai/api/Nova.Behaviors.NovaClosePopup.json",
-  "pinned_version": "1.19.0",
+  "pinned_version": "1.20.0",
   "baseline": "本库 API 事实源（无 Quasar Usage 对标，非上游史料）",
   "section_count": 6,
   "usage_sections": [

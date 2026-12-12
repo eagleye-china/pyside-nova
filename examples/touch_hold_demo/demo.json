@@ -12,6 +12,15 @@
     "只读派生",
     "信号契约"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "interactive": true,
+  "interactiveSections": 5,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..5 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；组件属性位真实切换读回，信号接线生效。"
+  },
+  "handcrafted": true,
+  "note": "T128 第⑧批同主题续批第四次（交互指令/手势反馈类）手写逐节真交互标杆（非生成物）；事实源 examples/_catalog/native-usage/NovaTouchHold.json（5 节）；Quasar 指令示例目录逐字留档 output/_qtouchhold_src/，与 native-usage 并列留档、如实标注不混为一谈、不硬凑 1:1。真实组件实例 + 可操作控件 + 状态行可见反馈 + on<Signal> 接线 + 页级 snapshot(idx)/exercise(idx)；受控语义（坑位 22）以属性位切换读回 + on<Signal> 状态位等效驱动，不宣称全链路 v-model 复刻。"
 }

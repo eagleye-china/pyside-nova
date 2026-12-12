@@ -1,0 +1,282 @@
+{
+  "pages": [
+    {
+      "name": "loading_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:null",
+          "after": "1:true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:undefined",
+          "after": "2:2"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:0",
+          "after": "3:1"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:undefined",
+          "after": "4:2"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "5:true",
+          "after": "5:false"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "loading_bar_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:false",
+          "after": "1:true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:false",
+          "after": "2:true"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:none",
+          "after": "3:2"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:undefined",
+          "after": "4:2"
+        },
+        {
+          "i": 5,
+          "changed": true,
+          "before": "5:true",
+          "after": "5:false"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "overlay_host_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:0",
+          "after": "1:1"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:undefined",
+          "after": "2:乙"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:1",
+          "after": "3:2"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:undefined",
+          "after": "4:戊"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "loading_handle_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:false",
+          "after": "1:true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:甲",
+          "after": "2:乙"
+        },
+        {
+          "i": 3,
+          "changed": true,
+          "before": "3:1",
+          "after": "3:5"
+        },
+        {
+          "i": 4,
+          "changed": true,
+          "before": "4:X",
+          "after": "4:Y"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "inner_loading_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:false",
+          "after": "1:true"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:加载中",
+          "after": "2:请稍候"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    },
+    {
+      "name": "ajax_bar_demo",
+      "statuses": [
+        {
+          "i": 1,
+          "changed": true,
+          "before": "1:h=0",
+          "after": "1:h=1"
+        },
+        {
+          "i": 2,
+          "changed": true,
+          "before": "2:false",
+          "after": "2:true"
+        }
+      ],
+      "all_status": true,
+      "themes": [
+        {
+          "want": "light",
+          "got": "light",
+          "synced": true
+        },
+        {
+          "want": "deepspace",
+          "got": "deepspace",
+          "synced": true
+        },
+        {
+          "want": "dark",
+          "got": "dark",
+          "synced": true
+        }
+      ],
+      "all_theme_synced": true
+    }
+  ],
+  "grand_all_status": true,
+  "grand_all_theme": true
+}

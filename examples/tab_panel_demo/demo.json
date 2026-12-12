@@ -15,6 +15,15 @@
     "Swipeable and infinite",
     "Vertical swipeable and infinite"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "interactive": true,
+  "interactiveSections": 8,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 1..8 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后；组件属性位真实切换读回，信号接线生效。"
+  },
+  "handcrafted": true,
+  "note": "T125 第⑧批同主题续批（复合容器子项/分区类）手写逐节真交互标杆（非生成物）；事实源 Quasar dev docs/src/examples/QTabPanel 404（0 份空目录）· 主组件 QTabPanels 目录 8 份佐证 · QTabPanel.json 8 节；upstream/cache/usage-2.35.5/QTabPanel.json 8 节。默认槽注入可见中文内容，组件实例与信号接线真实存在；Quasar 说明性/组合/版本化用法 Qt 无 1:1，以属性位与 signal 等效，如实标注不虚报。"
 }

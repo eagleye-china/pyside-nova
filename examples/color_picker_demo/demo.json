@@ -18,6 +18,16 @@
     "Disable and readonly",
     "Native form submit"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 11,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 N 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后"
+  },
+  "handcrafted": true,
+  "note": "T105 手写逐节真交互标杆（非生成物）；11 节真实 NovaColorPicker + onValueChanged 受控回写 + 演练条 + 三象。事实源 output/_qcolor_src/ 11 份逐字留档（11 节/11 例）。如实标注无命名槽/原生 FormData/.lazy/dark prop，以等效呈现。"
 }

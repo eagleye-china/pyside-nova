@@ -24,6 +24,16 @@
     "Persian calendar",
     "Native form submit"
   ],
-  "tier": "generated-baseline",
-  "generator": "scripts/gen_usage_demos.py"
+  "tier": "interactive-handcrafted",
+  "generator": "scripts/gen_usage_demos.py",
+  "interactive": true,
+  "interactiveSections": 17,
+  "exerciseContract": {
+    "snapshot": "snapshot(idx) -> string",
+    "exercise": "exercise(idx) -> void",
+    "buttons": "演练 N 按钮与 exercise(idx) 走同一页函数",
+    "note": "每节 snapshot→exercise→snapshot 必变；状态行可见反馈前≠后"
+  },
+  "handcrafted": true,
+  "note": "T106 手写逐节真交互标杆（非生成物）；17 节真实 NovaDate + onValueChanged/onNavigationChanged 接线（Connections 不覆盖组件内 onModelValueChanged）+ 演练条 + 三象。事实源 output/_qdate_src/ 27 份逐字留档（17 节/27 例）。如实标注无 QSplitter/QTabPanels/波斯历/ad-hoc locale/options 回调，以等效呈现；mask 仅换分隔符。"
 }

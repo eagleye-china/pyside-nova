@@ -1,6 +1,6 @@
 # 组合根容器（12 项）
 
-> **Nova.Composite.LayoutShell** · pyside-nova **1.19.0** · **161 个导出类型** · API 冻结指纹 `e3806f07d68ef65d` · **模块内 12 项六维天花板机检**（CARF-R；13 个提升组合壳由 pyside-orbit 守）
+> **Nova.Composite.LayoutShell** · pyside-nova **1.20.0** · **161 个导出类型** · API 冻结指纹 `e3806f07d68ef65d` · **模块内 12 项六维天花板机检**（CARF-R；13 个提升组合壳由 pyside-orbit 守）
 > 本页由 `scripts/gen_apidocs.py` 自动生成，**禁止手工编辑**。
 
 12 个组合根容器按语义分为 5 类；每个容器都由 ≥2 个已导出公共类型组合、一律 `property alias` 槽位、只 emit 不自写宿主状态。

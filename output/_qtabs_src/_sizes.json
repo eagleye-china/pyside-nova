@@ -1,0 +1,106 @@
+{
+  "Alignment.vue": {
+    "size": 1227,
+    "sha": "7f2c6b66e79eec7a6944d6571cd7db6bd8a8f0d8",
+    "localBytes": 1227,
+    "localSha": "7f2c6b66e79eec7a6944d6571cd7db6bd8a8f0d8",
+    "match": true,
+    "shaMatch": true
+  },
+  "ArrowsModifiers.vue": {
+    "size": 1594,
+    "sha": "1d294a74d60af0a89b849c242d2bad80473282fe",
+    "localBytes": 1594,
+    "localSha": "1d294a74d60af0a89b849c242d2bad80473282fe",
+    "match": true,
+    "shaMatch": true
+  },
+  "Basic.vue": {
+    "size": 1642,
+    "sha": "2e56a873a40c34f6527c23b7a23a8fe9b9c33055",
+    "localBytes": 1642,
+    "localSha": "2e56a873a40c34f6527c23b7a23a8fe9b9c33055",
+    "match": true,
+    "shaMatch": true
+  },
+  "CustomIndicator.vue": {
+    "size": 1761,
+    "sha": "985ac93066cdc467622f6847a2f25f318ebae77c",
+    "localBytes": 1761,
+    "localSha": "985ac93066cdc467622f6847a2f25f318ebae77c",
+    "match": true,
+    "shaMatch": true
+  },
+  "Dense.vue": {
+    "size": 1245,
+    "sha": "4cb3081f0deef4ff5b485d506dd0bbd4189e6b7b",
+    "localBytes": 1245,
+    "localSha": "4cb3081f0deef4ff5b485d506dd0bbd4189e6b7b",
+    "match": true,
+    "shaMatch": true
+  },
+  "Dropdown.vue": {
+    "size": 3065,
+    "sha": "a7b8c1b80d4d899f2013e398c6b7e536b93e7a24",
+    "localBytes": 3065,
+    "localSha": "a7b8c1b80d4d899f2013e398c6b7e536b93e7a24",
+    "match": true,
+    "shaMatch": true
+  },
+  "DynamicTabs.vue": {
+    "size": 2135,
+    "sha": "7360715ff241a001b97618e83d8977222f534f63",
+    "localBytes": 2135,
+    "localSha": "7360715ff241a001b97618e83d8977222f534f63",
+    "match": true,
+    "shaMatch": true
+  },
+  "IndividualColor.vue": {
+    "size": 839,
+    "sha": "d8213f7af2ec80bfdb6d6b79fc31cb34c91ab8d8",
+    "localBytes": 839,
+    "localSha": "d8213f7af2ec80bfdb6d6b79fc31cb34c91ab8d8",
+    "match": true,
+    "shaMatch": true
+  },
+  "Notifying.vue": {
+    "size": 1758,
+    "sha": "47f9ae3496785192c6d3d7a73d6b6b9a034b192e",
+    "localBytes": 1758,
+    "localSha": "47f9ae3496785192c6d3d7a73d6b6b9a034b192e",
+    "match": true,
+    "shaMatch": true
+  },
+  "Ripples.vue": {
+    "size": 1145,
+    "sha": "171f6f65a88592e8322fe21801d2b507460284cb",
+    "localBytes": 1145,
+    "localSha": "171f6f65a88592e8322fe21801d2b507460284cb",
+    "match": true,
+    "shaMatch": true
+  },
+  "TabsInToolbar.vue": {
+    "size": 570,
+    "sha": "6cff8aa1558fff62871c09f680a3bf3b48225ac5",
+    "localBytes": 570,
+    "localSha": "6cff8aa1558fff62871c09f680a3bf3b48225ac5",
+    "match": true,
+    "shaMatch": true
+  },
+  "TabsWithTabpanels.vue": {
+    "size": 2250,
+    "sha": "33b1a575feaf1e34e0b71e3b568c994c1c64824f",
+    "localBytes": 2250,
+    "localSha": "33b1a575feaf1e34e0b71e3b568c994c1c64824f",
+    "match": true,
+    "shaMatch": true
+  },
+  "Vertical.vue": {
+    "size": 3341,
+    "sha": "bca76f4d926a58b610b3ec749d0852a7168e0e60",
+    "localBytes": 3341,
+    "localSha": "bca76f4d926a58b610b3ec749d0852a7168e0e60",
+    "match": true,
+    "shaMatch": true
+  }
+}

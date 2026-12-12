@@ -251,7 +251,10 @@ Item {
             height: 20
             radius: 4
             color: root.hasError ? NovaTheme.negative : root.tint
-            visible: root.label && (root.labelAlways || root._focused)
+            // F-15：Quasar label-always 独立于 label（NativeForm/LabelValue/LabelLong.vue 只写 label-always
+            // 即常显气泡）；原 `label && (labelAlways || _focused)` 把 labelAlways 从属于 label，
+            // 致 label-only-always 组合气泡恒隐。改为 labelAlways 独立常显 + label 聚焦时显。
+            visible: root.labelAlways || (root.label && root._focused)
             Text {
                 id: bubbleText
                 anchors.centerIn: parent

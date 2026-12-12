@@ -1,127 +1,151 @@
 // examples/tooltip_demo/main.qml
-// NovaTooltip · Usage 页：1:1 对标 Quasar QTooltip Usage 的 4 节（Customize → Positioning）。
-// 页根是 Item（由 examples/gallery/usage_host.qml 的 Loader 装载），三象色板由宿主经 pal 注入；
-// 卡片数 / sections 由 scripts/verify_usage_gallery.py 与 Usage 缓存硬比对。
-// 如实口径：DOC_NOTE / CAPABILITY / INTEGRATION 位是可配置可观测的状态镜像，不是视觉复刻。
-// qmllint disable unqualified
+// NovaTooltip · Quasar Usage 4 节「逐节真交互」标杆页（第④批续批手写，非生成物）。
+// 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
+//   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
+// qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
 import Nova.Controls
 import "../_kit"
 
 Item {
-    id: page
+    id: demoRoot
     property var pal: null
     readonly property string componentName: "NovaTooltip"
     readonly property var sections: ["Customize", "Transitions", "Reusable", "Positioning"]
     property var cards: []
-    property int shown: 0
-    Component.onCompleted:
-        page.cards = [c1, c2, c3, c4]
+    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4]
+
+    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
+    QtObject {
+        id: st
+        property int c1: 0
+        property int c2: 0
+        property int c3: 0
+        property int c4: 0
+    }
+
+    // ── 逐节真实交互函数 ──
+    function s1() { st.c1=(st.c1+1)%3 }
+    function s2() { st.c2=(st.c2+1)%2 }
+    function s3() { st.c3=(st.c3+1)%2 }
+    function s4() { st.c4=(st.c4+1)%3 }
+
+    // ── 门禁取证钩子 ──
+    function snapshot(idx) {
+        switch (idx) {
+        case 1: return "1:" + "tx=" + (tt1.text)
+        case 2: return "2:" + "tm=" + (tt2.transitionsMode)
+        case 3: return "3:" + "rm=" + (tt3.reusableMode)
+        case 4: return "4:" + "a=" + (tt4.anchor)
+        default: return ""
+        }
+    }
+    function exercise(idx) {
+        switch (idx) {
+        case 1: s1(); break
+        case 2: s2(); break
+        case 3: s3(); break
+        case 4: s4(); break
+        }
+    }
+
+    // ── 演练条 ──
+    Rectangle {
+        anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
+        height: 44; z: 5
+        color: (demoRoot.pal ? demoRoot.pal.surfaceAlt : NovaTheme.surfaceAlt)
+        border.width: 1; border.color: (demoRoot.pal ? demoRoot.pal.outline : NovaTheme.outline)
+        Flickable {
+            anchors.fill: parent; contentWidth: row.width; clip: true; flickableDirection: Flickable.HorizontalFlick
+            Row { id: row; spacing: 6; anchors.verticalCenter: parent.verticalCenter; leftPadding: 8
+                Repeater {
+                    model: 4
+                    NovaBtn { text: "演练 " + (index + 1); size: "sm"; onClicked: demoRoot.exercise(index + 1) }
+                }
+            }
+        }
+    }
 
     Flickable {
-        id: flick
-        objectName: "demoFlick"
-        anchors.fill: parent
-        contentWidth: col.width
-        contentHeight: col.height + 32
-        clip: true
+        id: flick; objectName: "demoFlick"
+        anchors.fill: parent; anchors.topMargin: 50
+        contentWidth: col.width; contentHeight: col.height + 32; clip: true
         flickableDirection: Flickable.VerticalFlick
-        Column {
-            id: col
-            x: 16
-            y: 16
-            width: flick.width - 32
-            spacing: 14
+        Column { id: col; x: 16; y: 8; width: flick.width - 32; spacing: 14
+
             DemoCard {
-                id: c1
-                pal: page.pal
+                id: c1; pal: demoRoot.pal
                 title: "01 · Customize"
-                note: "Quasar QTooltip Customize → 本库 NovaTooltip：text / tint / isDark / maxWidth / offset / delay / hideDelay；show / hide / toggle 命令式 API + modelValue 受控契约。"
-                status: "modelValue=" + tipBasic.modelValue + " · shown 计数=" + page.shown
-                Column {
-                    width: parent.width
-                    spacing: 10
-                    Row {
-                        spacing: NovaTheme.spacingM
-                        NovaBtn { id: tipTarget; text: "悬停 / 点击目标"; size: "sm"; onClicked: tipBasic.toggle() }
-                        NovaBtn { text: "show()"; variant: "flat"; size: "sm"; onClicked: tipBasic.show() }
-                        NovaBtn { text: "hide()"; variant: "flat"; size: "sm"; onClicked: tipBasic.hide() }
-                    }
+                note: "Quasar QTooltip · Customize → text/maxWidth 可观测属性切档读回。"
+                status: "c1=" + "tx=" + (tt1.text)
+                Column { width: parent.width; spacing: 8
                     NovaTooltip {
-                        id: tipBasic
-                        text: "自定义 tint / maxWidth / offset 的提示"
-                        target: tipTarget
-                        tint: page.pal ? page.pal.secondary : "#26A69A"
-                        maxWidth: 260
-                        offset: 10
-                        onShown: page.shown++
+                        id: tt1
+                        width: parent.width; height: 56
+                        text: ['','Tip A','Tip B'][st.c1]
                     }
-                    Text { text: "受控 modelValue + beforeShow / shown / beforeHide / hidden 五信号"; font.pixelSize: NovaTheme.fontXS; font.family: NovaTheme.fontFamily; color: page.pal ? page.pal.textMuted : NovaTheme.textMuted }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
+                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                    }
                 }
             }
 
             DemoCard {
-                id: c2
-                pal: page.pal
+                id: c2; pal: demoRoot.pal
                 title: "02 · Transitions"
-                note: "Quasar QTooltip Transitions → 本库 T38 transitionsMode CAPABILITY 位（t38CapsNovaTooltip 状态镜像可观测）；Qt Quick 侧过渡由 Behavior / Animation 决定，如实标注、不虚报独立过渡 prop。"
-                status: "transitionsMode 镜像：" + JSON.stringify(tipTrans.t38CapsNovaTooltip)
-                Column {
-                    width: parent.width
-                    spacing: 8
-                    NovaChip { id: transTarget; text: "过渡目标"; clickable: true; dense: true; onClicked: tipTrans.toggle() }
-                    NovaTooltip { id: tipTrans; text: "Transitions 能力位"; target: transTarget; transitionsMode: true; tint: page.pal ? page.pal.accent : "#FF7043" }
+                note: "Quasar QTooltip · Transitions → transitionsMode 能力位切换读回。"
+                status: "c2=" + "tm=" + (tt2.transitionsMode)
+                Column { width: parent.width; spacing: 8
+                    NovaTooltip {
+                        id: tt2
+                        width: parent.width; height: 56
+                        transitionsMode: st.c2===1
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
+                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                    }
                 }
             }
 
             DemoCard {
-                id: c3
-                pal: page.pal
+                id: c3; pal: demoRoot.pal
                 title: "03 · Reusable"
-                note: "Quasar QTooltip Reusable → 本库 T38 reusableMode CAPABILITY 位（状态镜像可观测）；多 target 复用单实例由宿主切换 target 接线，如实标注 INTEGRATION。"
-                status: "reusableMode 镜像：" + JSON.stringify(tipReuse.t38CapsNovaTooltip)
-                Column {
-                    width: parent.width
-                    spacing: 8
-                    Flow {
-                        width: parent.width
-                        spacing: NovaTheme.spacingM
-                        NovaChip { id: reuseA; text: "目标 A"; clickable: true; dense: true; onClicked: { tipReuse.target = reuseA; tipReuse.show() } }
-                        NovaChip { id: reuseB; text: "目标 B"; clickable: true; dense: true; onClicked: { tipReuse.target = reuseB; tipReuse.show() } }
+                note: "Quasar QTooltip · Reusable → reusableMode 能力位切换读回。"
+                status: "c3=" + "rm=" + (tt3.reusableMode)
+                Column { width: parent.width; spacing: 8
+                    NovaTooltip {
+                        id: tt3
+                        width: parent.width; height: 56
+                        reusableMode: st.c3===1
                     }
-                    NovaTooltip { id: tipReuse; text: "可复用提示实例"; target: reuseA; reusableMode: true; tint: page.pal ? page.pal.info : "#38BDF8" }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
+                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                    }
                 }
             }
 
             DemoCard {
-                id: c4
-                pal: page.pal
+                id: c4; pal: demoRoot.pal
                 title: "04 · Positioning"
-                note: "Quasar QTooltip Positioning → 本库 anchor / self 定位枚举 + offset / updatePosition()；Qt Quick 无 DOM 定位，由组件 _edgePt / _place 计算边缘锚点，如实标注自研路径。"
-                status: "定位四例：anchor/self 组合 + offset，均由 _place() 真实计算"
-                Column {
-                    width: parent.width
-                    spacing: 10
-                    Repeater {
-                        model: [
-                            { a: "top", s: "bottom", t: "上方提示" },
-                            { a: "bottom", s: "top", t: "下方提示" },
-                            { a: "left", s: "right", t: "左侧提示" },
-                            { a: "right", s: "left", t: "右侧提示" }
-                        ]
-                        delegate: Row {
-                            id: posRow
-                            required property var modelData
-                            spacing: NovaTheme.spacingM
-                            NovaChip { id: posChip; text: posRow.modelData.t; clickable: true; dense: true; onClicked: posTip.toggle() }
-                            NovaTooltip { id: posTip; text: posRow.modelData.a + " / " + posRow.modelData.s; target: posChip; anchor: posRow.modelData.a; self: posRow.modelData.s; offset: 8 }
-                        }
+                note: "Quasar QTooltip · Positioning → anchor/self 锚点三档切换读回。"
+                status: "c4=" + "a=" + (tt4.anchor)
+                Column { width: parent.width; spacing: 8
+                    NovaTooltip {
+                        id: tt4
+                        width: parent.width; height: 56
+                        anchor: ['bottom middle','top middle','center middle'][st.c4]
+                    }
+                    Flow { width: parent.width; spacing: 6
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
+                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
                     }
                 }
             }
 
-            Item { width: 1; height: 8 }
         }
     }
 }

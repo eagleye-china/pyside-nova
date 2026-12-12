@@ -144,9 +144,17 @@
    "name": "_remote",
    "type": "string",
    "readonly": true,
-   "default": ": providerId !== \"\"",
+   "default": ": {",
    "doc": null,
-   "line": 73
+   "line": 76
+  },
+  {
+   "name": "_coloredOnline",
+   "type": "bool",
+   "readonly": true,
+   "default": ": kind === \"svg\"",
+   "doc": null,
+   "line": 86
   },
   {
    "name": "_local",
@@ -154,7 +162,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 76
+   "line": 90
   },
   {
    "name": "_url",
@@ -162,7 +170,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 82
+   "line": 96
   },
   {
    "name": "_nodes",
@@ -170,7 +178,7 @@
    "readonly": true,
    "default": ": kind === \"path\" && parsed.nodes !== undefined ? parsed.nodes : []",
    "doc": null,
-   "line": 151
+   "line": 165
   },
   {
    "name": "_pathScale",
@@ -178,7 +186,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 152
+   "line": 166
   }
  ],
  "signals": [],
