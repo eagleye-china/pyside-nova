@@ -3,6 +3,7 @@
 // 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、
 //       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。
 //       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。
+//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。
 // qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
@@ -16,6 +17,11 @@ Item {
     readonly property var sections: ["基本用法", "属性配置", "状态镜像", "只读派生", "信号契约", "方法契约"]
     property var cards: []
     Component.onCompleted: page.cards = [c1, c2, c3, c4, c5, c6]
+
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness { id: st; count: 6 }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Flickable {
         id: flick
@@ -37,13 +43,14 @@ Item {
                 pal: page.pal
                 title: "01 · 基本用法"
                 note: "本库 NovaDateTime · 基本用法（nova-native 事实源，无 Quasar Usage 对标）：NovaDateTime —— 日期时间联合选择器（对标 Quasar QDateTime） 组合 NovaDate + NovaTime 双选择器：日期/时间各自管道完全委托，本组件只做联合值契约与互斥协调。 联合值  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c1=" + st.at(1)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaDateTime { width: 220; height: 44 }
                     NovaDateTime { width: 220; height: 44; a11yLabel: "示例"; name: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(1) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -58,13 +65,14 @@ Item {
                 pal: page.pal
                 title: "02 · 属性配置"
                 note: "本库 NovaDateTime · 属性配置（nova-native 事实源，无 Quasar Usage 对标）：NovaDateTime —— 日期时间联合选择器（对标 Quasar QDateTime） 组合 NovaDate + NovaTime 双选择器：日期/时间各自管道完全委托，本组件只做联合值契约与互斥协调。 联合值  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c2=" + st.at(2)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaDateTime { width: 220; height: 44 }
                     NovaDateTime { width: 220; height: 44; a11yLabel: "示例"; name: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(2) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -79,13 +87,14 @@ Item {
                 pal: page.pal
                 title: "03 · 状态镜像"
                 note: "本库 NovaDateTime · 状态镜像（nova-native 事实源，无 Quasar Usage 对标）：NovaDateTime —— 日期时间联合选择器（对标 Quasar QDateTime） 组合 NovaDate + NovaTime 双选择器：日期/时间各自管道完全委托，本组件只做联合值契约与互斥协调。 联合值  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c3=" + st.at(3)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaDateTime { width: 220; height: 44 }
                     NovaDateTime { width: 220; height: 44; a11yLabel: "示例"; name: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(3) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -100,13 +109,14 @@ Item {
                 pal: page.pal
                 title: "04 · 只读派生"
                 note: "本库 NovaDateTime · 只读派生（nova-native 事实源，无 Quasar Usage 对标）：NovaDateTime —— 日期时间联合选择器（对标 Quasar QDateTime） 组合 NovaDate + NovaTime 双选择器：日期/时间各自管道完全委托，本组件只做联合值契约与互斥协调。 联合值  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c4=" + st.at(4)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaDateTime { width: 220; height: 44 }
                     NovaDateTime { width: 220; height: 44; a11yLabel: "示例"; name: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(4) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -121,13 +131,14 @@ Item {
                 pal: page.pal
                 title: "05 · 信号契约"
                 note: "本库 NovaDateTime · 信号契约（nova-native 事实源，无 Quasar Usage 对标）：NovaDateTime —— 日期时间联合选择器（对标 Quasar QDateTime） 组合 NovaDate + NovaTime 双选择器：日期/时间各自管道完全委托，本组件只做联合值契约与互斥协调。 联合值  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c5=" + st.at(5)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaDateTime { width: 220; height: 44 }
                     NovaDateTime { width: 220; height: 44; a11yLabel: "示例"; name: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(5) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -142,13 +153,14 @@ Item {
                 pal: page.pal
                 title: "06 · 方法契约"
                 note: "本库 NovaDateTime · 方法契约（nova-native 事实源，无 Quasar Usage 对标）：NovaDateTime —— 日期时间联合选择器（对标 Quasar QDateTime） 组合 NovaDate + NovaTime 双选择器：日期/时间各自管道完全委托，本组件只做联合值契约与互斥协调。 联合值  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaDateTime · 公开属性 26 / 信号 3 / 方法 7 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c6=" + st.at(6)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaDateTime { width: 220; height: 44 }
                     NovaDateTime { width: 220; height: 44; a11yLabel: "示例"; name: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(6) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap

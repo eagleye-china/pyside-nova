@@ -1,4 +1,5 @@
 // examples/item_section_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaItemSection · Quasar Usage 6 节「逐节真交互」标杆页（第⑧批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,50 +15,27 @@ Item {
     readonly property string componentName: "NovaItemSection"
     readonly property var sections: ["Basic", "QItemSection", "Active state", "QItemLabel", "More involved examples", "Connecting to Vue Router"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4, c5, c6]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4, c5, c6]
+        st.probes = [
+            { get: function() { return "1:" + "av=" + (is1.avatar) } },
+            { get: function() { return "2:" + "th=" + (is2.thumbnail) } },
+            { get: function() { return "3:" + "tr=" + (is3.trailing) } },
+            { get: function() { return "4:" + "ta=" + (is4.topAligned) } },
+            { get: function() { return "5:" + "av=" + (is5.avatar) } },
+            { get: function() { return "6:" + "tr=" + (is6.trailing) } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int c5: 0
-        property int c6: 0
-        property int hits: 0
+        count: 6
+        steps: [2, 2, 2, 2, 2, 2]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%2 }
-    function s2() { st.c2=(st.c2+1)%2 }
-    function s3() { st.c3=(st.c3+1)%2 }
-    function s4() { st.c4=(st.c4+1)%2 }
-    function s5() { st.c5=(st.c5+1)%2 }
-    function s6() { st.c6=(st.c6+1)%2 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "av=" + (is1.avatar)
-        case 2: return "2:" + "th=" + (is2.thumbnail)
-        case 3: return "3:" + "tr=" + (is3.trailing)
-        case 4: return "4:" + "ta=" + (is4.topAligned)
-        case 5: return "5:" + "av=" + (is5.avatar)
-        case 6: return "6:" + "tr=" + (is6.trailing)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        case 5: s5(); break
-        case 6: s6(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -92,12 +70,12 @@ Item {
                     NovaItemSection {
                         id: is1
                         width: 320
-                        avatar: st.c1===1
+                        avatar: st.at(1)===1
                         Text { width: parent.width; text: "分区内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -111,12 +89,12 @@ Item {
                     NovaItemSection {
                         id: is2
                         width: 320
-                        thumbnail: st.c2===1
+                        thumbnail: st.at(2)===1
                         Text { width: parent.width; text: "分区内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -130,12 +108,12 @@ Item {
                     NovaItemSection {
                         id: is3
                         width: 320
-                        trailing: st.c3===1
+                        trailing: st.at(3)===1
                         Text { width: parent.width; text: "分区内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -149,12 +127,12 @@ Item {
                     NovaItemSection {
                         id: is4
                         width: 320
-                        topAligned: st.c4===1
+                        topAligned: st.at(4)===1
                         Text { width: parent.width; text: "分区内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }
@@ -168,12 +146,12 @@ Item {
                     NovaItemSection {
                         id: is5
                         width: 320
-                        avatar: st.c5===1
+                        avatar: st.at(5)===1
                         Text { width: parent.width; text: "分区内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
-                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(5) }
+                        NovaChip { text: "c5=" + st.at(5); dense: true; outlined: true }
                     }
                 }
             }
@@ -187,12 +165,12 @@ Item {
                     NovaItemSection {
                         id: is6
                         width: 320
-                        trailing: st.c6===1
+                        trailing: st.at(6)===1
                         Text { width: parent.width; text: "分区内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s6() }
-                        NovaChip { text: "c6=" + st.c6; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(6) }
+                        NovaChip { text: "c6=" + st.at(6); dense: true; outlined: true }
                     }
                 }
             }

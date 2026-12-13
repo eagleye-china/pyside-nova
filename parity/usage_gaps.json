@@ -1,8 +1,8 @@
 {
   "schema": "nova-usage-gap-review/1",
-  "usage_matrix_signature": "dfe335b52172639c6d1bb7d6dbf0343631c57530c4192c6d0de3187b7aa897f8",
+  "usage_matrix_signature": "a64b26d92fdf5281f4bc112b6a55f3cf8de41215c706ef38edacf0bcc10596b4",
   "rules_signature": "24f054859cff3e4fbfa202445d053e09283b67e2ca06bca098486db419efb59b",
-  "api_freeze": "nova-api-1.19.0.json",
+  "api_freeze": "nova-api-2.0.0.json",
   "honesty_boundary": [
     "TRUE_GAP_CANDIDATE 仅是「有 Nova 类型、剔除框架差异与文档复用后、能力词仍未机检命中」的候选，不等于确认功能缺失；逐项打磨前须人工/源码核验，不虚报。",
     "FRAMEWORK_SPECIFIC 为 Vue/Quasar 框架特有机制（router/scoped slot/QItem 等），Qt Quick 无对等，属合理面外，不作为 Nova 缺口。",
@@ -14,17 +14,59 @@
   "summary": {
     "total_units": 941,
     "by_layer": {
-      "COVERED": 459,
-      "NO_COUNTERPART": 129,
-      "DOC_SHARED": 183,
-      "FRAMEWORK_SPECIFIC": 31,
-      "NAME_GAP": 125,
-      "TRUE_GAP_CANDIDATE": 14
+      "COVERED": 470,
+      "NO_COUNTERPART": 101,
+      "DOC_SHARED": 185,
+      "FRAMEWORK_SPECIFIC": 32,
+      "NAME_GAP": 128,
+      "TRUE_GAP_CANDIDATE": 25
     },
-    "true_gap_candidate_types": 5,
+    "true_gap_candidate_types": 7,
     "note": "四层归因脚本计数；TRUE_GAP_CANDIDATE 为待核验候选非确认缺失。本层零源码改动、零指纹重签。"
   },
   "candidates": [
+    {
+      "nova": "Nova.Controls.NovaUploader",
+      "unit_count": 9,
+      "unique_titles": [
+        "Factory function",
+        "Slots",
+        "Node.js",
+        "ASP.NET MVC/Core",
+        "Spring",
+        "PHP/Laravel",
+        "Python/Flask",
+        "Julia/Genie",
+        "Perl/Mojolicious"
+      ],
+      "existing_caps_sample": [
+        "a11yLabel",
+        "abort",
+        "abortRequested",
+        "accept",
+        "autoUpload",
+        "bordered",
+        "color",
+        "disable",
+        "failed",
+        "fieldName",
+        "files",
+        "flat",
+        "formFields",
+        "headers",
+        "hideUploadBtn",
+        "label",
+        "maxFileSize",
+        "maxFiles",
+        "method",
+        "multiple",
+        "name",
+        "open",
+        "progress",
+        "readonly",
+        "rejected"
+      ]
+    },
     {
       "nova": "Nova.Controls.NovaRouteTab",
       "unit_count": 8,
@@ -62,6 +104,40 @@
         "route",
         "tabIndex",
         "target"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaFile",
+      "unit_count": 2,
+      "unique_titles": [
+        "Decorators",
+        "Counters"
+      ],
+      "existing_caps_sample": [
+        "a11yLabel",
+        "accept",
+        "clear",
+        "dense",
+        "disable",
+        "error",
+        "errorMessage",
+        "hint",
+        "label",
+        "maxFileSize",
+        "maxFiles",
+        "modelValue",
+        "multiple",
+        "name",
+        "open",
+        "readonly",
+        "rejected",
+        "ro fileCount",
+        "ro hasError",
+        "ro t49CapsNovaFile",
+        "selectRequested",
+        "setFiles",
+        "tintColor",
+        "valueChanged"
       ]
     },
     {
@@ -2255,13 +2331,13 @@
     },
     {
       "upstream": "QCircularProgress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaCircularProgress",
       "docs_url": "https://v2.quasar.dev/vue-components/circular-progress",
       "title": "Usage",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QColor",
@@ -3275,113 +3351,113 @@
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Decorators",
       "group": "Design",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Coloring",
       "group": "Design",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Clearable",
       "group": "Design",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Disable and readonly",
       "group": "Design",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Basic",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Appending files",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Counters",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Using chips",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Using file slot",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Restricting files",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QFile",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
       "title": "Native form submit",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "FRAMEWORK_SPECIFIC",
+      "reason": "框架特有：native form"
     },
     {
       "upstream": "QFooter",
@@ -4745,23 +4821,23 @@
     },
     {
       "upstream": "QPageContainer",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageContainer",
       "docs_url": "https://v2.quasar.dev/layout/page",
       "title": "Example",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "DOC_SHARED",
+      "reason": "文档页 /layout/page 复用"
     },
     {
       "upstream": "QPageContainer",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageContainer",
       "docs_url": "https://v2.quasar.dev/layout/page",
       "title": "Style-fn",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "DOC_SHARED",
+      "reason": "文档页 /layout/page 复用"
     },
     {
       "upstream": "QPageScroller",
@@ -8905,143 +8981,143 @@
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Design",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Uploading multiple files",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Restricting upload",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Adding headers",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Handling upload",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Factory function",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Slots",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Node.js",
       "group": "Server endpoint examples",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "ASP.NET MVC/Core",
       "group": "Server endpoint examples",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Spring",
       "group": "Server endpoint examples",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "PHP/Laravel",
       "group": "Server endpoint examples",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Python/Flask",
       "group": "Server endpoint examples",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Julia/Genie",
       "group": "Server endpoint examples",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
       "title": "Perl/Mojolicious",
       "group": "Server endpoint examples",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QUploaderAddTrigger",
@@ -9604,6 +9680,6 @@
       "reason": ""
     }
   ],
-  "generated_at": "2026-12-09T16:18:20+08:00",
-  "signature": "9dbe765f0bc1343cb8f53b47f222c56db310865044754dad87be3e5767693a49"
+  "generated_at": "2026-12-12T22:10:27+08:00",
+  "signature": "18476b72fda9afbefa515983da69faf3575143beade863c1fee1793bc0675cba"
 }

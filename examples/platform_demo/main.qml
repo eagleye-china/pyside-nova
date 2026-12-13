@@ -1,4 +1,5 @@
 // examples/platform_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaPlatform · Usage 4 节「逐节真交互」标杆页（T132 平台/主题/无障碍服务类手写，非生成物）。
 // qmllint disable unqualified missing-property
 import QtQuick
@@ -15,39 +16,29 @@ Item {
     Component.onCompleted: {
         demoRoot.cards = [c1, c2, c3, c4]
         NovaPlatform.reducedMotion = false
+    
+        st.probes = [
+            { get: function() { return "1:" + NovaPlatform.reducedMotion + ":c=" + st.at(1) } },
+            { get: function() { return "2:" + NovaPlatform.reducedMotion + ":" + NovaPlatform.novaRuntimeReady + ":c=" + st.at(2) } },
+            { get: function() { return "3:" + NovaPlatform.reducedMotion + ":" + NovaPlatform.isDesktop + ":c=" + st.at(3) } },
+            { get: function() { return "4:" + NovaPlatform.reducedMotion + ":c=" + st.at(4) } }
+        ]
+        st.effects = [
+            function() { NovaPlatform.reducedMotion = [false, true, false][st.at(1)] },
+            function() { NovaPlatform.reducedMotion = [false, true, false][st.at(2)] },
+            function() { NovaPlatform.reducedMotion = [false, true, false][st.at(3)] },
+            function() { NovaPlatform.reducedMotion = [false, true, false][st.at(4)]; NovaPlatform.describe(); NovaPlatform.snapshot() }
+        ]
     }
 
-    QtObject {
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int hits: 0
+        count: 4
+        steps: [3, 3, 3, 3]
     }
 
-    function s1() { st.c1=(st.c1+1)%3; NovaPlatform.reducedMotion = [false, true, false][st.c1] }
-    function s2() { st.c2=(st.c2+1)%3; NovaPlatform.reducedMotion = [false, true, false][st.c2] }
-    function s3() { st.c3=(st.c3+1)%3; NovaPlatform.reducedMotion = [false, true, false][st.c3] }
-    function s4() { st.c4=(st.c4+1)%3; NovaPlatform.reducedMotion = [false, true, false][st.c4]; NovaPlatform.describe(); NovaPlatform.snapshot() }
-
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + NovaPlatform.reducedMotion + ":c=" + st.c1
-        case 2: return "2:" + NovaPlatform.reducedMotion + ":" + NovaPlatform.novaRuntimeReady + ":c=" + st.c2
-        case 3: return "3:" + NovaPlatform.reducedMotion + ":" + NovaPlatform.isDesktop + ":c=" + st.c3
-        case 4: return "4:" + NovaPlatform.reducedMotion + ":c=" + st.c4
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Rectangle {
         anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
@@ -75,7 +66,7 @@ Item {
             DemoCard {
                 id: c1; pal: demoRoot.pal
                 title: "01 · 基本用法"
-                status: "1:" + NovaPlatform.reducedMotion + ":c=" + st.c1
+                status: "1:" + NovaPlatform.reducedMotion + ":c=" + st.at(1)
                 note: "NovaPlatform（单例服务直读直写，visual 占位） · 基本用法 → 三档切换读回（T132 平台/主题/无障碍服务类逐节真交互标杆，组件/单例属性位真实切换读回 + 方法契约内省驱动；native-usage 自研契约事实源与 Quasar dev 示例目录并列留档，六项 404 如实标注、不混为 1:1；受控语义坑位 22 等效驱动，不宣称全链路 v-model 复刻）。"
                 Column { width: parent.width; spacing: 8
                     Item { width: 220; height: 44
@@ -86,8 +77,8 @@ Item {
                         // 单例服务：直接读写单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -95,7 +86,7 @@ Item {
             DemoCard {
                 id: c2; pal: demoRoot.pal
                 title: "02 · 属性配置"
-                status: "2:" + NovaPlatform.reducedMotion + ":" + NovaPlatform.novaRuntimeReady + ":c=" + st.c2
+                status: "2:" + NovaPlatform.reducedMotion + ":" + NovaPlatform.novaRuntimeReady + ":c=" + st.at(2)
                 note: "NovaPlatform（单例服务直读直写，visual 占位） · 属性配置 → 三档切换读回（T132 平台/主题/无障碍服务类逐节真交互标杆，组件/单例属性位真实切换读回 + 方法契约内省驱动；native-usage 自研契约事实源与 Quasar dev 示例目录并列留档，六项 404 如实标注、不混为 1:1；受控语义坑位 22 等效驱动，不宣称全链路 v-model 复刻）。"
                 Column { width: parent.width; spacing: 8
                     Item { width: 220; height: 44
@@ -106,8 +97,8 @@ Item {
                         // 单例服务：直接读写单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -115,7 +106,7 @@ Item {
             DemoCard {
                 id: c3; pal: demoRoot.pal
                 title: "03 · 只读派生"
-                status: "3:" + NovaPlatform.reducedMotion + ":" + NovaPlatform.isDesktop + ":c=" + st.c3
+                status: "3:" + NovaPlatform.reducedMotion + ":" + NovaPlatform.isDesktop + ":c=" + st.at(3)
                 note: "NovaPlatform（单例服务直读直写，visual 占位） · 只读派生 → 三档切换读回（T132 平台/主题/无障碍服务类逐节真交互标杆，组件/单例属性位真实切换读回 + 方法契约内省驱动；native-usage 自研契约事实源与 Quasar dev 示例目录并列留档，六项 404 如实标注、不混为 1:1；受控语义坑位 22 等效驱动，不宣称全链路 v-model 复刻）。"
                 Column { width: parent.width; spacing: 8
                     Item { width: 220; height: 44
@@ -126,8 +117,8 @@ Item {
                         // 单例服务：直接读写单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -135,7 +126,7 @@ Item {
             DemoCard {
                 id: c4; pal: demoRoot.pal
                 title: "04 · 方法契约"
-                status: "4:" + NovaPlatform.reducedMotion + ":c=" + st.c4
+                status: "4:" + NovaPlatform.reducedMotion + ":c=" + st.at(4)
                 note: "NovaPlatform（单例服务直读直写，visual 占位） · 方法契约 → 方法契约内省驱动 + 三档切换读回（T132 平台/主题/无障碍服务类逐节真交互标杆，组件/单例属性位真实切换读回 + 方法契约内省驱动；native-usage 自研契约事实源与 Quasar dev 示例目录并列留档，六项 404 如实标注、不混为 1:1；受控语义坑位 22 等效驱动，不宣称全链路 v-model 复刻）。"
                 Column { width: parent.width; spacing: 8
                     Item { width: 220; height: 44
@@ -146,8 +137,8 @@ Item {
                         // 单例服务：直接读写单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }

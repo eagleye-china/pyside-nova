@@ -1,4 +1,5 @@
 // examples/footer_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaFooter · Usage 4 节「逐节真交互」标杆页（第⑧批同主题续批第三次手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,42 +15,25 @@ Item {
     readonly property string componentName: "NovaFooter"
     readonly property var sections: ["Various content", "Reveal property", "iOS look and feel", "Desktop app look and feel"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4]
+        st.probes = [
+            { get: function() { return "1:" + ft1.desktopAppLook } },
+            { get: function() { return "2:" + ft2.iosLookFeel } },
+            { get: function() { return "3:" + ft3.revealProperty } },
+            { get: function() { return "4:" + ft4.tint } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int hits: 0
+        count: 4
+        steps: [3, 3, 2, 3]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%3 }
-    function s3() { st.c3=(st.c3+1)%2 }
-    function s4() { st.c4=(st.c4+1)%3 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + ft1.desktopAppLook
-        case 2: return "2:" + ft2.iosLookFeel
-        case 3: return "3:" + ft3.revealProperty
-        case 4: return "4:" + ft4.tint
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -85,12 +69,12 @@ Item {
                         id: ft1
                         width: 300
                         height: 48
-                        desktopAppLook: ["标准","紧凑","高亮"][st.c1]
+                        desktopAppLook: ["标准","紧凑","高亮"][st.at(1)]
                         Text { width: parent.width; text: "页脚内容"; color: NovaTheme.textColor; font.pixelSize: NovaTheme.fontS }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -105,12 +89,12 @@ Item {
                         id: ft2
                         width: 300
                         height: 48
-                        iosLookFeel: ["常规","扁平","凹陷"][st.c2]
+                        iosLookFeel: ["常规","扁平","凹陷"][st.at(2)]
                         Text { width: parent.width; text: "页脚内容"; color: NovaTheme.textColor; font.pixelSize: NovaTheme.fontS }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -125,12 +109,12 @@ Item {
                         id: ft3
                         width: 300
                         height: 48
-                        revealProperty: st.c3===1
+                        revealProperty: st.at(3)===1
                         Text { width: parent.width; text: "页脚内容"; color: NovaTheme.textColor; font.pixelSize: NovaTheme.fontS }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -145,12 +129,12 @@ Item {
                         id: ft4
                         width: 300
                         height: 48
-                        tint: ["#3f51b5","#009688","#e91e63"][st.c4]
+                        tint: ["#3f51b5","#009688","#e91e63"][st.at(4)]
                         Text { width: parent.width; text: "页脚内容"; color: NovaTheme.textColor; font.pixelSize: NovaTheme.fontS }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }

@@ -3,6 +3,7 @@
 // 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、
 //       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。
 //       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。
+//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。
 // qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
@@ -16,6 +17,11 @@ Item {
     readonly property var sections: ["Basic", "Accessibility v2.25+", "Outside, inside and visible on mobile arrows", "Vertical", "Dense", "Individual colors", "Ripple", "Custom indicator", "Tab notifications", "Alignment", "With dropdown", "On QToolbar", "Dynamic update", "Along with QTabsPanel", "Matching QRouteTab to current route", "Handling custom navigation"]
     property var cards: []
     Component.onCompleted: page.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16]
+
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness { id: st; count: 16 }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Flickable {
         id: flick
@@ -37,13 +43,14 @@ Item {
                 pal: page.pal
                 title: "01 · Basic"
                 note: "Quasar QRouteTab · Basic → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c1=" + st.at(1)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(1) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -58,13 +65,14 @@ Item {
                 pal: page.pal
                 title: "02 · Accessibility v2.25+"
                 note: "Quasar QRouteTab · Accessibility v2.25+ → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c2=" + st.at(2)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(2) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -79,13 +87,14 @@ Item {
                 pal: page.pal
                 title: "03 · Outside, inside and visible on mobile arrows"
                 note: "Quasar QRouteTab · Outside, inside and visible on mobile arrows → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c3=" + st.at(3)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(3) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -100,13 +109,14 @@ Item {
                 pal: page.pal
                 title: "04 · Vertical"
                 note: "Quasar QRouteTab · Vertical → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c4=" + st.at(4)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(4) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -121,13 +131,14 @@ Item {
                 pal: page.pal
                 title: "05 · Dense"
                 note: "Quasar QRouteTab · Dense → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c5=" + st.at(5)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(5) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -142,13 +153,14 @@ Item {
                 pal: page.pal
                 title: "06 · Individual colors"
                 note: "Quasar QRouteTab · Individual colors → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c6=" + st.at(6)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(6) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -163,13 +175,14 @@ Item {
                 pal: page.pal
                 title: "07 · Ripple"
                 note: "Quasar QRouteTab · Ripple → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c7=" + st.at(7)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(7) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -184,13 +197,14 @@ Item {
                 pal: page.pal
                 title: "08 · Custom indicator"
                 note: "Quasar QRouteTab · Custom indicator → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c8=" + st.at(8)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(8) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -205,13 +219,14 @@ Item {
                 pal: page.pal
                 title: "09 · Tab notifications"
                 note: "Quasar QRouteTab · Tab notifications → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c9=" + st.at(9)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(9) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -226,13 +241,14 @@ Item {
                 pal: page.pal
                 title: "10 · Alignment"
                 note: "Quasar QRouteTab · Alignment → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c10=" + st.at(10)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(10) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -247,13 +263,14 @@ Item {
                 pal: page.pal
                 title: "11 · With dropdown"
                 note: "Quasar QRouteTab · With dropdown → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c11=" + st.at(11)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(11) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -268,13 +285,14 @@ Item {
                 pal: page.pal
                 title: "12 · On QToolbar"
                 note: "Quasar QRouteTab · On QToolbar → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c12=" + st.at(12)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(12) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -289,13 +307,14 @@ Item {
                 pal: page.pal
                 title: "13 · Dynamic update"
                 note: "Quasar QRouteTab · Dynamic update → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c13=" + st.at(13)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(13) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -310,13 +329,14 @@ Item {
                 pal: page.pal
                 title: "14 · Along with QTabsPanel"
                 note: "Quasar QRouteTab · Along with QTabsPanel → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c14=" + st.at(14)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(14) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -331,13 +351,14 @@ Item {
                 pal: page.pal
                 title: "15 · Matching QRouteTab to current route"
                 note: "Quasar QRouteTab · Matching QRouteTab to current route → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c15=" + st.at(15)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(15) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -352,13 +373,14 @@ Item {
                 pal: page.pal
                 title: "16 · Handling custom navigation"
                 note: "Quasar QRouteTab · Handling custom navigation → 本库 NovaRouteTab：NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRo 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaRouteTab · 公开属性 22 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c16=" + st.at(16)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaRouteTab { width: 220; height: 44 }
                     NovaRouteTab { width: 220; height: 44; a11yLabel: "示例"; route: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(16) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap

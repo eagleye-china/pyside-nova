@@ -1,9 +1,9 @@
 # Parity 全生态广度台账（P2 · 先列出，未完现）
 
-<!-- breadth-signature: 8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d -->
+<!-- breadth-signature: b0171731b0b040ecacf51029b8941cb1c68970617749f9afabdbac43495457ac -->
 
 > **生成物 · 禁手改**：由 `scripts/gen_parity_breadth.py` 写出；`check_parity_ops.py` 用此签名做机读台账 / 视图 / 矩阵三方一致校验。
-> **上游事实源**：npm `quasar@2.35.5` `dist/api/*.json`（`upstream/manifest-2.35.5.json`，156 条脚本计数）；**Nova 事实源**：`nova-api-1.14.0.json`（147 类型）。
+> **上游事实源**：npm `quasar@2.35.5` `dist/api/*.json`（`upstream/manifest-2.35.5.json`，156 条脚本计数）；**Nova 事实源**：`nova-api-2.0.0.json`（147 类型）。
 > **关系口径**：Inspired by Quasar (MIT) · 只用公开 API 元数据 · 不复制源码、不构成 fork / port。
 > **诚实边界**：`dist/api/*.json` 只覆盖 **L1~L4** 的 API 面。**L0 设计语言 / L5 工具层 / L6 工程化**是面外未纳入层（见 §5），绝不把 156 条当作「全生态」——T30 的 L5 漏复核正是这一边界的可复现证据。
 
@@ -12,11 +12,11 @@
 | 指标 | 值 |
 |---|---|
 | 上游条目（dist/api 面内） | **156** |
-| 逐项展开成员项 | **2041** |
-| 未逐项展开（组件级缺口） | **291** |
-| 逐项五态 | `ALIGNED` 45 · `GAP` 820 · `MAPPED` 939 · `N/A` 237 |
-| 成员级 GAP | **820** |
-| 组件级缺口条目（NO_NOVA_COUNTERPART） | **45** |
+| 逐项展开成员项 | **2186** |
+| 未逐项展开（组件级缺口） | **146** |
+| 逐项五态 | `ALIGNED` 45 · `GAP` 893 · `MAPPED` 1004 · `N/A` 244 |
+| 成员级 GAP | **893** |
+| 组件级缺口条目（NO_NOVA_COUNTERPART） | **41** |
 | 层级归属零悬空率 | **100.00%** |
 | 兜底规则命中（如实登记，不算精确分类） | **0** |
 
@@ -25,8 +25,8 @@
 | 层 | 名称 | dist/api 面内 | 条目 | 逐项 | GAP | 组件级缺口 | 口径 |
 |---|---|---|---|---|---|---|---|
 | **L0** | 设计语言 | **否（面外）** | 0 | 0 | 0 | 0 | 面外 · dist/api 不含此层，见 out_of_scope_facets（不虚高） |
-| **L1** | 布局系统 | 是 | 13 | 95 | 43 | 1 | 面内 · 由 dist/api 条目逐条归属 |
-| **L2** | 组件 | 是 | 110 | 1879 | 753 | 28 | 面内 · 由 dist/api 条目逐条归属 |
+| **L1** | 布局系统 | 是 | 13 | 96 | 39 | 0 | 面内 · 由 dist/api 条目逐条归属 |
+| **L2** | 组件 | 是 | 110 | 2023 | 830 | 25 | 面内 · 由 dist/api 条目逐条归属 |
 | **L3** | 指令 | 是 | 13 | 9 | 0 | 4 | 面内 · 由 dist/api 条目逐条归属 |
 | **L4** | 插件（服务） | 是 | 20 | 58 | 24 | 12 | 面内 · 由 dist/api 条目逐条归属 |
 | **L5** | 工具层 | **否（面外）** | 0 | 0 | 0 | 0 | 面外 · dist/api 不含此层，见 out_of_scope_facets（不虚高） |
@@ -38,9 +38,9 @@
 
 | 档 | 全量面 | 定义 |
 |---|---|---|
-| 字面 literal | **2.49%** | ALIGNED / 适用项 |
-| 可解释 explainable | **59.82%** | (ALIGNED+MAPPED+N/A) / 全量项，GAP 不计入 |
-| 机检固化 test_frozen | **2.49%** | 带真实 PASS `test_id` 的 ALIGNED / 适用项，**独立计** |
+| 字面 literal | **2.32%** | ALIGNED / 适用项 |
+| 可解释 explainable | **59.15%** | (ALIGNED+MAPPED+N/A) / 全量项，GAP 不计入 |
+| 机检固化 test_frozen | **2.32%** | 带真实 PASS `test_id` 的 ALIGNED / 适用项，**独立计** |
 
 > **验收红线（2026-11-28 12:35 CSA 采纳 A 类）**：三层并列呈现，禁止只报可解释率；**GAP = 保守下界**，提升只能靠**补登记 + 补机检**，不许改判五态放宽口径；机检固化独立计，MAPPED / N/A 无用例不计入；L0/L5/L6 面外层**不算覆盖率分子**。详见 `proposals/SPEC_COMPONENT_PARITY_MEASURES.md` §2 / §3。
 
@@ -54,12 +54,12 @@
 | 上游 | 类型 | 功能族 | Nova 对应 | 状态 | 逐项 | GAP | 优先级 | 批次 |
 |---|---|---|---|---|---|---|---|---|
 | `QBar.json` | component | 布局容器 | `Nova.Controls.NovaBar` | `MAPPED` | 3 | 0 | — | **B0** |
-| `QDrawer.json` | component | 布局骨架 | `Nova.Controls.NovaDrawer` | `MAPPED` | 35 | 25 | P2 | **B2** |
+| `QDrawer.json` | component | 布局骨架 | `Nova.Controls.NovaDrawer` | `MAPPED` | 35 | 23 | P2 | **B2** |
 | `QFooter.json` | component | 布局骨架 | `Nova.Controls.NovaFooter` | `MAPPED` | 7 | 5 | P2 | **B2** |
-| `QHeader.json` | component | 布局骨架 | `Nova.Controls.NovaHeader` | `MAPPED` | 8 | 6 | P2 | **B2** |
-| `QLayout.json` | component | 布局骨架 | `Nova.Controls.NovaLayout` | `GAP` | 6 | 5 | P2 | **B2** |
+| `QHeader.json` | component | 布局骨架 | `Nova.Controls.NovaHeader` | `MAPPED` | 8 | 5 | P2 | **B2** |
+| `QLayout.json` | component | 布局骨架 | `Nova.Controls.NovaLayout` | `MAPPED` | 6 | 4 | P2 | **B2** |
 | `QPage.json` | component | 布局骨架 | `Nova.Controls.NovaPage` | `MAPPED` | 3 | 1 | P2 | **B2** |
-| `QPageContainer.json` | component | 布局骨架 | **无对应类型** | `GAP` | 未展开 1 | 0 | P2 | **B3** |
+| `QPageContainer.json` | component | 布局骨架 | `Nova.Controls.NovaPageContainer` | `GAP` | 1 | 0 | — | **B0** |
 | `QPageScroller.json` | component | 布局骨架 | `Nova.Controls.NovaPageScroller` | `MAPPED` | 7 | 0 | — | **B0** |
 | `QPageSticky.json` | component | 布局骨架 | `Nova.Controls.NovaPageSticky` | `MAPPED` | 4 | 0 | — | **B0** |
 | `QSpace.json` | component | 布局骨架 | `Nova.Controls.NovaSpace` | `GAP` | 未展开 0 | 0 | — | **B0** |
@@ -90,7 +90,7 @@
 | `QChatMessage.json` | component | 容器列表 | `Nova.Controls.NovaChatMessage` | `MAPPED` | 18 | 0 | — | **B0** |
 | `QCheckbox.json` | component | 表单输入 | `Nova.Controls.NovaCheckbox` | `MAPPED` | 23 | 3 | P2 | **B2** |
 | `QChip.json` | component | 表单输入 | `Nova.Controls.NovaChip` | `MAPPED` | 25 | 14 | P2 | **B2** |
-| `QCircularProgress.json` | component | 反馈进度 | **无对应类型** | `GAP` | 未展开 17 | 0 | P2 | **B3** |
+| `QCircularProgress.json` | component | 反馈进度 | `Nova.Controls.NovaCircularProgress` | `MAPPED` | 17 | 1 | P2 | **B2** |
 | `QColor.json` | component | 表单输入 | **无对应类型** | `GAP` | 未展开 18 | 0 | P2 | **B3** |
 | `QDate.json` | component | 表单输入 | `Nova.Controls.NovaDate` | `MAPPED` | 41 | 22 | P2 | **B2** |
 | `QDialog.json` | component | 弹层浮层 | `Nova.Controls.NovaDialogShell` | `MAPPED` | 33 | 12 | P2 | **B2** |
@@ -99,7 +99,7 @@
 | `QFab.json` | component | 按钮操作 | `Nova.Controls.NovaFab` | `MAPPED` | 42 | 11 | P2 | **B2** |
 | `QFabAction.json` | component | 按钮操作 | `Nova.Controls.NovaFabAction` | `MAPPED` | 27 | 10 | P2 | **B2** |
 | `QField.json` | component | 表单输入 | `Nova.Controls.NovaField` | `MAPPED` | 57 | 13 | P1 | **B1** |
-| `QFile.json` | component | 表单输入 | **无对应类型** | `GAP` | 未展开 77 | 0 | P2 | **B3** |
+| `QFile.json` | component | 表单输入 | `Nova.Controls.NovaFile` | `MAPPED` | 77 | 51 | P2 | **B2** |
 | `QForm.json` | component | 表单输入 | `Nova.Controls.NovaForm` | `MAPPED` | 15 | 6 | P2 | **B2** |
 | `QFormChildMixin.json` | component | 表单输入 | **无对应类型** | `GAP` | 未展开 2 | 0 | P2 | **B3** |
 | `QIcon.json` | component | 容器列表 | `Nova.Controls.NovaIcon` | `MAPPED` | 7 | 4 | P2 | **B2** |
@@ -177,7 +177,7 @@
 | `QTooltip.json` | component | 弹层浮层 | `Nova.Controls.NovaTooltip` | `MAPPED` | 25 | 9 | P2 | **B2** |
 | `QTr.json` | component | 数据展示 | `Nova.Controls.NovaTr` | `GAP` | 4 | 3 | P2 | **B2** |
 | `QTree.json` | component | 数据展示 | `Nova.Controls.NovaTree` | `MAPPED` | 58 | 33 | P2 | **B2** |
-| `QUploader.json` | component | 表单输入 | **无对应类型** | `GAP` | 未展开 50 | 0 | P2 | **B3** |
+| `QUploader.json` | component | 表单输入 | `Nova.Controls.NovaUploader` | `MAPPED` | 50 | 25 | P2 | **B2** |
 | `QUploaderAddTrigger.json` | component | 表单输入 | **无对应类型** | `GAP` | 未展开 0 | 0 | P2 | **B3** |
 | `QVideo.json` | component | 媒体轮播 | `Nova.Controls.NovaVideo` | `MAPPED` | 6 | 3 | P2 | **B2** |
 | `QVirtualScroll.json` | component | 数据展示 | `Nova.Controls.NovaVirtualScroll` | `MAPPED` | 30 | 27 | P2 | **B2** |
@@ -225,29 +225,27 @@
 | `Screen.json` | plugin | 平台插件 | `Nova.Services.NovaScreen` | `MAPPED` | 18 | 11 | P2 | **B2** |
 | `SessionStorage.json` | plugin | 平台插件 | **无对应类型** | `GAP` | 未展开 13 | 0 | P2 | **B3** |
 
-## 3. 组件级缺口专表（45 条 NO_NOVA_COUNTERPART）
+## 3. 组件级缺口专表（41 条 NO_NOVA_COUNTERPART）
 
-> 这些上游条目在冻结面 155 类型中无对应类型。逐项成员未展开（合计 291 项），需先逐条判定「新增组件 / N/A 理由码」，再决定是否立项——**不直接等于要做 45 个组件**。
+> 这些上游条目在冻结面 161 类型中无对应类型。逐项成员未展开（合计 146 项），需先逐条判定「新增组件 / N/A 理由码」，再决定是否立项——**不直接等于要做 41 个组件**。
 
 | 功能族 | 条数 | 代表条目 |
 |---|---|---|
 | 加载指示器族 | **22** | `QSpinnerAudio`, `QSpinnerBall`, `QSpinnerBars`, `QSpinnerBox`, `QSpinnerClock` |
 | 平台插件 | **12** | `AddressbarColor`, `AppFullscreen`, `AppNetwork`, `AppVisibility`, `AppWakeLock` |
-| 表单输入 | **5** | `QColor`, `QFile`, `QFormChildMixin`, `QUploader`, `QUploaderAddTrigger` |
 | 行为指令 | **4** | `DropZone`, `Mutation`, `Resize`, `Scroll` |
-| 反馈进度 | **1** | `QCircularProgress` |
-| 布局骨架 | **1** | `QPageContainer` |
+| 表单输入 | **3** | `QColor`, `QFormChildMixin`, `QUploaderAddTrigger` |
 
 ## 4. 批次聚合与建议（批次是建议，不是立项）
 
 | 批次 | 名称 | 优先级 | 条目 | 成员级 GAP | 组件级缺口 | 说明 |
 |---|---|---|---|---|---|---|
 | **B1** | 封版前置 · P0 集欠账清零 | P1 | 12 | 216 | 0 | D1 目标函数指向：适用域内 P0 100% 机检固化，是封版门禁前置。 |
-| **B3** | 组件级归属判定 | P2 | 45 | 0 | 45 | 53 条上游条目在冻结面 147 类型中无对应类型；先逐条判定「新增组件 / N/A 理由码」，再决定是否立项。 |
-| **B2** | 语义补登记与成员级欠账 | P2 | 72 | 604 | 0 | 含语义等价但未登记映射的项（variant 承接 square/rounded、主题令牌承接 *-color 等）。P2 只补登记、不放宽口径；GAP 是保守下界。 |
-| **B0** | 已解释 · 维持 | — | 27 | 0 | 0 | 无 GAP 的条目，维持现有归属判定即可。 |
+| **B3** | 组件级归属判定 | P2 | 41 | 0 | 41 | 53 条上游条目在冻结面 147 类型中无对应类型；先逐条判定「新增组件 / N/A 理由码」，再决定是否立项。 |
+| **B2** | 语义补登记与成员级欠账 | P2 | 75 | 677 | 0 | 含语义等价但未登记映射的项（variant 承接 square/rounded、主题令牌承接 *-color 等）。P2 只补登记、不放宽口径；GAP 是保守下界。 |
+| **B0** | 已解释 · 维持 | — | 28 | 0 | 0 | 无 GAP 的条目，维持现有归属判定即可。 |
 
-> **口径守恒**：四个批次的成员级 GAP 求和 = 820（与矩阵一致）；组件级缺口条目求和 = 45。B1 是 D1 目标函数（适用域内 P0 100% 机检固化）的封版前置，B2 只补登记不放宽口径，B3 先做归属判定。**全部须 CSA 拍板后才立项**。
+> **口径守恒**：四个批次的成员级 GAP 求和 = 893（与矩阵一致）；组件级缺口条目求和 = 41。B1 是 D1 目标函数（适用域内 P0 100% 机检固化）的封版前置，B2 只补登记不放宽口径，B3 先做归属判定。**全部须 CSA 拍板后才立项**。
 
 ## 5. 面外未纳入层（dist/api 之外，如实列出）
 
@@ -263,11 +261,11 @@
 ## 6. 未竟事项（列出 ≠ 完现 P2）
 
 - **本轮只做**：逐条台账 + 批次建议 + 面外清单 + 机检固化；`docs/PARITY_BREADTH.md` 已挂 nav。
-- **未做（须 CSA 立项）**：`parity/baseline.json` 棘轮基线（覆盖率只升不降）、站点 parity dashboard、门禁阈值提升、45 条逐条归属判定、面外层基线（L0/L5/L6）、820 项 GAP 逐项收敛。
+- **未做（须 CSA 立项）**：`parity/baseline.json` 棘轮基线（覆盖率只升不降）、站点 parity dashboard、门禁阈值提升、41 条逐条归属判定、面外层基线（L0/L5/L6）、893 项 GAP 逐项收敛。
 - **未做（已核定的 D3 节奏，见 `docs/PARITY_CADENCE.md`）**：`--online` 双源实现、`nova_mcp.py::check_updates` 升级、每周定时自动化（须 CSA 单独授权）。
 - **升 pin 独立议题**：D4 下 `pinned` 保持 2.35.5；`gen_upstream_baseline.py --apply` 仍 rc 2。
-- **本层边界**：本台账只读现行矩阵与 `nova-api-1.14.0.json`（155 类型），不改 QML / 不改冻结面；冻结面版本由生成器自动探测，不硬编码。
+- **本层边界**：本台账只读现行矩阵与 `nova-api-2.0.0.json`（161 类型），不改 QML / 不改冻结面；冻结面版本由生成器自动探测，不硬编码。
 
 ---
 
-*签名 `8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d` · 由 `gen_parity_breadth.py` 生成，`check_parity_ops.py` 校验。*
+*签名 `b0171731b0b040ecacf51029b8941cb1c68970617749f9afabdbac43495457ac` · 由 `gen_parity_breadth.py` 生成，`check_parity_ops.py` 校验。*

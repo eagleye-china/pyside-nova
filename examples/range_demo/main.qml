@@ -1,4 +1,5 @@
 // examples/range_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaRange · Quasar Usage 17 节「逐节真交互」标杆页（第⑥批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,94 +15,38 @@ Item {
     readonly property string componentName: "NovaRange"
     readonly property var sections: ["Standard", "Vertical", "With inner min/max", "Range width limits v2.26+", "With step", "With label", "Markers", "Marker labels", "Other customizations", "Dragging range", "Lazy input", "Null values", "Reverse", "Force dark mode", "Readonly and disable", "With QItem", "Native form submit"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17]
+        st.probes = [
+            { get: function() { return "1:" + "sp=" + (rg1.step) } },
+            { get: function() { return "2:" + "vt=" + (rg2.vertical) } },
+            { get: function() { return "3:" + "mn=" + (rg3.min) } },
+            { get: function() { return "4:" + "mr=" + (rg4.maxRange) } },
+            { get: function() { return "5:" + "sn=" + (rg5.snap) } },
+            { get: function() { return "6:" + "lb=" + (rg6.label) } },
+            { get: function() { return "7:" + "mk=" + (rg7.markers) } },
+            { get: function() { return "8:" + "ml=" + (rg8.markerLabels) } },
+            { get: function() { return "9:" + "ts=" + (rg9.trackSize) } },
+            { get: function() { return "10:" + "dr=" + (rg10.dragRange) } },
+            { get: function() { return "11:" + "li=" + (rg11.lazyInput) } },
+            { get: function() { return "12:" + "nv=" + (rg12.nullValues) } },
+            { get: function() { return "13:" + "rv=" + (rg13.reverse) } },
+            { get: function() { return "14:" + "dk=" + (rg14.dark) } },
+            { get: function() { return "15:" + "ds=" + (rg15.disable) } },
+            { get: function() { return "16:" + "lv=" + (rg16.leftLabelValue) } },
+            { get: function() { return "17:" + "ht=" + (rg17.hint) } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int c5: 0
-        property int c6: 0
-        property int c7: 0
-        property int c8: 0
-        property int c9: 0
-        property int c10: 0
-        property int c11: 0
-        property int c12: 0
-        property int c13: 0
-        property int c14: 0
-        property int c15: 0
-        property int c16: 0
-        property int c17: 0
-        property int hits: 0
+        count: 17
+        steps: [3, 2, 3, 3, 2, 2, 3, 3, 3, 2, 2, 2, 2, 2, 2, 3, 3]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%2 }
-    function s3() { st.c3=(st.c3+1)%3 }
-    function s4() { st.c4=(st.c4+1)%3 }
-    function s5() { st.c5=(st.c5+1)%2 }
-    function s6() { st.c6=(st.c6+1)%2 }
-    function s7() { st.c7=(st.c7+1)%3 }
-    function s8() { st.c8=(st.c8+1)%3 }
-    function s9() { st.c9=(st.c9+1)%3 }
-    function s10() { st.c10=(st.c10+1)%2 }
-    function s11() { st.c11=(st.c11+1)%2 }
-    function s12() { st.c12=(st.c12+1)%2 }
-    function s13() { st.c13=(st.c13+1)%2 }
-    function s14() { st.c14=(st.c14+1)%2 }
-    function s15() { st.c15=(st.c15+1)%2 }
-    function s16() { st.c16=(st.c16+1)%3 }
-    function s17() { st.c17=(st.c17+1)%3 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "sp=" + (rg1.step)
-        case 2: return "2:" + "vt=" + (rg2.vertical)
-        case 3: return "3:" + "mn=" + (rg3.min)
-        case 4: return "4:" + "mr=" + (rg4.maxRange)
-        case 5: return "5:" + "sn=" + (rg5.snap)
-        case 6: return "6:" + "lb=" + (rg6.label)
-        case 7: return "7:" + "mk=" + (rg7.markers)
-        case 8: return "8:" + "ml=" + (rg8.markerLabels)
-        case 9: return "9:" + "ts=" + (rg9.trackSize)
-        case 10: return "10:" + "dr=" + (rg10.dragRange)
-        case 11: return "11:" + "li=" + (rg11.lazyInput)
-        case 12: return "12:" + "nv=" + (rg12.nullValues)
-        case 13: return "13:" + "rv=" + (rg13.reverse)
-        case 14: return "14:" + "dk=" + (rg14.dark)
-        case 15: return "15:" + "ds=" + (rg15.disable)
-        case 16: return "16:" + "lv=" + (rg16.leftLabelValue)
-        case 17: return "17:" + "ht=" + (rg17.hint)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        case 5: s5(); break
-        case 6: s6(); break
-        case 7: s7(); break
-        case 8: s8(); break
-        case 9: s9(); break
-        case 10: s10(); break
-        case 11: s11(); break
-        case 12: s12(); break
-        case 13: s13(); break
-        case 14: s14(); break
-        case 15: s15(); break
-        case 16: s16(); break
-        case 17: s17(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -137,11 +82,11 @@ Item {
                         id: rg1
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        step: [1,5,10][st.c1]
+                        step: [1,5,10][st.at(1)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -156,11 +101,11 @@ Item {
                         id: rg2
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        vertical: st.c2===1
+                        vertical: st.at(2)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -175,11 +120,11 @@ Item {
                         id: rg3
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        min: [0,10,20][st.c3]
+                        min: [0,10,20][st.at(3)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -194,11 +139,11 @@ Item {
                         id: rg4
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        maxRange: [0,30,60][st.c4]
+                        maxRange: [0,30,60][st.at(4)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }
@@ -213,11 +158,11 @@ Item {
                         id: rg5
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        snap: st.c5===1
+                        snap: st.at(5)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
-                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(5) }
+                        NovaChip { text: "c5=" + st.at(5); dense: true; outlined: true }
                     }
                 }
             }
@@ -232,11 +177,11 @@ Item {
                         id: rg6
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        label: st.c6===1
+                        label: st.at(6)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s6() }
-                        NovaChip { text: "c6=" + st.c6; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(6) }
+                        NovaChip { text: "c6=" + st.at(6); dense: true; outlined: true }
                     }
                 }
             }
@@ -251,11 +196,11 @@ Item {
                         id: rg7
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        markers: [false,10,20][st.c7]
+                        markers: [false,10,20][st.at(7)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s7() }
-                        NovaChip { text: "c7=" + st.c7; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(7) }
+                        NovaChip { text: "c7=" + st.at(7); dense: true; outlined: true }
                     }
                 }
             }
@@ -270,11 +215,11 @@ Item {
                         id: rg8
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        markerLabels: [null,['A','B'],['X','Y']][st.c8]
+                        markerLabels: [null,['A','B'],['X','Y']][st.at(8)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s8() }
-                        NovaChip { text: "c8=" + st.c8; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(8) }
+                        NovaChip { text: "c8=" + st.at(8); dense: true; outlined: true }
                     }
                 }
             }
@@ -289,11 +234,11 @@ Item {
                         id: rg9
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        trackSize: [4,8,12][st.c9]
+                        trackSize: [4,8,12][st.at(9)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s9() }
-                        NovaChip { text: "c9=" + st.c9; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(9) }
+                        NovaChip { text: "c9=" + st.at(9); dense: true; outlined: true }
                     }
                 }
             }
@@ -308,11 +253,11 @@ Item {
                         id: rg10
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        dragRange: st.c10===1
+                        dragRange: st.at(10)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s10() }
-                        NovaChip { text: "c10=" + st.c10; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(10) }
+                        NovaChip { text: "c10=" + st.at(10); dense: true; outlined: true }
                     }
                 }
             }
@@ -327,11 +272,11 @@ Item {
                         id: rg11
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        lazyInput: st.c11===1
+                        lazyInput: st.at(11)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s11() }
-                        NovaChip { text: "c11=" + st.c11; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(11) }
+                        NovaChip { text: "c11=" + st.at(11); dense: true; outlined: true }
                     }
                 }
             }
@@ -346,11 +291,11 @@ Item {
                         id: rg12
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        nullValues: st.c12===1
+                        nullValues: st.at(12)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s12() }
-                        NovaChip { text: "c12=" + st.c12; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(12) }
+                        NovaChip { text: "c12=" + st.at(12); dense: true; outlined: true }
                     }
                 }
             }
@@ -365,11 +310,11 @@ Item {
                         id: rg13
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        reverse: st.c13===1
+                        reverse: st.at(13)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s13() }
-                        NovaChip { text: "c13=" + st.c13; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(13) }
+                        NovaChip { text: "c13=" + st.at(13); dense: true; outlined: true }
                     }
                 }
             }
@@ -384,11 +329,11 @@ Item {
                         id: rg14
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        dark: st.c14===1
+                        dark: st.at(14)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s14() }
-                        NovaChip { text: "c14=" + st.c14; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(14) }
+                        NovaChip { text: "c14=" + st.at(14); dense: true; outlined: true }
                     }
                 }
             }
@@ -403,12 +348,12 @@ Item {
                         id: rg15
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        disable: st.c15===1
-                        onChanged: st.hits++
+                        disable: st.at(15)===1
+                        onChanged: st.hit()
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s15() }
-                        NovaChip { text: "c15=" + st.c15; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(15) }
+                        NovaChip { text: "c15=" + st.at(15); dense: true; outlined: true }
                     }
                 }
             }
@@ -423,11 +368,11 @@ Item {
                         id: rg16
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        leftLabelValue: ['','L','左'][st.c16]
+                        leftLabelValue: ['','L','左'][st.at(16)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s16() }
-                        NovaChip { text: "c16=" + st.c16; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(16) }
+                        NovaChip { text: "c16=" + st.at(16); dense: true; outlined: true }
                     }
                 }
             }
@@ -442,12 +387,12 @@ Item {
                         id: rg17
                         width: 240; height: 36
                         modelValue: ({min: 20, max: 60})
-                        hint: ['','原生表单','提交'][st.c17]
-                        onValueChanged: function(v){ st.hits++ }
+                        hint: ['','原生表单','提交'][st.at(17)]
+                        onValueChanged: function(v){ st.hit() }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s17() }
-                        NovaChip { text: "c17=" + st.c17; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(17) }
+                        NovaChip { text: "c17=" + st.at(17); dense: true; outlined: true }
                     }
                 }
             }

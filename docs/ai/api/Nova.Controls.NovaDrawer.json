@@ -2,7 +2,7 @@
  "name": "Nova.Controls.NovaDrawer",
  "kind": "component",
  "source": "src/pyside_nova/qml/Nova/Controls/NovaDrawer.qml",
- "description": "NovaDrawer 侧边抽屉：left/right、mini 悬停展开、push/overlay 双模式、breakpoint 自动收起、宽度动画（对标 QDrawer） NovaDrawer —— 侧边抽屉（对标 QDrawer） 用法：作为 NovaLayout 直接子项声明；open 控制展开；mini 模式收起为 miniWidth、悬停临时展开； 宿主宽度 < breakpoint 时自动转 overlay 并收起（对标 QDrawer behavior/breakpoint）",
+ "description": "NovaDrawer 侧边抽屉：left/right、mini 悬停展开、push/overlay 双模式、breakpoint 自动收起、宽度动画（对标 QDrawer） NovaDrawer —— 侧边抽屉（对标 QDrawer） 用法：作为 NovaLayout 直接子项声明；open 控制显示；mini 模式收起为 miniWidth； hovered 只上报悬停状态，是否展开由宿主切 mini（对标 QDrawer @mouseenter/@mouseleave）；",
  "properties": [
   {
    "name": "desktopMobileBehavior",
@@ -10,7 +10,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Desktop and mobile behavior · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
-   "line": 15
+   "line": 16
   },
   {
    "name": "keyboardDismissal",
@@ -18,7 +18,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Keyboard dismissal · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 16
+   "line": 17
   },
   {
    "name": "responsibilities",
@@ -26,7 +26,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Your responsibilities · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
-   "line": 17
+   "line": 18
   },
   {
    "name": "t38CapsNovaDrawer",
@@ -34,7 +34,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 19
+   "line": 20
   },
   {
    "name": "side",
@@ -42,7 +42,7 @@
    "readonly": false,
    "default": ": \"left\"",
    "doc": "left | right（逻辑侧；RTL 下 effectiveSide 自动镜像）",
-   "line": 28
+   "line": 29
   },
   {
    "name": "effectiveSide",
@@ -50,7 +50,7 @@
    "readonly": true,
    "default": ":",
    "doc": null,
-   "line": 30
+   "line": 31
   },
   {
    "name": "size",
@@ -58,7 +58,7 @@
    "readonly": false,
    "default": ": 280",
    "doc": "展开宽度（width 由展开状态驱动）",
-   "line": 32
+   "line": 33
   },
   {
    "name": "mini",
@@ -66,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "mini 模式：收起为 miniWidth，悬停临时展开",
-   "line": 33
+   "line": 34
   },
   {
    "name": "miniWidth",
@@ -74,7 +74,7 @@
    "readonly": false,
    "default": ": 64",
    "doc": null,
-   "line": 34
+   "line": 35
   },
   {
    "name": "overlay",
@@ -82,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "悬浮模式（不推挤页面区）",
-   "line": 35
+   "line": 36
   },
   {
    "name": "breakpoint",
@@ -90,7 +90,7 @@
    "readonly": false,
    "default": ": 1024",
    "doc": "宿主宽度小于该值 → 强制 overlay + 收起",
-   "line": 36
+   "line": 37
   },
   {
    "name": "autoCollapse",
@@ -98,7 +98,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "跨过 breakpoint 时是否自动收起",
-   "line": 37
+   "line": 38
   },
   {
    "name": "bordered",
@@ -106,15 +106,15 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 38
+   "line": 39
   },
   {
    "name": "open",
    "type": "bool",
    "readonly": false,
    "default": ": true",
-   "doc": "展开状态（mini 模式下表示\"固定展开\"）",
-   "line": 39
+   "doc": "显示状态（对标 QDrawer v-model；mini 模式下宽度由 mini 决定）",
+   "line": 40
   },
   {
    "name": "tint",
@@ -122,7 +122,39 @@
    "readonly": false,
    "default": ": NovaTheme.surface",
    "doc": null,
-   "line": 41
+   "line": 42
+  },
+  {
+   "name": "elevated",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 49
+  },
+  {
+   "name": "showIfAbove",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 50
+  },
+  {
+   "name": "padding",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 51
+  },
+  {
+   "name": "bg",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 52
   },
   {
    "name": "layoutWidth",
@@ -130,7 +162,7 @@
    "readonly": true,
    "default": ": parent ? parent.width : NovaScreen.width",
    "doc": null,
-   "line": 47
+   "line": 59
   },
   {
    "name": "belowBreakpoint",
@@ -138,7 +170,7 @@
    "readonly": true,
    "default": ": layoutWidth < breakpoint",
    "doc": null,
-   "line": 48
+   "line": 60
   },
   {
    "name": "effectiveOverlay",
@@ -146,23 +178,23 @@
    "readonly": true,
    "default": ": overlay || belowBreakpoint",
    "doc": null,
-   "line": 49
+   "line": 61
   },
   {
    "name": "expanded",
    "type": "bool",
    "readonly": true,
-   "default": ": mini ? (hovered || open) : open",
+   "default": ": open && !mini",
    "doc": null,
-   "line": 50
+   "line": 67
   },
   {
    "name": "hovered",
    "type": "bool",
    "readonly": false,
    "default": ": false",
-   "doc": null,
-   "line": 52
+   "doc": "悬停状态上报（宿主据此切 mini；不擅自展开）",
+   "line": 69
   }
  ],
  "signals": [],

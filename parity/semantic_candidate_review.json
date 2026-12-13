@@ -1,0 +1,544 @@
+{
+  "schema": "nova-semantic-candidate-review/1",
+  "authoredBy": "CSA 2026-12-12 22:01「先补完 B 档 5 项语义再做模板…把该做的工作、该完成的任务都做了，不留空白、遗憾」",
+  "status": "reviewed / zero confirmed gap",
+  "legalSources": {
+    "candidates": "parity/usage_gaps.json::classified[layer=TRUE_GAP_CANDIDATE]",
+    "nova": "api/nova-api-2.0.0.json::types",
+    "source": "src/pyside_nova/qml/Nova/Controls/NovaSplitter.qml（Keys.on*Pressed + stepBy）、NovaTabs/NovaTabPanels/NovaToolbar 冻结面"
+  },
+  "honestyBoundary": [
+    "0 个确认功能缺失 ≠ 宣称逐像素复刻官方示例；组合用例未做演示页复刻，仅核验能力可兑现。",
+    "核验结论属人工判定，证据命中与否由冻结清单机读计数，两者分开陈述。",
+    "补同义词法源可提升机检命中率，属治理口径议题，不在本轮改动范围（不动 usage_rules.json，避免无谓签名波动）。"
+  ],
+  "summary": {
+    "units": 25,
+    "types": 7,
+    "byDisposition": {
+      "NAME_GAP": 5,
+      "FRAMEWORK_SPECIFIC": 11,
+      "DOC_SHARED": 9
+    },
+    "confirmedFunctionalGaps": 0,
+    "allEvidenceFound": true,
+    "note": "force-resign 重算后候选池由 14 单元/5 类型前移至 25 单元/7 类型；本轮逐项源码/冻结面核验后 0 个确认功能缺失，归 NAME_GAP / DOC_SHARED / FRAMEWORK_SPECIFIC（后端示例与 Vue 机制）。"
+  },
+  "units": [
+    {
+      "upstream": "QBtnDropdown",
+      "nova": "Nova.Controls.NovaBtnDropdown",
+      "title": "Other",
+      "docsUrl": "https://v2.quasar.dev/vue-components/button-dropdown",
+      "disposition": "NAME_GAP",
+      "evidence": [
+        {
+          "name": "modelValue",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "show()",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "hide()",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "toggle()",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "split",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "cover",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "persistent",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "空泛标题无具体能力词，机检必然未命中；NovaBtnDropdown 已覆盖下拉主要契约。"
+    },
+    {
+      "upstream": "QFile",
+      "nova": "Nova.Controls.NovaFile",
+      "title": "Decorators",
+      "docsUrl": "https://v2.quasar.dev/vue-components/file",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "NovaFile",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "Vue 装饰器/组合语法示例；NovaFile 以 modelValue/multiple/maxFiles 承载文件选择能力。"
+    },
+    {
+      "upstream": "QFile",
+      "nova": "Nova.Controls.NovaFile",
+      "title": "Counters",
+      "docsUrl": "https://v2.quasar.dev/vue-components/file",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "ro fileCount:int",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "Quasar counter 为 Vue slot；Nova 以 ro fileCount 只读量等价兑现计数。"
+    },
+    {
+      "upstream": "QLinearProgress",
+      "nova": "Nova.Controls.NovaLinearProgress",
+      "title": "Determined state",
+      "docsUrl": "https://v2.quasar.dev/vue-components/linear-progress",
+      "disposition": "NAME_GAP",
+      "evidence": [
+        {
+          "name": "modelValue:real",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "indeterminate:bool",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "Quasar 确定态由 value/model-value 驱动；Nova 有 modelValue:real 与 indeterminate:bool，仅 determined 同义词未登记。"
+    },
+    {
+      "upstream": "QLinearProgress",
+      "nova": "Nova.Controls.NovaLinearProgress",
+      "title": "Reversed",
+      "docsUrl": "https://v2.quasar.dev/vue-components/linear-progress",
+      "disposition": "NAME_GAP",
+      "evidence": [
+        {
+          "name": "reverse:bool",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "reverse 与 Reversed 同义，能力已在。"
+    },
+    {
+      "upstream": "QRating",
+      "nova": "Nova.Controls.NovaRating",
+      "title": "Floating number",
+      "docsUrl": "https://v2.quasar.dev/vue-components/rating",
+      "disposition": "NAME_GAP",
+      "evidence": [
+        {
+          "name": "modelValue:real",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "quantize(v)",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "tapAt(i, ratio)",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "ro step:real",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "浮点评分由 real 型 modelValue + quantize/tapAt 比率接线兑现。"
+    },
+    {
+      "upstream": "QRouteTab",
+      "nova": "Nova.Controls.NovaRouteTab",
+      "title": "Outside, inside and visible on mobile arrows",
+      "docsUrl": "https://v2.quasar.dev/vue-components/tabs",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "NovaTabs.outsideArrows:bool",
+          "kind": "cross-type",
+          "found": true
+        },
+        {
+          "name": "NovaTabs.mobileArrows:bool",
+          "kind": "cross-type",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "箭头能力属 tabs 容器；QRouteTab 与 QTabs 共用同一文档页，候选挂在 NovaRouteTab 上是文档复用归因。"
+    },
+    {
+      "upstream": "QRouteTab",
+      "nova": "Nova.Controls.NovaRouteTab",
+      "title": "Vertical",
+      "docsUrl": "https://v2.quasar.dev/vue-components/tabs",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "NovaTabs.vertical:bool",
+          "kind": "cross-type",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "vertical 属 tabs 容器，能力已在。"
+    },
+    {
+      "upstream": "QRouteTab",
+      "nova": "Nova.Controls.NovaRouteTab",
+      "title": "Dense",
+      "docsUrl": "https://v2.quasar.dev/vue-components/tabs",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "NovaTabs.dense:bool",
+          "kind": "cross-type",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "dense 属 tabs 容器，能力已在。"
+    },
+    {
+      "upstream": "QRouteTab",
+      "nova": "Nova.Controls.NovaRouteTab",
+      "title": "Alignment",
+      "docsUrl": "https://v2.quasar.dev/vue-components/tabs",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "NovaTabs.align:string",
+          "kind": "cross-type",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "align 属 tabs 容器，能力已在。"
+    },
+    {
+      "upstream": "QRouteTab",
+      "nova": "Nova.Controls.NovaRouteTab",
+      "title": "With dropdown",
+      "docsUrl": "https://v2.quasar.dev/vue-components/tabs",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "NovaBtnDropdown",
+          "kind": "type-exists",
+          "found": true
+        },
+        {
+          "name": "NovaTabs",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "文档组合用例（tab + 下拉），两组件均在冻结面，可组合。"
+    },
+    {
+      "upstream": "QRouteTab",
+      "nova": "Nova.Controls.NovaRouteTab",
+      "title": "On QToolbar",
+      "docsUrl": "https://v2.quasar.dev/vue-components/tabs",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "NovaToolbar",
+          "kind": "type-exists",
+          "found": true
+        },
+        {
+          "name": "NovaTabs",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "文档组合用例（QTabs 放 QToolbar 内），Qt Quick 侧容器嵌套可兑现。"
+    },
+    {
+      "upstream": "QRouteTab",
+      "nova": "Nova.Controls.NovaRouteTab",
+      "title": "Dynamic update",
+      "docsUrl": "https://v2.quasar.dev/vue-components/tabs",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "NovaTabs.modelValue:var",
+          "kind": "cross-type",
+          "found": true
+        },
+        {
+          "name": "NovaTabs.ro count:int",
+          "kind": "cross-type",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "动态更新属容器 model 接线，容器能力已具备。"
+    },
+    {
+      "upstream": "QRouteTab",
+      "nova": "Nova.Controls.NovaRouteTab",
+      "title": "Along with QTabsPanel",
+      "docsUrl": "https://v2.quasar.dev/vue-components/tabs",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "NovaTabPanels",
+          "kind": "type-exists",
+          "found": true
+        },
+        {
+          "name": "NovaTabPanels.goTo(target, animate)",
+          "kind": "cross-type",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "文档组合用例，面板容器与联动方法均在冻结面。"
+    },
+    {
+      "upstream": "QSplitter",
+      "nova": "Nova.Controls.NovaSplitter",
+      "title": "Embedded",
+      "docsUrl": "https://v2.quasar.dev/vue-components/splitter",
+      "disposition": "DOC_SHARED",
+      "evidence": [
+        {
+          "name": "before:alias",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "after:alias",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "嵌套 splitter 属组合用例，before/after 默认槽可接受任意内容。"
+    },
+    {
+      "upstream": "QSplitter",
+      "nova": "Nova.Controls.NovaSplitter",
+      "title": "Keyboard navigation",
+      "docsUrl": "https://v2.quasar.dev/vue-components/splitter",
+      "disposition": "NAME_GAP",
+      "evidence": [
+        {
+          "name": "stepBy(delta)",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "separatorAriaLabel:string",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "NovaSplitter.qml 已挂 Keys.onLeft/Right/Up/DownPressed 四个处理器并调用 stepBy，能力已在；标题词与 stepBy/Keys 不同义。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "Factory function",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "url:url",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "method:string",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "headers:var",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "formFields:var",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "uploadRequested(var files, var cfg)",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "Quasar factory 为函数式上传注入（Vue 机制）；Nova 以 url/method/headers/formFields + uploadRequested 信号与配置对象等价承载，函数式注入形态不对标。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "Slots",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "files:var",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "status:string",
+          "kind": "own-member",
+          "found": true
+        },
+        {
+          "name": "ro uploading:bool",
+          "kind": "own-member",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "QUploader 的 header/list 为 Vue scoped slot；Qt Quick 无对等，Nova 以 files/status/uploading 数据驱动。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "Node.js",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "NovaUploader",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "官方 Usage 的服务端后端示例（Node.js），Qt Quick 桌面组件库无对等、不造组件。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "ASP.NET MVC/Core",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "NovaUploader",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "官方 Usage 的服务端后端示例（ASP.NET），面外。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "Spring",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "NovaUploader",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "官方 Usage 的服务端后端示例（Spring），面外。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "PHP/Laravel",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "NovaUploader",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "官方 Usage 的服务端后端示例（PHP/Laravel），面外。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "Python/Flask",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "NovaUploader",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "官方 Usage 的服务端后端示例（Python/Flask），面外。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "Julia/Genie",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "NovaUploader",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "官方 Usage 的服务端后端示例（Julia/Genie），面外。"
+    },
+    {
+      "upstream": "QUploader",
+      "nova": "Nova.Controls.NovaUploader",
+      "title": "Perl/Mojolicious",
+      "docsUrl": "https://v2.quasar.dev/vue-components/uploader",
+      "disposition": "FRAMEWORK_SPECIFIC",
+      "evidence": [
+        {
+          "name": "NovaUploader",
+          "kind": "type-exists",
+          "found": true
+        }
+      ],
+      "evidenceAllFound": true,
+      "note": "官方 Usage 的服务端后端示例（Perl/Mojolicious），面外。"
+    }
+  ]
+}

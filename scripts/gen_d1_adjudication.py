@@ -48,7 +48,13 @@ USAGE_PATH = ROOT / "parity" / "usage_matrix.json"
 BEHAVIOR_PATH = ROOT / "parity" / "behavior_matrix.json"
 OUT_PATH = ROOT / "parity" / "d1_adjudication.json"
 VIEW_PATH = ROOT / "reports" / "D1_ADJUDICATION.md"
-BASELINE_PATH = ROOT / "parity" / "archive" / "d1-adjudication-baseline-t43.json"
+def _baseline_path():
+    """T71 calibration：现行基线由法源 t71_baseline 指定；t43 保留史料不回改。"""
+    r = json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    return ROOT / r.get("t71_baseline", "parity/archive/d1-adjudication-baseline-t43.json")
+
+
+BASELINE_PATH = _baseline_path()
 QML_ROOT = ROOT / "src" / "pyside_nova" / "qml"
 UP_DIR = ROOT / "upstream" / "cache" / "api-2.35.5"
 
@@ -422,7 +428,10 @@ def check() -> int:
         errs.append("d1 快照记录的 matrix 签名与归档基线不一致（疑被改写）")
     # 4 冻结面史料快照自洽（不要求现盘复现；现盘由 API 门禁 / ratchet 独立校验）
     snap = cur["sources"]
-    if (snap.get("nova_freeze_types") != 147
+    _named = ROOT / "api" / str(snap.get("nova_freeze", ""))
+    _named_types = len(read_json(_named)["types"]) if _named.exists() else -1
+    if (snap.get("nova_freeze_types") != _named_types
+            or snap.get("nova_freeze_types") != rules.get("t71_freeze_types", _named_types)
             or not isinstance(snap.get("nova_freeze_fingerprint"), str)
             or len(snap["nova_freeze_fingerprint"]) != 16
             or not snap.get("nova_freeze", "").startswith("nova-api-")):
@@ -510,13 +519,13 @@ def main(argv: list[str] | None = None) -> int:
         BASELINE_PATH.parent.mkdir(parents=True, exist_ok=True)
         baseline = {
             "schema": "nova-d1-adjudication-baseline/1",
-            "task": "T43 / S3 D1 收口",
+            "task": "T71 / 2.0 第二批 B 档语义补齐重锚",
             "matrix_signature": doc["sources"]["matrix_signature"],
             "d1_signature": doc["signature"],
             "total": s["total"],
             "by_verdict": s["by_verdict"],
             "metrics": s["metrics"],
-            "note": "棘轮基线：D1 可解释 265/265 只升不降；本层不回写既有矩阵，故 test_frozen 以现读值为基线（零增量）。",
+            "note": "T71 现行棘轮基线（CSA 2026-12-12「不留空白」+ T71 calibration）：P0 缺口 265 → 216，全量 216/216 可解释只升不降；t43 史料基线不回改。本层不回写既有矩阵，test_frozen 以现读值为基线（零增量）。",
         }
         BASELINE_PATH.write_text(json.dumps(baseline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"[d1] --apply 写入 {OUT_PATH.name} / {VIEW_PATH.name} / {BASELINE_PATH.name}")

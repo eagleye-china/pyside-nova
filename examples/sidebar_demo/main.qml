@@ -1,4 +1,5 @@
 // examples/sidebar_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaSidebar · Usage 2 节「逐节真交互」标杆页（第⑩批续批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -15,34 +16,27 @@ Item {
     readonly property string componentName: "NovaSidebar"
     readonly property var sections: ["Understanding the “view” prop", "Containerized QLayout"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2]
+        st.probes = [
+            { get: function() { return "1:" + sb1.sidebarCollapsed } },
+            { get: function() { return "2:" + sb2.sidebarSize + "/h=" + st.hits } }
+        ]
+        st.effects = [
+            null,
+            function() { sb2.toggleSidebar() }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int hits: 0
+        count: 2
+        steps: [2, 3]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%2 }
-    function s2() { st.c2=(st.c2+1)%3; sb2.toggleSidebar() }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + sb1.sidebarCollapsed
-        case 2: return "2:" + sb2.sidebarSize + "/h=" + st.hits
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -78,12 +72,12 @@ Item {
                         id: sb1
                         width: 340
                         height: 140
-                        sidebarCollapsed: st.c1===1
+                        sidebarCollapsed: st.at(1)===1
                         contentSlot: Text { anchors.fill: parent; text: "侧栏主内容"; color: NovaTheme.textColor; font.pixelSize: NovaTheme.fontS }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -98,13 +92,13 @@ Item {
                         id: sb2
                         width: 340
                         height: 140
-                        sidebarSize: [200,260,320][st.c2]
-                        onSidebarToggled: function(collapsed) { st.hits++ }
+                        sidebarSize: [200,260,320][st.at(2)]
+                        onSidebarToggled: function(collapsed) { st.hit() }
                         contentSlot: Text { anchors.fill: parent; text: "侧栏主内容"; color: NovaTheme.textColor; font.pixelSize: NovaTheme.fontS }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }

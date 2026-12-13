@@ -1,4 +1,5 @@
 // examples/popup_edit_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaPopupEdit · Quasar Usage 7 节「逐节真交互」标杆页（第④批续批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,53 +15,28 @@ Item {
     readonly property string componentName: "NovaPopupEdit"
     readonly property var sections: ["Standalone", "With QTable", "Customizing", "Persistent and with buttons", "The default slot", "Textarea / QEditor", "Validation"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7]
+        st.probes = [
+            { get: function() { return "1:" + "sa=" + (pe1.standalone) } },
+            { get: function() { return "2:" + "qt=" + (pe2.qtable) } },
+            { get: function() { return "3:" + "t=" + (pe3.title) } },
+            { get: function() { return "4:" + "b=" + (pe4.buttons) } },
+            { get: function() { return "5:" + "s=" + (pe5.slot) + "/" + "n=" + (st.at(5)) } },
+            { get: function() { return "6:" + "te=" + (pe6.textareaQeditor) } },
+            { get: function() { return "7:" + "v=" + (pe7.validation) } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int c5: 0
-        property int c6: 0
-        property int c7: 0
+        count: 7
+        steps: [2, 2, 3, 2, 2, 2, 2]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%2 }
-    function s2() { st.c2=(st.c2+1)%2 }
-    function s3() { st.c3=(st.c3+1)%3 }
-    function s4() { st.c4=(st.c4+1)%2 }
-    function s5() { st.c5=(st.c5+1)%2 }
-    function s6() { st.c6=(st.c6+1)%2 }
-    function s7() { st.c7=(st.c7+1)%2 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "sa=" + (pe1.standalone)
-        case 2: return "2:" + "qt=" + (pe2.qtable)
-        case 3: return "3:" + "t=" + (pe3.title)
-        case 4: return "4:" + "b=" + (pe4.buttons)
-        case 5: return "5:" + "s=" + (pe5.slot) + "/" + "n=" + (st.c5)
-        case 6: return "6:" + "te=" + (pe6.textareaQeditor)
-        case 7: return "7:" + "v=" + (pe7.validation)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        case 5: s5(); break
-        case 6: s6(); break
-        case 7: s7(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -95,11 +71,11 @@ Item {
                     NovaPopupEdit {
                         id: pe1
                         width: parent.width; height: 56
-                        standalone: st.c1===1
+                        standalone: st.at(1)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -113,11 +89,11 @@ Item {
                     NovaPopupEdit {
                         id: pe2
                         width: parent.width; height: 56
-                        qtable: st.c2===1
+                        qtable: st.at(2)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -131,11 +107,11 @@ Item {
                     NovaPopupEdit {
                         id: pe3
                         width: parent.width; height: 56
-                        title: ['','Edit','Modify'][st.c3]
+                        title: ['','Edit','Modify'][st.at(3)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -149,11 +125,11 @@ Item {
                     NovaPopupEdit {
                         id: pe4
                         width: parent.width; height: 56
-                        buttons: st.c4===1
+                        buttons: st.at(4)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }
@@ -162,16 +138,16 @@ Item {
                 id: c5; pal: demoRoot.pal
                 title: "05 · The default slot"
                 note: "Quasar QPopupEdit · The default slot → slot 集成位与状态位读回（Vue 默认槽 Qt 无 1:1）。"
-                status: "c5=" + "s=" + (pe5.slot) + "/" + "n=" + (st.c5)
+                status: "c5=" + "s=" + (pe5.slot) + "/" + "n=" + (st.at(5))
                 Column { width: parent.width; spacing: 8
                     NovaPopupEdit {
                         id: pe5
                         width: parent.width; height: 56
-                        slot: st.c5===1 ? 'default' : null
+                        slot: st.at(5)===1 ? 'default' : null
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
-                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(5) }
+                        NovaChip { text: "c5=" + st.at(5); dense: true; outlined: true }
                     }
                 }
             }
@@ -185,11 +161,11 @@ Item {
                     NovaPopupEdit {
                         id: pe6
                         width: parent.width; height: 56
-                        textareaQeditor: st.c6===1
+                        textareaQeditor: st.at(6)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s6() }
-                        NovaChip { text: "c6=" + st.c6; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(6) }
+                        NovaChip { text: "c6=" + st.at(6); dense: true; outlined: true }
                     }
                 }
             }
@@ -203,11 +179,11 @@ Item {
                     NovaPopupEdit {
                         id: pe7
                         width: parent.width; height: 56
-                        validation: st.c7===1 ? 'required' : ''
+                        validation: st.at(7)===1 ? 'required' : ''
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s7() }
-                        NovaChip { text: "c7=" + st.c7; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(7) }
+                        NovaChip { text: "c7=" + st.at(7); dense: true; outlined: true }
                     }
                 }
             }

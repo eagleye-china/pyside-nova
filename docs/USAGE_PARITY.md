@@ -2,7 +2,7 @@
 
 > 生成物，禁手改。法源：`upstream/usage-manifest-2.35.5.json`（真实抓取）
 > + `parity/matrix.json`（nova 映射）+ `api` 冻结面（能力词）+ `parity/usage_rules.json`（手写规则）。
-> 签名 `dfe335b52172639c…` · pinned 2.35.5 · nova-api-1.19.0.json
+> 签名 `a64b26d92fdf5281…` · pinned 2.35.5 · nova-api-2.0.0.json
 
 ## 口径（诚实边界，零虚报）
 
@@ -17,14 +17,14 @@
 | 指标 | 值 |
 |---|---|
 | Quasar 项 | 156 |
-| 有 Nova 对应类型 | 111 |
-| 无 Nova 对应类型 | 45 |
+| 有 Nova 对应类型 | 115 |
+| 无 Nova 对应类型 | 41 |
 | Usage 用法单元 | 941 |
 | 用法示例锚点 | 1337 |
-| COVERED（可机检命中） | 459 |
-| REVIEW（有类型需人工核验） | 353 |
-| NO_COUNTERPART（无类型） | 129 |
-| 适用域内机检覆盖率 | 56.53% |
+| COVERED（可机检命中） | 470 |
+| REVIEW（有类型需人工核验） | 370 |
+| NO_COUNTERPART（无类型） | 101 |
+| 适用域内机检覆盖率 | 55.95% |
 
 ## 逐项明细
 
@@ -73,7 +73,7 @@
 | `QChatMessage` | component | `Nova.Controls.NovaChatMessage` | 4 | 2 | 2 | 0 |
 | `QCheckbox` | component | `Nova.Controls.NovaCheckbox` | 15 | 12 | 3 | 0 |
 | `QChip` | component | `Nova.Controls.NovaChip` | 1 | 0 | 1 | 0 |
-| `QCircularProgress` | component | `—` | 1 | 0 | 0 | 1 |
+| `QCircularProgress` | component | `Nova.Controls.NovaCircularProgress` | 1 | 0 | 1 | 0 |
 | `QColor` | component | `—` | 11 | 0 | 0 | 11 |
 | `QDate` | component | `Nova.Controls.NovaDate` | 17 | 13 | 4 | 0 |
 | `QDialog` | component | `Nova.Controls.NovaDialogShell` | 8 | 6 | 2 | 0 |
@@ -83,7 +83,7 @@
 | `QFab` | component | `Nova.Controls.NovaFab` | 12 | 12 | 0 | 0 |
 | `QFabAction` | component | `Nova.Controls.NovaFabAction` | 12 | 4 | 8 | 0 |
 | `QField` | component | `Nova.Controls.NovaField` | 18 | 16 | 2 | 0 |
-| `QFile` | component | `—` | 11 | 0 | 0 | 11 |
+| `QFile` | component | `Nova.Controls.NovaFile` | 11 | 7 | 4 | 0 |
 | `QFooter` | component | `Nova.Controls.NovaFooter` | 4 | 4 | 0 | 0 |
 | `QForm` | component | `Nova.Controls.NovaForm` | 1 | 0 | 1 | 0 |
 | `QFormChildMixin` | component | `—` | 1 | 0 | 0 | 1 |
@@ -106,7 +106,7 @@
 | `QNoSsr` | component | `Nova.Controls.NovaNoSsr` | 7 | 6 | 1 | 0 |
 | `QOptionGroup` | component | `Nova.Controls.NovaOptionGroup` | 12 | 10 | 2 | 0 |
 | `QPage` | component | `Nova.Controls.NovaPage` | 2 | 0 | 2 | 0 |
-| `QPageContainer` | component | `—` | 2 | 0 | 0 | 2 |
+| `QPageContainer` | component | `Nova.Controls.NovaPageContainer` | 2 | 0 | 2 | 0 |
 | `QPageScroller` | component | `Nova.Controls.NovaPageScroller` | 3 | 2 | 1 | 0 |
 | `QPageSticky` | component | `Nova.Controls.NovaPageSticky` | 2 | 1 | 1 | 0 |
 | `QPagination` | component | `Nova.Controls.NovaPagination` | 7 | 3 | 4 | 0 |
@@ -172,7 +172,7 @@
 | `QTooltip` | component | `Nova.Controls.NovaTooltip` | 4 | 3 | 1 | 0 |
 | `QTr` | component | `Nova.Controls.NovaTr` | 26 | 1 | 25 | 0 |
 | `QTree` | component | `Nova.Controls.NovaTree` | 15 | 12 | 3 | 0 |
-| `QUploader` | component | `—` | 14 | 0 | 0 | 14 |
+| `QUploader` | component | `Nova.Controls.NovaUploader` | 14 | 4 | 10 | 0 |
 | `QUploaderAddTrigger` | component | `—` | 14 | 0 | 0 | 14 |
 | `QVideo` | component | `Nova.Controls.NovaVideo` | 3 | 2 | 1 | 0 |
 | `QVirtualScroll` | component | `Nova.Controls.NovaVirtualScroll` | 8 | 7 | 1 | 0 |
@@ -197,14 +197,13 @@
 | `QTr` | `Nova.Controls.NovaTr` | Basic usage、Omitting columns definition、Sticky header/column、Separators、Styling、Virtual scrolling… |
 | `QTh` | `Nova.Controls.NovaTh` | Basic usage、Omitting columns definition、Sticky header/column、Separators、Styling、Virtual scrolling… |
 | `QTab` | `Nova.Controls.NovaTab` | Basic、Outside, inside and visible on mobile arrows、Vertical、Dense、Individual colors、Ripple… |
-| `QUploader` | `—` | （无类型） |
 | `QUploaderAddTrigger` | `—` | （无类型） |
 | `QCarouselSlide` | `Nova.Controls.NovaCarouselSlide` | Basic、Transitions、Vertical、Control type、Navigation position、Custom navigation… |
 | `Cookies` | `—` | （无类型） |
 | `QRouteTab` | `Nova.Controls.NovaRouteTab` | Basic、Outside, inside and visible on mobile arrows、Vertical、Dense、Individual colors、Custom indicator… |
 | `QCarouselControl` | `Nova.Controls.NovaCarouselControl` | Basic、Transitions、Vertical、Control type、Custom navigation、Auto padding… |
 | `QColor` | `—` | （无类型） |
-| `QFile` | `—` | （无类型） |
+| `QUploader` | `Nova.Controls.NovaUploader` | Design、Factory function、Slots、Node.js、ASP.NET MVC/Core、Spring… |
 | `QFabAction` | `Nova.Controls.NovaFabAction` | Non-Expandable、Expandable、Hover v2.27+、Padding、Animating the actions v2.30+、Slots… |
 | `QStepperNavigation` | `Nova.Controls.NovaStepperNavigation` | Horizontal、Vertical、Responsive、Header navigation、Header options、Style… |
 | `QTabs` | `Nova.Controls.NovaTabs` | Basic、Ripple、Tab notifications、With dropdown、On QToolbar、Along with QTabsPanel… |
@@ -224,6 +223,7 @@
 | `LocalStorage` | `—` | （无类型） |
 | `Mutation` | `—` | （无类型） |
 | `QDate` | `Nova.Controls.NovaDate` | Basic、Custom ad-hoc locale、Limiting options、Native form submit |
+| `QFile` | `Nova.Controls.NovaFile` | Decorators、Basic、Counters、Native form submit |
 | `QInput` | `Nova.Controls.NovaInput` | Coloring、Standard、Rounded design、Native attributes |
 | `QPagination` | `Nova.Controls.NovaPagination` | Design、Custom icons、Custom ellipsis v2.30+、Localized digits v2.31+ |
 | `QRange` | `Nova.Controls.NovaRange` | Standard、Other customizations、With QItem、Native form submit |

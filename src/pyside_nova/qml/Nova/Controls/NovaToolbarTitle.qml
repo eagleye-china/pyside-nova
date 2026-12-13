@@ -1,6 +1,7 @@
 // src/pyside_nova/qml/Nova/Controls/NovaToolbarTitle.qml
 // NovaToolbarTitle 工具栏标题（对标 QToolbarTitle）：默认占满剩余宽度（shrink 反转收缩为内容宽）
 import QtQuick
+import QtQuick.Layouts
 import Nova.Services
 
 Item {
@@ -18,6 +19,11 @@ Item {
     property bool shrink: false
 
     property string text: ""          // 便捷文案（未用默认槽时渲染）
+
+    // 12-12 反向打磨：兑现"默认占满剩余宽度"的注释/设计意图（对标 q-toolbar-title flex:1）。
+    // 父为 RowLayout（NovaToolbar）时吃掉剩余空间，把其后的按钮推到最右缘；shrink 反转。
+    // 附加属性不进 API 冻结面（冻结门禁只比对根层 props/signals/methods）。
+    Layout.fillWidth: !shrink
 
     implicitWidth: shrink ? body.implicitWidth + 2 : 200
     implicitHeight: Math.max(24, body.implicitHeight)

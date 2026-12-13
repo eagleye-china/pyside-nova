@@ -304,11 +304,11 @@ def main(argv: list[str]) -> int:
     print(f"  交互完现节（真机取证）: {total_exercised} / {total_secs} "
           f"({total_exercised / max(1, total_secs) * 100:.1f}%)")
     baseline = [d for d in items if d.get("tier") == "generated-baseline"]
-    other = len(items) - len(inter) - len(baseline)
+    harnessed = [d for d in baseline if d.get("interactive")]
+    other = len(items) - len(inter)
     print(f"  生成说明基线页        : {len(baseline)} 个 —— "
-          f"仅列标题/API，须按 T98 标杆逐节补齐交互")
-    print(f"  手写深度页（未取证）  : {other} 个 —— T96 逐节设计"
-          f"（含 toggle_demo / btn_demo），未按 T98 契约取证、不计入完现")
+          f"A 路 harness 接管逐节取证 {len(harnessed)} 个（状态镜像，非视觉复刻）")
+    print(f"  未取证页              : {other} 个 —— 未按 T98 契约取证、不计入完现")
     print(f"  覆盖冻结面组件        : {len(covered)} / {len(types)} "
           f"({len(covered) / len(types) * 100:.1f}%)")
     print(f"  Qt 资源噪声（如实）   : {total_noise} 条（离线图标集缺失，非 QML 错误）")

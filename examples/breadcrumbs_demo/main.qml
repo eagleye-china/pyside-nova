@@ -1,4 +1,5 @@
 // examples/breadcrumbs_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaBreadcrumbs · Quasar Usage 3 节「逐节真交互」标杆页（第⑦批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,38 +15,24 @@ Item {
     readonly property string componentName: "NovaBreadcrumbs"
     readonly property var sections: ["Basic", "Design", "Connecting to Vue Router"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3]
+        st.probes = [
+            { get: function() { return "1:" + "sp=" + (bc1.separator) } },
+            { get: function() { return "2:" + "gt=" + (bc2.gutter) } },
+            { get: function() { return "3:" + "al=" + (bc3.align) } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int hits: 0
+        count: 3
+        steps: [3, 3, 3]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%3 }
-    function s3() { st.c3=(st.c3+1)%3 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "sp=" + (bc1.separator)
-        case 2: return "2:" + "gt=" + (bc2.gutter)
-        case 3: return "3:" + "al=" + (bc3.align)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -79,14 +66,14 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaBreadcrumbs {
                         id: bc1
-                        separator: ['/','>','·'][st.c1]
+                        separator: ['/','>','·'][st.at(1)]
                         NovaBreadcrumbsEl { label: "首页" }
                         NovaBreadcrumbsEl { label: "组件" }
                         NovaBreadcrumbsEl { label: "面包屑" }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -99,14 +86,14 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaBreadcrumbs {
                         id: bc2
-                        gutter: ['sm','md','lg'][st.c2]
+                        gutter: ['sm','md','lg'][st.at(2)]
                         NovaBreadcrumbsEl { label: "首页" }
                         NovaBreadcrumbsEl { label: "组件" }
                         NovaBreadcrumbsEl { label: "面包屑" }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -119,14 +106,14 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaBreadcrumbs {
                         id: bc3
-                        align: ['left','center','right'][st.c3]
+                        align: ['left','center','right'][st.at(3)]
                         NovaBreadcrumbsEl { label: "首页" }
                         NovaBreadcrumbsEl { label: "组件" }
                         NovaBreadcrumbsEl { label: "面包屑" }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }

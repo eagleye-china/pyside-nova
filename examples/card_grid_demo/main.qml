@@ -1,4 +1,5 @@
 // examples/card_grid_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaCardGrid · Usage 3 节「逐节真交互」标杆页（T133 网格与布局容器类手写，非生成物）。
 // qmllint disable unqualified missing-property
 import QtQuick
@@ -13,35 +14,23 @@ Item {
     readonly property string componentName: "NovaCardGrid"
     readonly property var sections: ["基本用法", "属性配置", "只读派生"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3]
+        st.probes = [
+            { get: function() { return "1:" + cp1.showFilter + ":c=" + st.at(1) } },
+            { get: function() { return "2:" + cp2.showFooter + ":c=" + st.at(2) } },
+            { get: function() { return "3:" + cp3.filterHeight + ":c=" + st.at(3) } }
+        ]
+    }
 
-    QtObject {
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int hits: 0
+        count: 3
+        steps: [3, 3, 3]
     }
 
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%3 }
-    function s3() { st.c3=(st.c3+1)%3 }
-
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + cp1.showFilter + ":c=" + st.c1
-        case 2: return "2:" + cp2.showFooter + ":c=" + st.c2
-        case 3: return "3:" + cp3.filterHeight + ":c=" + st.c3
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Rectangle {
         anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
@@ -69,7 +58,7 @@ Item {
             DemoCard {
                 id: c1; pal: demoRoot.pal
                 title: "01 · 基本用法"
-                status: "1:" + cp1.showFilter + ":c=" + st.c1
+                status: "1:" + cp1.showFilter + ":c=" + st.at(1)
                 note: "NovaCardGrid（可视 Item 真实实例 + visual 占位） · 基本用法 → 三档切换读回（T133 网格与布局容器类逐节真交互标杆，可视 Item 组件属性位三档切换读回 + 契约实有方法驱动 + 状态位计数等效驱动；native-usage 自研契约事实源与 Quasar dev 示例目录并列留档，六项 404 如实标注、不混为 1:1；受控语义坑位 22 等效驱动，不宣称全链路 v-model 复刻）。"
                 Column { width: parent.width; spacing: 8
                     Item { width: 260; height: 40
@@ -80,12 +69,12 @@ Item {
                         NovaCardGrid {
                             id: cp1
                             width: 240; height: 32; anchors.centerIn: parent
-                            showFilter: [true, false, true][st.c1]
+                            showFilter: [true, false, true][st.at(1)]
                         }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -93,7 +82,7 @@ Item {
             DemoCard {
                 id: c2; pal: demoRoot.pal
                 title: "02 · 属性配置"
-                status: "2:" + cp2.showFooter + ":c=" + st.c2
+                status: "2:" + cp2.showFooter + ":c=" + st.at(2)
                 note: "NovaCardGrid（可视 Item 真实实例 + visual 占位） · 属性配置 → 三档切换读回（T133 网格与布局容器类逐节真交互标杆，可视 Item 组件属性位三档切换读回 + 契约实有方法驱动 + 状态位计数等效驱动；native-usage 自研契约事实源与 Quasar dev 示例目录并列留档，六项 404 如实标注、不混为 1:1；受控语义坑位 22 等效驱动，不宣称全链路 v-model 复刻）。"
                 Column { width: parent.width; spacing: 8
                     Item { width: 260; height: 40
@@ -104,12 +93,12 @@ Item {
                         NovaCardGrid {
                             id: cp2
                             width: 240; height: 32; anchors.centerIn: parent
-                            showFooter: [true, false, true][st.c2]
+                            showFooter: [true, false, true][st.at(2)]
                         }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -117,7 +106,7 @@ Item {
             DemoCard {
                 id: c3; pal: demoRoot.pal
                 title: "03 · 只读派生"
-                status: "3:" + cp3.filterHeight + ":c=" + st.c3
+                status: "3:" + cp3.filterHeight + ":c=" + st.at(3)
                 note: "NovaCardGrid（可视 Item 真实实例 + visual 占位） · 只读派生 → 三档切换读回（T133 网格与布局容器类逐节真交互标杆，可视 Item 组件属性位三档切换读回 + 契约实有方法驱动 + 状态位计数等效驱动；native-usage 自研契约事实源与 Quasar dev 示例目录并列留档，六项 404 如实标注、不混为 1:1；受控语义坑位 22 等效驱动，不宣称全链路 v-model 复刻）。"
                 Column { width: parent.width; spacing: 8
                     Item { width: 260; height: 40
@@ -128,12 +117,12 @@ Item {
                         NovaCardGrid {
                             id: cp3
                             width: 240; height: 32; anchors.centerIn: parent
-                            filterHeight: [40, 56, 72][st.c3]
+                            filterHeight: [40, 56, 72][st.at(3)]
                         }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }

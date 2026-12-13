@@ -1,4 +1,5 @@
 // examples/fab_action_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaFabAction · Quasar Usage 12 节「逐节真交互」标杆页（第⑤批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,74 +15,33 @@ Item {
     readonly property string componentName: "NovaFabAction"
     readonly property var sections: ["Non-Expandable", "Expandable", "Hover v2.27+", "Internal labels", "External labels", "Hide icons", "Padding", "Square style", "Animating the actions v2.30+", "Slots", "With QPageSticky", "Draggable"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12]
+        st.probes = [
+            { get: function() { return "1:" + "ic=" + (fa1.icon) } },
+            { get: function() { return "2:" + "lb=" + (fa2.label) } },
+            { get: function() { return "3:" + "hl=" + (fa3.hideLabel) } },
+            { get: function() { return "4:" + "sq=" + (fa4.square) } },
+            { get: function() { return "5:" + "ds=" + (fa5.disable) } },
+            { get: function() { return "6:" + "an=" + (fa6.anchor) } },
+            { get: function() { return "7:" + "rv=" + (fa7.revealed) } },
+            { get: function() { return "8:" + "dl=" + (fa8.delay) } },
+            { get: function() { return "9:" + "ic=" + (fa9.icon) } },
+            { get: function() { return "10:" + "lb=" + (fa10.label) } },
+            { get: function() { return "11:" + "rv=" + (fa11.revealed) } },
+            { get: function() { return "12:" + "dl=" + (fa12.delay) } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int c5: 0
-        property int c6: 0
-        property int c7: 0
-        property int c8: 0
-        property int c9: 0
-        property int c10: 0
-        property int c11: 0
-        property int c12: 0
-        property int hits: 0
+        count: 12
+        steps: [3, 3, 2, 2, 2, 3, 2, 3, 3, 3, 2, 3]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%3 }
-    function s3() { st.c3=(st.c3+1)%2 }
-    function s4() { st.c4=(st.c4+1)%2 }
-    function s5() { st.c5=(st.c5+1)%2 }
-    function s6() { st.c6=(st.c6+1)%3 }
-    function s7() { st.c7=(st.c7+1)%2 }
-    function s8() { st.c8=(st.c8+1)%3 }
-    function s9() { st.c9=(st.c9+1)%3 }
-    function s10() { st.c10=(st.c10+1)%3 }
-    function s11() { st.c11=(st.c11+1)%2 }
-    function s12() { st.c12=(st.c12+1)%3 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "ic=" + (fa1.icon)
-        case 2: return "2:" + "lb=" + (fa2.label)
-        case 3: return "3:" + "hl=" + (fa3.hideLabel)
-        case 4: return "4:" + "sq=" + (fa4.square)
-        case 5: return "5:" + "ds=" + (fa5.disable)
-        case 6: return "6:" + "an=" + (fa6.anchor)
-        case 7: return "7:" + "rv=" + (fa7.revealed)
-        case 8: return "8:" + "dl=" + (fa8.delay)
-        case 9: return "9:" + "ic=" + (fa9.icon)
-        case 10: return "10:" + "lb=" + (fa10.label)
-        case 11: return "11:" + "rv=" + (fa11.revealed)
-        case 12: return "12:" + "dl=" + (fa12.delay)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        case 5: s5(); break
-        case 6: s6(); break
-        case 7: s7(); break
-        case 8: s8(); break
-        case 9: s9(); break
-        case 10: s10(); break
-        case 11: s11(); break
-        case 12: s12(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -115,12 +75,12 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa1
-                        icon: ['mdi:plus','mdi:check','mdi:edit'][st.c1]
-                        onClicked: st.hits++
+                        icon: ['mdi:plus','mdi:check','mdi:edit'][st.at(1)]
+                        onClicked: st.hit()
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -133,11 +93,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa2
-                        label: ['','动作','新建'][st.c2]
+                        label: ['','动作','新建'][st.at(2)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -150,11 +110,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa3
-                        hideLabel: st.c3===1
+                        hideLabel: st.at(3)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -167,11 +127,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa4
-                        square: st.c4===1
+                        square: st.at(4)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }
@@ -184,11 +144,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa5
-                        disable: st.c5===1
+                        disable: st.at(5)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
-                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(5) }
+                        NovaChip { text: "c5=" + st.at(5); dense: true; outlined: true }
                     }
                 }
             }
@@ -201,11 +161,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa6
-                        anchor: ['','left','right'][st.c6]
+                        anchor: ['','left','right'][st.at(6)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s6() }
-                        NovaChip { text: "c6=" + st.c6; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(6) }
+                        NovaChip { text: "c6=" + st.at(6); dense: true; outlined: true }
                     }
                 }
             }
@@ -218,11 +178,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa7
-                        revealed: st.c7===1
+                        revealed: st.at(7)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s7() }
-                        NovaChip { text: "c7=" + st.c7; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(7) }
+                        NovaChip { text: "c7=" + st.at(7); dense: true; outlined: true }
                     }
                 }
             }
@@ -235,11 +195,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa8
-                        delay: [0,40,80][st.c8]
+                        delay: [0,40,80][st.at(8)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s8() }
-                        NovaChip { text: "c8=" + st.c8; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(8) }
+                        NovaChip { text: "c8=" + st.at(8); dense: true; outlined: true }
                     }
                 }
             }
@@ -252,11 +212,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa9
-                        icon: ['mdi:edit','mdi:plus','mdi:check'][st.c9]
+                        icon: ['mdi:edit','mdi:plus','mdi:check'][st.at(9)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s9() }
-                        NovaChip { text: "c9=" + st.c9; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(9) }
+                        NovaChip { text: "c9=" + st.at(9); dense: true; outlined: true }
                     }
                 }
             }
@@ -269,11 +229,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa10
-                        label: ['新建','','动作'][st.c10]
+                        label: ['新建','','动作'][st.at(10)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s10() }
-                        NovaChip { text: "c10=" + st.c10; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(10) }
+                        NovaChip { text: "c10=" + st.at(10); dense: true; outlined: true }
                     }
                 }
             }
@@ -286,11 +246,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa11
-                        revealed: st.c11===1
+                        revealed: st.at(11)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s11() }
-                        NovaChip { text: "c11=" + st.c11; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(11) }
+                        NovaChip { text: "c11=" + st.at(11); dense: true; outlined: true }
                     }
                 }
             }
@@ -303,11 +263,11 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaFabAction {
                         id: fa12
-                        delay: [80,0,40][st.c12]
+                        delay: [80,0,40][st.at(12)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s12() }
-                        NovaChip { text: "c12=" + st.c12; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(12) }
+                        NovaChip { text: "c12=" + st.at(12); dense: true; outlined: true }
                     }
                 }
             }

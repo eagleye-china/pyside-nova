@@ -13,12 +13,28 @@
    "line": 15
   },
   {
+   "name": "transitionShow",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 21
+  },
+  {
+   "name": "transitionHide",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 22
+  },
+  {
    "name": "show",
    "type": "bool",
    "readonly": false,
    "default": ": true",
    "doc": null,
-   "line": 16
+   "line": 23
   },
   {
    "name": "duration",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": NovaMotion.duration(NovaMotion.transitionDuration)",
    "doc": null,
-   "line": 17
+   "line": 24
   },
   {
    "name": "easing",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": NovaMotion.easingStandard",
    "doc": null,
-   "line": 18
+   "line": 25
   },
   {
    "name": "clipContent",
@@ -42,7 +58,7 @@
    "readonly": false,
    "default": ": true",
    "doc": null,
-   "line": 19
+   "line": 26
   },
   {
    "name": "preset",
@@ -50,135 +66,151 @@
    "readonly": true,
    "default": ": NovaMotion.preset(name)",
    "doc": null,
-   "line": 26
+   "line": 35
+  },
+  {
+   "name": "_presetIn",
+   "type": "var",
+   "readonly": true,
+   "default": ": NovaMotion.preset(transitionShow !== \"\" ? transitionShow : name)",
+   "doc": null,
+   "line": 36
+  },
+  {
+   "name": "_presetOut",
+   "type": "var",
+   "readonly": true,
+   "default": ": NovaMotion.preset(transitionHide !== \"\" ? transitionHide : name)",
+   "doc": null,
+   "line": 37
   },
   {
    "name": "axis",
    "type": "string",
    "readonly": true,
-   "default": ": preset.axis !== undefined ? preset.axis : \"y\"",
+   "default": ": _presetIn.axis !== undefined ? _presetIn.axis",
    "doc": null,
-   "line": 27
+   "line": 38
   },
   {
    "name": "_hasOpacity",
    "type": "bool",
    "readonly": true,
-   "default": ": preset.opacityIn !== undefined || preset.opacityOut !== undefined",
+   "default": ": _presetIn.opacityIn !== undefined || _presetOut.opacityOut !== undefined",
    "doc": null,
-   "line": 30
+   "line": 42
   },
   {
    "name": "_hasScale",
    "type": "bool",
    "readonly": true,
-   "default": ": preset.scaleIn !== undefined || preset.scaleOut !== undefined",
+   "default": ": _presetIn.scaleIn !== undefined || _presetOut.scaleOut !== undefined",
    "doc": null,
-   "line": 31
+   "line": 43
   },
   {
    "name": "_hasMoveX",
    "type": "bool",
    "readonly": true,
-   "default": ": preset.xIn !== undefined || preset.xOut !== undefined",
+   "default": ": _presetIn.xIn !== undefined || _presetOut.xOut !== undefined",
    "doc": null,
-   "line": 32
+   "line": 44
   },
   {
    "name": "_hasMoveY",
    "type": "bool",
    "readonly": true,
-   "default": ": preset.yIn !== undefined || preset.yOut !== undefined",
+   "default": ": _presetIn.yIn !== undefined || _presetOut.yOut !== undefined",
    "doc": null,
-   "line": 34
+   "line": 46
   },
   {
    "name": "_hasAngle",
    "type": "bool",
    "readonly": true,
-   "default": ": preset.angleIn !== undefined || preset.angleOut !== undefined",
+   "default": ": _presetIn.angleIn !== undefined || _presetOut.angleOut !== undefined",
    "doc": null,
-   "line": 36
+   "line": 48
   },
   {
    "name": "_inOpacity",
    "type": "real",
    "readonly": true,
-   "default": ": preset.opacityIn !== undefined ? preset.opacityIn : 1",
+   "default": ": _presetIn.opacityIn !== undefined ? _presetIn.opacityIn : 1",
    "doc": null,
-   "line": 38
+   "line": 50
   },
   {
    "name": "_outOpacity",
    "type": "real",
    "readonly": true,
-   "default": ": preset.opacityOut !== undefined ? preset.opacityOut : 1",
+   "default": ": _presetOut.opacityOut !== undefined ? _presetOut.opacityOut : 1",
    "doc": null,
-   "line": 39
+   "line": 51
   },
   {
    "name": "_inScale",
    "type": "real",
    "readonly": true,
-   "default": ": preset.scaleIn !== undefined ? preset.scaleIn : 1",
+   "default": ": _presetIn.scaleIn !== undefined ? _presetIn.scaleIn : 1",
    "doc": null,
-   "line": 40
+   "line": 52
   },
   {
    "name": "_outScale",
    "type": "real",
    "readonly": true,
-   "default": ": preset.scaleOut !== undefined ? preset.scaleOut : 1",
+   "default": ": _presetOut.scaleOut !== undefined ? _presetOut.scaleOut : 1",
    "doc": null,
-   "line": 41
+   "line": 53
   },
   {
    "name": "_inX",
    "type": "real",
    "readonly": true,
-   "default": ": (preset.xIn !== undefined ? preset.xIn : 0) * width",
+   "default": ": (_presetIn.xIn !== undefined ? _presetIn.xIn : 0) * width",
    "doc": null,
-   "line": 42
+   "line": 54
   },
   {
    "name": "_outX",
    "type": "real",
    "readonly": true,
-   "default": ": (preset.xOut !== undefined ? preset.xOut : 0) * width",
+   "default": ": (_presetOut.xOut !== undefined ? _presetOut.xOut : 0) * width",
    "doc": null,
-   "line": 44
+   "line": 56
   },
   {
    "name": "_inY",
    "type": "real",
    "readonly": true,
-   "default": ": (preset.yIn !== undefined ? preset.yIn : 0) * height",
+   "default": ": (_presetIn.yIn !== undefined ? _presetIn.yIn : 0) * height",
    "doc": null,
-   "line": 46
+   "line": 58
   },
   {
    "name": "_outY",
    "type": "real",
    "readonly": true,
-   "default": ": (preset.yOut !== undefined ? preset.yOut : 0) * height",
+   "default": ": (_presetOut.yOut !== undefined ? _presetOut.yOut : 0) * height",
    "doc": null,
-   "line": 48
+   "line": 60
   },
   {
    "name": "_inAngle",
    "type": "real",
    "readonly": true,
-   "default": ": preset.angleIn !== undefined ? preset.angleIn : 0",
+   "default": ": _presetIn.angleIn !== undefined ? _presetIn.angleIn : 0",
    "doc": null,
-   "line": 50
+   "line": 62
   },
   {
    "name": "_outAngle",
    "type": "real",
    "readonly": true,
-   "default": ": preset.angleOut !== undefined ? preset.angleOut : 0",
+   "default": ": _presetOut.angleOut !== undefined ? _presetOut.angleOut : 0",
    "doc": null,
-   "line": 51
+   "line": 63
   },
   {
    "name": "_visible",
@@ -186,7 +218,7 @@
    "readonly": false,
    "default": ": show",
    "doc": null,
-   "line": 53
+   "line": 65
   }
  ],
  "signals": [

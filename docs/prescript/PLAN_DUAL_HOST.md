@@ -90,6 +90,8 @@
 
 **校正结论**：V1.0.0 把"去上下文化"写成 2–4 周的重点工程（S2），实际上**共享组件层已基本上下文无关**。真正的宿主耦合集中在 `examples/` 启动脚本，属于"演示宿主适配"，工作量与风险都比原文低一个数量级。原文 §3.4 的 `N>50 暂停` 决策树在真实数据下不会触发——它没有提供 N 很小时该怎么做。
 
+> **12-12 补充核查（v2.1.0 追加，不回改上文）**：A6 中的 `Nova.Runtime` 4 处 import 是**组件层唯一的宿主实现依赖**——该单例由 PySide 侧 `qmlRegisterSingletonType(NovaRuntime, "Nova.Runtime", 1, 0, ...)` 注册（`src/pyside_nova/runtime.py`，Python `QObject`，提供 `keyboardMode` / `storagePath` / `readBlob` / `writeBlob` / `osName` 等）。依赖文件为 `NovaDialogShell.qml`、`NovaA11y.qml`、`NovaPlatform.qml`、`NovaStorage.qml`。C++ 宿主须提供等价单例，或 PoC 阶段避开这 4 个组件（S1 选 `NovaBtn` + `NovaCard` + `NovaTheme` 已天然避开）。这不推翻「组件层 `setContextProperty` 注入 0 处」的结论，但把「宿主绑定层各自实现」从笼统表述落成了**具体清单**，应写入 S1 PoC 报告。详见 `docs/DUAL_HOST_USAGE.md` §2.3。
+
 ### 1.3 PoC 组件存在性核查（V1.0.0 §6.1 的硬错误）
 
 | 原文指定的 PoC 组件 | 磁盘实测 | 修正建议 |

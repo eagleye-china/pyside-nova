@@ -1,9 +1,9 @@
 {
   "schema": "nova-usage-parity-matrix/1",
   "pinned_version": "2.35.5",
-  "api_freeze": "nova-api-1.19.0.json",
+  "api_freeze": "nova-api-2.0.0.json",
   "usage_manifest_signature": "d32d76b2d9577427977e2700b06a38d7094ba6bf771a3c1c7c4c929c7d74fb3c",
-  "matrix_signature": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
+  "matrix_signature": "9482d691617ae13eb8d44dd8da071231404208c28f019c1c07f33ca3871ef9c7",
   "rules_signature": "ba718103fde769628ccd32e207064aea3022b0c01582b797f2ce29655c2081ed",
   "honesty_boundary": [
     "COVERED 仅表示「Nova 对应类型存在名称可机检命中该用法语义的能力属性」，不等于示例逐像素复刻；",
@@ -14,16 +14,16 @@
   ],
   "summary": {
     "quasar_items": 156,
-    "items_with_nova": 111,
-    "items_no_counterpart": 45,
+    "items_with_nova": 115,
+    "items_no_counterpart": 41,
     "usage_units": 941,
     "example_total": 1337,
     "by_state": {
-      "COVERED": 459,
-      "REVIEW": 353,
-      "NO_COUNTERPART": 129
+      "COVERED": 470,
+      "REVIEW": 370,
+      "NO_COUNTERPART": 101
     },
-    "coverage_of_applicable": 0.565271,
+    "coverage_of_applicable": 0.559524,
     "note": "COVERED=名称可机检命中，非像素级复刻；REVIEW=有类型需人工核验；NO_COUNTERPART=无Nova类型。零虚报。"
   },
   "entries": [
@@ -2518,13 +2518,13 @@
       "upstream": "QCircularProgress.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/circular-progress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaCircularProgress",
       "unit_count": 1,
       "example_total": 8,
       "by_state": {
         "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 1
+        "REVIEW": 1,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -2532,7 +2532,7 @@
           "title": "Usage",
           "group": "Usage",
           "example_count": 8,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -3672,13 +3672,13 @@
       "upstream": "QFile.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/file",
-      "nova": null,
+      "nova": "Nova.Controls.NovaFile",
       "unit_count": 11,
       "example_total": 14,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 11
+        "COVERED": 7,
+        "REVIEW": 4,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -3686,7 +3686,7 @@
           "title": "Decorators",
           "group": "Design",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -3694,31 +3694,39 @@
           "title": "Coloring",
           "group": "Design",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "color",
+            "tint"
+          ]
         },
         {
           "id": "clearable",
           "title": "Clearable",
           "group": "Design",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "clear"
+          ]
         },
         {
           "id": "disable-and-readonly",
           "title": "Disable and readonly",
           "group": "Design",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "disable",
+            "readonly"
+          ]
         },
         {
           "id": "basic",
           "title": "Basic",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -3726,15 +3734,17 @@
           "title": "Appending files",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "files"
+          ]
         },
         {
           "id": "counters",
           "title": "Counters",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -3742,31 +3752,37 @@
           "title": "Using chips",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "label"
+          ]
         },
         {
           "id": "using-file-slot",
           "title": "Using file slot",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "file"
+          ]
         },
         {
           "id": "restricting-files",
           "title": "Restricting files",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "files"
+          ]
         },
         {
           "id": "native-form-submit",
           "title": "Native form submit",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -5422,13 +5438,13 @@
       "upstream": "QPageContainer.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/layout/page",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageContainer",
       "unit_count": 2,
       "example_total": 1,
       "by_state": {
         "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 2
+        "REVIEW": 2,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -5436,7 +5452,7 @@
           "title": "Example",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -5444,7 +5460,7 @@
           "title": "Style-fn",
           "group": "Usage",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -10280,13 +10296,13 @@
       "upstream": "QUploader.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/uploader",
-      "nova": null,
+      "nova": "Nova.Controls.NovaUploader",
       "unit_count": 14,
       "example_total": 12,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 14
+        "COVERED": 4,
+        "REVIEW": 10,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -10294,7 +10310,7 @@
           "title": "Design",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10302,39 +10318,55 @@
           "title": "Uploading multiple files",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "accept",
+            "file",
+            "files",
+            "upload",
+            "uploading"
+          ]
         },
         {
           "id": "restricting-upload",
           "title": "Restricting upload",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "accept",
+            "file",
+            "upload"
+          ]
         },
         {
           "id": "adding-headers",
           "title": "Adding headers",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "headers"
+          ]
         },
         {
           "id": "handling-upload",
           "title": "Handling upload",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "accept",
+            "file",
+            "upload"
+          ]
         },
         {
           "id": "factory-function",
           "title": "Factory function",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10342,7 +10374,7 @@
           "title": "Slots",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10350,7 +10382,7 @@
           "title": "Node.js",
           "group": "Server endpoint examples",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10358,7 +10390,7 @@
           "title": "ASP.NET MVC/Core",
           "group": "Server endpoint examples",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10366,7 +10398,7 @@
           "title": "Spring",
           "group": "Server endpoint examples",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10374,7 +10406,7 @@
           "title": "PHP/Laravel",
           "group": "Server endpoint examples",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10382,7 +10414,7 @@
           "title": "Python/Flask",
           "group": "Server endpoint examples",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10390,7 +10422,7 @@
           "title": "Julia/Genie",
           "group": "Server endpoint examples",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -10398,7 +10430,7 @@
           "title": "Perl/Mojolicious",
           "group": "Server endpoint examples",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -11123,6 +11155,6 @@
       ]
     }
   ],
-  "generated_at": "2026-12-09T16:18:19+08:00",
-  "signature": "dfe335b52172639c6d1bb7d6dbf0343631c57530c4192c6d0de3187b7aa897f8"
+  "generated_at": "2026-12-12T22:10:27+08:00",
+  "signature": "a64b26d92fdf5281f4bc112b6a55f3cf8de41215c706ef38edacf0bcc10596b4"
 }

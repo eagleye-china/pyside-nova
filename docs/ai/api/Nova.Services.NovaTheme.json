@@ -349,12 +349,20 @@
    "line": 107
   },
   {
+   "name": "spacingTokens",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 114
+  },
+  {
    "name": "radiusS",
    "type": "int",
    "readonly": true,
    "default": ": 6",
    "doc": null,
-   "line": 108
+   "line": 127
   },
   {
    "name": "radiusM",
@@ -362,7 +370,7 @@
    "readonly": true,
    "default": ": 10",
    "doc": null,
-   "line": 109
+   "line": 128
   },
   {
    "name": "radiusL",
@@ -370,7 +378,7 @@
    "readonly": true,
    "default": ": 14",
    "doc": null,
-   "line": 110
+   "line": 129
   },
   {
    "name": "isRtl",
@@ -378,7 +386,7 @@
    "readonly": true,
    "default": ": NovaI18n.isRtl",
    "doc": null,
-   "line": 115
+   "line": 134
   },
   {
    "name": "direction",
@@ -386,7 +394,7 @@
    "readonly": true,
    "default": ": NovaI18n.direction",
    "doc": null,
-   "line": 116
+   "line": 135
   },
   {
    "name": "fontFamily",
@@ -394,7 +402,7 @@
    "readonly": false,
    "default": ": \"Segoe UI\"",
    "doc": null,
-   "line": 119
+   "line": 138
   },
   {
    "name": "fontXS",
@@ -402,7 +410,7 @@
    "readonly": true,
    "default": ": 11",
    "doc": null,
-   "line": 120
+   "line": 139
   },
   {
    "name": "fontS",
@@ -410,7 +418,7 @@
    "readonly": true,
    "default": ": 13",
    "doc": null,
-   "line": 121
+   "line": 140
   },
   {
    "name": "fontM",
@@ -418,7 +426,7 @@
    "readonly": true,
    "default": ": 15",
    "doc": null,
-   "line": 122
+   "line": 141
   },
   {
    "name": "fontL",
@@ -426,7 +434,7 @@
    "readonly": true,
    "default": ": 18",
    "doc": null,
-   "line": 123
+   "line": 142
   },
   {
    "name": "fontXL",
@@ -434,7 +442,7 @@
    "readonly": true,
    "default": ": 24",
    "doc": null,
-   "line": 124
+   "line": 143
   },
   {
    "name": "typeScale",
@@ -442,7 +450,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 129
+   "line": 148
   },
   {
    "name": "bodyFontSize",
@@ -450,7 +458,7 @@
    "readonly": true,
    "default": ": 14",
    "doc": null,
-   "line": 145
+   "line": 164
   },
   {
    "name": "bodyLineHeight",
@@ -458,7 +466,7 @@
    "readonly": true,
    "default": ": 1.5",
    "doc": null,
-   "line": 146
+   "line": 165
   },
   {
    "name": "typeNames",
@@ -466,7 +474,7 @@
    "readonly": true,
    "default": ": [\"h1\", \"h2\", \"h3\", \"h4\", \"h5\", \"h6\",",
    "doc": null,
-   "line": 148
+   "line": 167
   },
   {
    "name": "weightThin",
@@ -474,7 +482,7 @@
    "readonly": true,
    "default": ": Font.Thin",
    "doc": null,
-   "line": 159
+   "line": 178
   },
   {
    "name": "weightLight",
@@ -482,7 +490,7 @@
    "readonly": true,
    "default": ": Font.Light",
    "doc": null,
-   "line": 160
+   "line": 179
   },
   {
    "name": "weightRegular",
@@ -490,7 +498,7 @@
    "readonly": true,
    "default": ": Font.Normal",
    "doc": null,
-   "line": 161
+   "line": 180
   },
   {
    "name": "weightMedium",
@@ -498,7 +506,7 @@
    "readonly": true,
    "default": ": Font.Medium",
    "doc": null,
-   "line": 162
+   "line": 181
   },
   {
    "name": "weightBold",
@@ -506,7 +514,7 @@
    "readonly": true,
    "default": ": Font.Bold",
    "doc": null,
-   "line": 163
+   "line": 182
   },
   {
    "name": "weightBolder",
@@ -514,7 +522,7 @@
    "readonly": true,
    "default": ": Font.Black",
    "doc": null,
-   "line": 164
+   "line": 183
   },
   {
    "name": "elevation",
@@ -522,7 +530,15 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 177
+   "line": 196
+  },
+  {
+   "name": "_semanticPalette",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 227
   }
  ],
  "signals": [],
@@ -544,6 +560,10 @@
    "params": "color"
   },
   {
+   "name": "spacingOf",
+   "params": "name"
+  },
+  {
    "name": "textStyle",
    "params": "name"
   },
@@ -554,6 +574,22 @@
   {
    "name": "elevationLayers",
    "params": "level"
+  },
+  {
+   "name": "_shade",
+   "params": "base, level"
+  },
+  {
+   "name": "_resolveSemanticColor",
+   "params": "name, prefix, fallback"
+  },
+  {
+   "name": "semanticBg",
+   "params": "name"
+  },
+  {
+   "name": "semanticText",
+   "params": "name"
   }
  ]
 }

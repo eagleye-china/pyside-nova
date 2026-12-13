@@ -122,8 +122,12 @@ def resource_root() -> Path:
     历史 bug（0.16.2 B3）：开发期曾用文件所在目录再拼一层 examples/，
     得到不存在的 examples/examples/gallery/main.qml。
     """
-    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
-        return Path(sys._MEIPASS) / "examples"
+
+    meipass = getattr(sys, "_MEIPASS", None)
+
+    if getattr(sys, "frozen", False) and meipass:
+        return Path(meipass) / "examples"
+
     return Path(__file__).resolve().parent
 
 

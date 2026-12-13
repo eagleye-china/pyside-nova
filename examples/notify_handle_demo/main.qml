@@ -1,4 +1,5 @@
 // examples/notify_handle_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaNotifyHandle · Usage 4 节「逐节真交互」标杆页（T130 通知与浮层反馈类手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + on<Signal> 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,40 +15,32 @@ Item {
     readonly property string componentName: "NovaNotifyHandle"
     readonly property var sections: ["基本用法", "属性配置", "只读派生", "方法契约"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4]
+        st.probes = [
+            { get: function() { return "1:" + cp1.valid } },
+            { get: function() { return "2:" + cp2.item.caption } },
+            { get: function() { return "3:" + cp3.valid } },
+            { get: function() { return "4:" + cp4.item.caption } }
+        ]
+        st.effects = [
+            null,
+            null,
+            null,
+            function() { cp4.update({}) }
+        ]
+    }
 
-    QtObject {
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int hits: 0
+        count: 4
+        steps: [3, 3, 3, 3]
     }
 
     // ── 逐节交互（属性位绑定 st.cN，切换即读回）──
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%3 }
-    function s3() { st.c3=(st.c3+1)%3 }
-    function s4() { st.c4=(st.c4+1)%3; cp4.update({}) }
 
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + cp1.valid
-        case 2: return "2:" + cp2.item.caption
-        case 3: return "3:" + cp3.valid
-        case 4: return "4:" + cp4.item.caption
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Rectangle {
         anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
@@ -85,12 +78,12 @@ Item {
                         }
                         NovaNotifyHandle {
                             id: cp1
-                            item: [null, ({ caption: "甲", applyUpdate: function(){ return false }, _dead: true }), null][st.c1]
+                            item: [null, ({ caption: "甲", applyUpdate: function(){ return false }, _dead: true }), null][st.at(1)]
                         }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -108,12 +101,12 @@ Item {
                         }
                         NovaNotifyHandle {
                             id: cp2
-                            item: [({ caption: "通知一", applyUpdate: function(){ return false }, _dead: true }), ({ caption: "通知二", applyUpdate: function(){ return false }, _dead: true }), ({ caption: "通知三", applyUpdate: function(){ return false }, _dead: true })][st.c2]
+                            item: [({ caption: "通知一", applyUpdate: function(){ return false }, _dead: true }), ({ caption: "通知二", applyUpdate: function(){ return false }, _dead: true }), ({ caption: "通知三", applyUpdate: function(){ return false }, _dead: true })][st.at(2)]
                         }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -131,12 +124,12 @@ Item {
                         }
                         NovaNotifyHandle {
                             id: cp3
-                            item: [null, ({ caption: "派", applyUpdate: function(){ return false }, _dead: true }), null][st.c3]
+                            item: [null, ({ caption: "派", applyUpdate: function(){ return false }, _dead: true }), null][st.at(3)]
                         }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -154,12 +147,12 @@ Item {
                         }
                         NovaNotifyHandle {
                             id: cp4
-                            item: [({ caption: "A", applyUpdate: function(){ return false }, _dead: true }), ({ caption: "B", applyUpdate: function(){ return false }, _dead: true }), ({ caption: "C", applyUpdate: function(){ return false }, _dead: true })][st.c4]
+                            item: [({ caption: "A", applyUpdate: function(){ return false }, _dead: true }), ({ caption: "B", applyUpdate: function(){ return false }, _dead: true }), ({ caption: "C", applyUpdate: function(){ return false }, _dead: true })][st.at(4)]
                         }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }

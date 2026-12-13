@@ -11,20 +11,6 @@ import Nova.Design
 NovaField {
     id: root
 
-    // ── T47 additive 成员注入块（生成物，禁手改）──
-    property bool fillMask: false   // fillMask · T47-ADDITIVE · 可配置可观测
-    property bool reverseFillMask: false   // reverseFillMask · T47-ADDITIVE · 可配置可观测
-    property string unmaskedValue: ""   // unmaskedValue · T47-ADDITIVE · 可配置可观测
-    property var maskTokens: null   // maskTokens · T47-ADDITIVE · 可配置可观测
-    // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
-    readonly property var t47CapsNovaInput: ({
-        "fillMask": root.fillMask,
-        "reverseFillMask": root.reverseFillMask,
-        "unmaskedValue": root.unmaskedValue,
-        "maskTokens": root.maskTokens
-    })
-    // ── /T47 additive 成员注入块 ──
-
     // ── T38 Usage 能力补齐（生成物，禁手改）──
     property bool filledMode: false   // Filled · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
     property bool outlinedMode: false   // Outlined · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
@@ -60,6 +46,20 @@ NovaField {
         "externalValidation": root.externalValidation
     })
     // ── /T38 Usage 能力补齐 ──
+    // ── T47 additive 成员注入块（生成物，禁手改）──
+    property bool fillMask: false   // fillMask · T47-ADDITIVE · 可配置可观测
+    property bool reverseFillMask: false   // reverseFillMask · T47-ADDITIVE · 可配置可观测
+    property string unmaskedValue: ""   // unmaskedValue · T47-ADDITIVE · 可配置可观测
+    property var maskTokens: null   // maskTokens · T47-ADDITIVE · 可配置可观测
+    // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t47CapsNovaInput: ({
+        "fillMask": root.fillMask,
+        "reverseFillMask": root.reverseFillMask,
+        "unmaskedValue": root.unmaskedValue,
+        "maskTokens": root.maskTokens
+    })
+    // ── /T47 additive 成员注入块 ──
+
 
     // ── S1 行为接线（T41 · 唯一手写法源 parity/behavior_binding_rules.json 驱动）──
     // 零新增公共成员：只把 T38 Design 5 位接到 NovaField 既有样式属性。

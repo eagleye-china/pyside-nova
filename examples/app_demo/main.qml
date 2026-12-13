@@ -3,9 +3,11 @@
 // 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、
 //       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。
 //       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。
+//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。
 // qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
+import Nova.Controls
 import "../_kit"
 
 Item {
@@ -15,6 +17,11 @@ Item {
     readonly property var sections: ["基本用法", "属性配置", "只读派生", "方法契约"]
     property var cards: []
     Component.onCompleted: page.cards = [c1, c2, c3, c4]
+
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness { id: st; count: 4 }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Flickable {
         id: flick
@@ -36,7 +43,7 @@ Item {
                 pal: page.pal
                 title: "01 · 基本用法"
                 note: "本库 NovaApp · 基本用法（nova-native 事实源，无 Quasar Usage 对标）：NovaApp 窗口服务单例：全屏/最大化/最小化、窗口标题、可见与激活状态（对标 AppFullscreen + AppVisibility + Meta） NovaApp —— 窗口级命令式服务（对标 Quasar  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaApp · 公开属性 10 / 信号 0 / 方法 8 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaApp · 公开属性 10 / 信号 0 / 方法 8 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c1=" + st.at(1)
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -51,6 +58,7 @@ Item {
                     font.pixelSize: NovaTheme.fontXS
                     color: (page.pal ? page.pal.textMuted : NovaTheme.textMuted)
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(1) }
             }
 
             DemoCard {
@@ -58,7 +66,7 @@ Item {
                 pal: page.pal
                 title: "02 · 属性配置"
                 note: "本库 NovaApp · 属性配置（nova-native 事实源，无 Quasar Usage 对标）：NovaApp 窗口服务单例：全屏/最大化/最小化、窗口标题、可见与激活状态（对标 AppFullscreen + AppVisibility + Meta） NovaApp —— 窗口级命令式服务（对标 Quasar  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaApp · 公开属性 10 / 信号 0 / 方法 8 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaApp · 公开属性 10 / 信号 0 / 方法 8 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c2=" + st.at(2)
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -73,6 +81,7 @@ Item {
                     font.pixelSize: NovaTheme.fontXS
                     color: (page.pal ? page.pal.textMuted : NovaTheme.textMuted)
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(2) }
             }
 
             DemoCard {
@@ -80,7 +89,7 @@ Item {
                 pal: page.pal
                 title: "03 · 只读派生"
                 note: "本库 NovaApp · 只读派生（nova-native 事实源，无 Quasar Usage 对标）：NovaApp 窗口服务单例：全屏/最大化/最小化、窗口标题、可见与激活状态（对标 AppFullscreen + AppVisibility + Meta） NovaApp —— 窗口级命令式服务（对标 Quasar  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaApp · 公开属性 10 / 信号 0 / 方法 8 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaApp · 公开属性 10 / 信号 0 / 方法 8 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c3=" + st.at(3)
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -95,6 +104,7 @@ Item {
                     font.pixelSize: NovaTheme.fontXS
                     color: (page.pal ? page.pal.textMuted : NovaTheme.textMuted)
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(3) }
             }
 
             DemoCard {
@@ -102,7 +112,7 @@ Item {
                 pal: page.pal
                 title: "04 · 方法契约"
                 note: "本库 NovaApp · 方法契约（nova-native 事实源，无 Quasar Usage 对标）：NovaApp 窗口服务单例：全屏/最大化/最小化、窗口标题、可见与激活状态（对标 AppFullscreen + AppVisibility + Meta） NovaApp —— 窗口级命令式服务（对标 Quasar  节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaApp · 公开属性 10 / 信号 0 / 方法 8 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaApp · 公开属性 10 / 信号 0 / 方法 8 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c4=" + st.at(4)
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -117,6 +127,7 @@ Item {
                     font.pixelSize: NovaTheme.fontXS
                     color: (page.pal ? page.pal.textMuted : NovaTheme.textMuted)
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(4) }
             }
 
             Item { width: 1; height: 8 }

@@ -14,5 +14,8 @@
     "方法契约"
   ],
   "tier": "generated-baseline",
+  "interactive": true,
+  "interactiveSections": 6,
+  "exerciseContract": "snapshot(idx)/exercise(idx)",
   "generator": "scripts/gen_usage_demos.py"
 }

@@ -1,4 +1,5 @@
 // examples/page_scroller_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaPageScroller · Quasar Usage 3 节「逐节真交互」标杆页（容器布局续批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,37 +15,29 @@ Item {
     readonly property string componentName: "NovaPageScroller"
     readonly property var sections: ["Basic", "Expanded", "Reverse"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3]
+        st.probes = [
+            { get: function() { return "1:" + "pos=" + (sr1.position) } },
+            { get: function() { return "2:" + "exp=" + (sr2.expand) } },
+            { get: function() { return "3:" + "rev=" + (sr3.reverse) + "/" + "off=" + (sr3.scrollOffset) } }
+        ]
+        st.effects = [
+            null,
+            null,
+            function() { sr3.refresh() }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
+        count: 3
+        steps: [3, 2, 2]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%2 }
-    function s3() { st.c3=(st.c3+1)%2; sr3.refresh() }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "pos=" + (sr1.position)
-        case 2: return "2:" + "exp=" + (sr2.expand)
-        case 3: return "3:" + "rev=" + (sr3.reverse) + "/" + "off=" + (sr3.scrollOffset)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -79,11 +72,11 @@ Item {
                     NovaPageScroller {
                         id: sr1
                         width: parent.width; height: 56
-                        position: ['bottom-right','top-left','bottom-left'][st.c1]
+                        position: ['bottom-right','top-left','bottom-left'][st.at(1)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -97,12 +90,12 @@ Item {
                     NovaPageScroller {
                         id: sr2
                         width: parent.width; height: 56
-                        expand: st.c2===1
-                                                offset: st.c2===1 ? [24,24] : [18,18]
+                        expand: st.at(2)===1
+                                                offset: st.at(2)===1 ? [24,24] : [18,18]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -116,12 +109,12 @@ Item {
                     NovaPageScroller {
                         id: sr3
                         width: parent.width; height: 56
-                        reverse: st.c3===1
-                                                scrollOffset: st.c3===1 ? 80 : 0
+                        reverse: st.at(3)===1
+                                                scrollOffset: st.at(3)===1 ? 80 : 0
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }

@@ -1,0 +1,204 @@
+{
+  "schema": "nova-v2-semantic-api-todo/1",
+  "created": "2026-12-12",
+  "status": "P0-P3 implemented; P4 calibration-registered / archive-reanchor-pending-independent-issue",
+  "packageVersion": "1.20.0",
+  "apiFreezeFingerprint": "e3806f07d68ef65d (P0 时点)",
+  "targetVersion": "2.0.0",
+  "spec": "proposals/SPEC_V2_SEMANTIC_API.md",
+  "sources": [
+    "upstream/cache/usage-2.35.5/QDrawer.json",
+    "output/_qdrawer_src/*.vue",
+    "api/nova-api-1.20.0.json",
+    "docs/API_FREEZE.md",
+    "docs/USAGE_DEMO_FINDINGS.md#7.37"
+  ],
+  "rule": "1.20.0 冻结面禁止新增公开成员（CSA 定调 / docs/API_FREEZE.md §3）；本台账仅登记，不改 src/、不升版、不发布。解封按 SPEC §4 顺序：升 2.0.0 → 实现 → gen_api_freeze.py 重签 → check_api_freeze.py 红转绿 → 全门禁 → gen_prompt.py 重投影 → CSA 发布。",
+  "namingRedLines": [
+    "gen_api_freeze.py::_is_public() 排除 _ 前缀：新公开成员不得带 _",
+    "check_api_freeze.py 命名红线：无 on* 前缀属性 / 无 color 撞名 / 无 palette·show·hide"
+  ],
+  "items": [
+    {
+      "id": "S1",
+      "title": "view prop",
+      "quasar": "q-layout view=\"hHh Lpr lff\"（三段各 3 字符描述 header/drawer/footer 覆盖关系）",
+      "frozenGap": "NovaLayout 仅 understandingViewProp:bool（DOC_NOTE）与 containerizedQlayout:bool（INTEGRATION），无可消费的 view 字符串契约；_scan() 私有 z=12 硬编码兑现大写 H",
+      "workaround": "examples/_kit/DrawerRecipe.qml: containerizedQlayout:true + 裸 Rectangle 边框；NovaLayout._scan() 私有 z=12",
+      "target": "NovaLayout: property string view: \"hHh Lpr lff\"；私有 _parseView() 驱动 z 与 pageHost margins",
+      "owner": "src/pyside_nova/qml/Nova/Controls/NovaLayout.qml",
+      "status": "done",
+      "acceptance": [
+        "9 份 .vue 出现的 view 组合逐项可配",
+        "对象树 z 与官方一致",
+        "--page 38 6/6 取证、全量 161/161 PASS"
+      ],
+      "implementedIn": "src/pyside_nova/qml/Nova/Controls/NovaLayout.qml"
+    },
+    {
+      "id": "S2",
+      "title": "elevated",
+      "quasar": "q-header elevated / q-drawer elevated；dark 亮渐变叠加、light 暗渐变叠加，约 20px",
+      "frozenGap": "NovaHeader 2 props、NovaDrawer 20 props 均无此项；渐变为内部固定渲染，不可关/不可配",
+      "workaround": "NovaHeader.qml 内部渲染 20px Gradient（dark 白 0.22 / light 黑 0.20）",
+      "target": "NovaHeader 与 NovaDrawer 各增 property bool elevated: false；渐变色由 NovaTheme dark/light 内部计算，不新增 color prop",
+      "owner": "src/pyside_nova/qml/Nova/Controls/NovaHeader.qml, src/pyside_nova/qml/Nova/Controls/NovaDrawer.qml",
+      "status": "done",
+      "acceptance": [
+        "elevated=false 无渐变带、true 有约 20px 渐变",
+        "output/_probe_basic_dark.png 与官方截图逐项一致",
+        "light 主题无反常白条"
+      ],
+      "implementedIn": "src/pyside_nova/qml/Nova/Controls/NovaHeader.qml, src/pyside_nova/qml/Nova/Controls/NovaDrawer.qml"
+    },
+    {
+      "id": "S3",
+      "title": "show-if-above",
+      "quasar": "q-drawer show-if-above：width >= breakpoint 时 v-model 初值 false 仍自动显示",
+      "frozenGap": "NovaDrawer 20 props 无此项",
+      "workaround": "DrawerRecipe.qml: rightOpen: true 默认初值（消费侧初值补偿，非组件行为）",
+      "target": "NovaDrawer: property bool showIfAbove: false；内部 _autoShow() 由 belowBreakpoint/layoutWidth 派生，与 open 双状态并存；NovaLayout._collapseIfBelow() 联动",
+      "owner": "src/pyside_nova/qml/Nova/Controls/NovaDrawer.qml, src/pyside_nova/qml/Nova/Controls/NovaLayout.qml",
+      "status": "done",
+      "acceptance": [
+        "桌面态 open=false && showIfAbove=true 仍显示、窄态自动收起",
+        "snapshot(1)/exercise(1) 前≠后仍成立",
+        "配方 rightOpen 接线可删除"
+      ],
+      "implementedIn": "src/pyside_nova/qml/Nova/Controls/NovaDrawer.qml, src/pyside_nova/qml/Nova/Controls/NovaLayout.qml"
+    },
+    {
+      "id": "S4",
+      "title": "fit",
+      "quasar": "q-scroll-area.fit（class=\"fit\"），撑满抽屉容器",
+      "frozenGap": "NovaScrollArea 5 props 无此项",
+      "workaround": "DrawerRecipe.qml 3 个 Loader 各写 width/height: leftDrawer.width/height 手工绑定",
+      "target": "NovaScrollArea: property bool fit: false，内部 anchors.fill: parent；不与 inner.width: flick.width 形成绑定环",
+      "owner": "src/pyside_nova/qml/Nova/Controls/NovaScrollArea.qml",
+      "status": "done",
+      "acceptance": [
+        "fit=true 时消费侧无需给宽高",
+        "_probe_drawer_recipe_01..08 八张滚动截图与现状一致",
+        "flick.contentHeight=5030 不变"
+      ],
+      "implementedIn": "src/pyside_nova/qml/Nova/Controls/NovaScrollArea.qml"
+    },
+    {
+      "id": "S5",
+      "title": "padding 语义统一",
+      "quasar": "QPage/QDrawer padding、q-pa-* 与 scoped CSS menu-list 圆角/内边距",
+      "frozenGap": "NovaPage.padding:int / NovaPageContainer.padding:int / NovaList.padding:bool 已存在；缺 NovaDrawer padding 与统一 spacing 口径",
+      "workaround": "DrawerRecipe.qml: FiftyRows/Lorem 的 spacing/leftMargin 手写几何；MenuSeamless 用 bordered:false 几何等效",
+      "target": "NovaDrawer: property int padding: 0；NovaTheme spacing token 显式化；CSS class 体系归 S6，不另造机制",
+      "owner": "src/pyside_nova/qml/Nova/Controls/NovaDrawer.qml, src/pyside_nova/qml/Nova/Services/NovaTheme.qml",
+      "status": "done",
+      "acceptance": [
+        "MenuSeamless 无缝菜单、Basic 50 行内边距与官方一致",
+        "NovaPage/NovaPageContainer/NovaList 既有 padding 语义不回改、无回归"
+      ],
+      "implementedIn": "src/pyside_nova/qml/Nova/Controls/NovaDrawer.qml, src/pyside_nova/qml/Nova/Services/NovaTheme.qml"
+    },
+    {
+      "id": "S6",
+      "title": "bg-* / text-* 语义 class 体系",
+      "quasar": "bg-secondary/bg-black（header，随 $q.dark）、bg-grey-9/bg-grey-3（drawer）、bg-primary text-white（Basic 左抽屉）、bg-cyan-8（HeaderPicture）、bg-primary（MenuSeamless）、$dark #1D1D1D（页面）",
+      "frozenGap": "无 class 体系，只有逐组件 tint:color",
+      "workaround": "DrawerRecipe.qml 8 个 _qs* 私有色板 + 逐组件 tint/pageColor/textColor 传参",
+      "target": "方案 a（建议）：新增单例 Nova.Design.NovaSemanticColor（或并入 NovaTheme），提供 bg(name)/textOn(name) 与 dark/light 切换；相关组件增 property string bg / property string textColor（避开 color 命名红线），内部解析到 tint/contentColor。方案 b（备选，需先验可行性）：QML 附加属性 Nova.Bg.*",
+      "owner": "src/pyside_nova/qml/Nova/Services/NovaTheme.qml 或新增 Nova/Design/NovaSemanticColor.qml，及 4 个相关组件",
+      "status": "done",
+      "acceptance": [
+        "_qsHeader=#26A69A / _qsLeft=#3D78D0 / _qsRight=#212121 / _qsPage=#1D1D1D 全部可由语义名解析",
+        "9 例逐项选色与官方 class 一致",
+        "output/_probe_basic_dark.png 与官方截图零差异"
+      ],
+      "implementedIn": "src/pyside_nova/qml/Nova/Services/NovaTheme.qml 或新增 Nova/Design/NovaSemanticColor.qml，及 4 个相关组件"
+    }
+  ],
+  "migration": [
+    {
+      "from": "_qs* 8 个私有色板",
+      "to": "NovaSemanticColor.bg(...) / bg 语义名",
+      "metric": "_qs* 定义行数归零，9 例选色不变"
+    },
+    {
+      "from": "rightOpen: true 默认初值",
+      "to": "showIfAbove: true",
+      "metric": "配方参数删除，stateLine 的 R1 不变"
+    },
+    {
+      "from": "Loader 手工 width/height 绑定",
+      "to": "NovaScrollArea { fit: true }",
+      "metric": "3 处手工绑定归零"
+    },
+    {
+      "from": "understandingViewProp / containerizedQlayout",
+      "to": "DEPRECATED 1.20 标注 + _warnOnce，两版本周期后移除",
+      "metric": "不改签名、不立刻删"
+    }
+  ],
+  "acceptanceChecklist": [
+    "gen_api_freeze.py 重签 → api/nova-api-2.0.0.json 与新指纹",
+    "check_api_freeze.py 绿（根层重扫 / 命名红线 / qmldir / 清单指纹）",
+    "6 条台账 status=done 且目标签名与冻结清单逐字一致",
+    "check_a11y.py 分类一致、check_qmllint.py 0 issue",
+    "verify_usage_gallery.py --static / --page 38 / 全量 161/161 PASS",
+    "snapshot(1) 前≠后仍成立",
+    "9 份 .vue 的 view/class/show-if-above/fit/padding 组合逐项有对应 Nova 声明",
+    "DrawerRecipe.qml 的 _qs*/rightOpen/手工宽高绑定行数下降",
+    "gen_usage_demos --check / refactor_usage_harness --check / gen_prompt --check 幂等",
+    "迁移指南 + 废弃标注就位；发布动作归 CSA"
+  ],
+  "notDoing": [
+    "1.20.0 内新增任何公开成员",
+    "绕过重签直接改 api/nova-api-1.20.0.json 让门禁变绿",
+    "把 Gallery 演练条 / 状态行 / DemoCard 门禁开销当作组件拼凑来改造",
+    "本轮跑全量真机门禁、升版、commit / push / tag / PyPI"
+  ],
+  "fingerprintAfterResign": "2f9f10d8e1a993cb",
+  "resignedManifest": "api/nova-api-2.0.0.json",
+  "implementedAt": "2026-12-12 21:2x",
+  "authorization": "CSA 2026-12-12 21:19「就按节奏实现吧！…在不牺牲性能的前提下，完全对标 Quasar 框架生态，反观基础没打好的就要修正🤝」",
+  "publishedMembers": {
+    "Nova.Controls.NovaLayout": [
+      "view:string",
+      "bg:string"
+    ],
+    "Nova.Controls.NovaHeader": [
+      "elevated:bool",
+      "bg:string"
+    ],
+    "Nova.Controls.NovaDrawer": [
+      "elevated:bool",
+      "showIfAbove:bool",
+      "padding:int",
+      "bg:string"
+    ],
+    "Nova.Controls.NovaScrollArea": [
+      "fit:bool"
+    ],
+    "Nova.Services.NovaTheme": [
+      "semanticBg(name)",
+      "semanticText(name)"
+    ]
+  },
+  "completedChecks": [
+    "gen_api_freeze.py 重签 api/nova-api-2.0.0.json（161 类型 / 新指纹 2f9f10d8e1a993cb）",
+    "check_api_freeze.py 绿（根层重扫 / 命名红线 / qmldir / 清单指纹）",
+    "6 条台账 status=done 且目标签名与冻结清单逐字一致",
+    "qmllint 5 个改动组件 + DrawerRecipe 0 issue（NovaTheme 2 条 var 提升 + 单例 import 属存量）",
+    "verify_usage_gallery.py --static PASS / --page 38 ok:true exercised=6 messages=0 noise=0",
+    "snapshot(1) 前≠后仍成立（1:0/basic|L1|R1|… → 1:1/basic|L0|R0|…）",
+    "9 份 .vue 语义名有对应 Nova 声明（view / bg / elevated / showIfAbove / fit / padding）",
+    "DrawerRecipe.qml 的 _qs* 色板 / containerizedQlayout / pageColor / tint / 手工宽高绑定归零",
+    "gen_usage_demos --check / refactor_usage_harness --check / gen_prompt --check 幂等",
+    "章程 §7 授权注记 + governance_rules.json T70 calibration 注记 + frozen_anchors 现行锚",
+    "全量 161/161 PASS 真机门禁（output/_full_gate_v2_semantic.log，5m09s，交互完现 155/161、1084/1092 节取证、真机失败 0 噪声 0）"
+  ],
+  "pendingChecks": [
+    "parity/archive/governance-baseline-t69.json 前移（D5 独立议题，须 CSA 另行明示）",
+    "matrix / breadth --force-resign 与 6 份生成物签名 exact 锚重校准（resign_chain 独立议题）",
+    "迁移指南 + // DEPRECATED 1.20 标注（understandingViewProp / containerizedQlayout，两版本周期）",
+    "发布动作归 CSA（commit / push / tag / PyPI / 站点）"
+  ]
+}

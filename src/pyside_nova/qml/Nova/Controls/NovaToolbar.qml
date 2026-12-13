@@ -2,6 +2,7 @@
 // NovaToolbar 工具栏（对标 QToolbar）：水平排布行、min-height 50、inset 内容缩进；
 // 默认槽为工具栏内容（常配 NovaToolbarTitle / NovaBtn / NovaChip）
 import QtQuick
+import QtQuick.Layouts
 import Nova.Services
 
 Rectangle {
@@ -22,7 +23,10 @@ Rectangle {
     implicitWidth: 400
     implicitHeight: 50   // Quasar $toolbar-min-height 1:1
 
-    Row {
+    // 12-12 反向打磨：Quasar q-toolbar-title 是 flex:1，会把其后的按钮推到最右缘。
+    // 旧实现用普通 Row（子项宽度 = implicitWidth），NovaToolbarTitle 固定 200 永不撑满，
+    // 右侧按钮紧贴标题。改 RowLayout + Layout.fillWidth，公开签名零变化。
+    RowLayout {
         id: row
         x: (root.inset ? 58 : NovaTheme.spacingM)
         y: (root.height - height) / 2

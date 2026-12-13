@@ -1,0 +1,60 @@
+{
+  "schema": "nova-governance-baseline/1",
+  "task": "T44 / S4 治理链产品化",
+  "recorded_at": "2026-12-12T22:10:35+08:00",
+  "metrics": {
+    "name_coverage": 0.559524,
+    "usage_covered": 470,
+    "behavior_frozen_global": 0.058824,
+    "behavior_frozen_applicable": 1.0,
+    "behavior_explainability": 1.0,
+    "behavior_frozen_count": 6,
+    "test_frozen": 0.023172,
+    "p0_test_frozen": 0.080357,
+    "d1_explainability": 1.0,
+    "matrix_aligned": 45,
+    "matrix_mapped": 1004,
+    "matrix_na": 244,
+    "zero_orphan_rate": 1.0,
+    "d1_semantic_equivalent": 65,
+    "d1_framework_exempt": 41,
+    "matrix_gap": 893,
+    "d1_true_gap": 110,
+    "behavior_no_render_target": 90,
+    "usage_true_gap_candidate": 25
+  },
+  "sets": {
+    "behavior_frozen_members": [
+      "borderlessMode",
+      "filledMode",
+      "loadingState",
+      "outlinedMode",
+      "squareBorders",
+      "standoutMode"
+    ]
+  },
+  "freeze": {
+    "version": "2.0.0",
+    "types": 161,
+    "fingerprint": "4e1ffe57aa1352d7"
+  },
+  "signatures": {
+    "usage_matrix": "a64b26d92fdf5281f4bc112b6a55f3cf8de41215c706ef38edacf0bcc10596b4",
+    "matrix": "9482d691617ae13eb8d44dd8da071231404208c28f019c1c07f33ca3871ef9c7",
+    "behavior_matrix": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+    "d1_adjudication": "c50cef1eaa9196fbad7e3f8d9ca9fc5241777bd4a0c4739d4d506e8fbc284461",
+    "usage_gaps": "18476b72fda9afbefa515983da69faf3575143beade863c1fee1793bc0675cba",
+    "breadth": "b0171731b0b040ecacf51029b8941cb1c68970617749f9afabdbac43495457ac"
+  },
+  "signature": "9208fe6f259ea71f12245c19cce3e34d0bbed01b6c68cc97e2e5213118cb319d",
+  "note": "棘轮基线本体：首轮 --apply 由现盘首轮现读值固化，此后不回改。口径变更须 CSA 明示 + calibration 注记，以独立议题更新；禁止为凑绿而改方向 / 删指标 / 改基线。",
+  "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 / T44 / T47 / T49 共 8 份历史基线，史料不回改。",
+  "calibration": {
+    "id": "T71-v2-semantic-b档-unfreeze-resign-2.0.0",
+    "authorized_by": "CSA 2026-12-12 22:01「你的建议是：先补完 B 档 5 项语义再做模板，我也同意🤝总之，把该做的工作、该完成的任务都做了，不留空白、遗憾」",
+    "supersedes": "T70-v2-semantic-api-unfreeze-2.0.0（史料不回改，入 calibration_note_history）",
+    "change": "2.0 解封第二批：B 档 5 项语义补齐落地，新增 4 个公开成员（NovaTransition.transitionShow/transitionHide、NovaTheme.ro spacingTokens、NovaTheme.spacingOf）；冻结面 2.0.0/161/2f9f10d8e1a993cb → 2.0.0/161/4e1ffe57aa1352d7；累计相对 1.20.0 为 15 个类型×成员实例，零删除零改签名。S-B1 色板矩阵、S-B4 view 3×3 网格为私有实现深化（不进冻结面）；S-B5 14 单元核验 0 确认缺失。",
+    "verification": "gen_api_freeze.py 重签 → check_api_freeze.py 绿 → qmllint 新增段 0 警告 → --page 38 ok:true exercised=6 noise=0 → output/_probe_b_semantic.py 32 项契约 PASS → 全量 161/161 真机门禁 → resign_chain 15 生成器 + exact 锚重校准",
+    "scope": "按 CSA「不留空白」明示执行 resign_chain 全流程：archive 基线前移、6 份生成物签名 exact 锚、matrix/breadth --force-resign、章程 §7 授权注记、迁移指南与 DEPRECATED 标注。2.0.0 尚未发布，同版本重签不升 minor；发布归 CSA。"
+  }
+}

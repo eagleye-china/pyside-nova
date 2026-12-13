@@ -1,8 +1,8 @@
 # Nova 1.0 API 冻结清单（RC1 签署件）
 
-> **冻结日期**：2026-12-12　**包版本**：`1.20.0`　
-> **API 版本**：`1.20.0`　**对标基线**：Quasar 2.35.5
-> **内容指纹**：`e3806f07d68ef65d`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
+> **冻结日期**：2026-12-12　**包版本**：`2.0.0`　
+> **API 版本**：`2.0.0`　**对标基线**：Quasar 2.35.5
+> **内容指纹**：`4e1ffe57aa1352d7`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
 
 ## 1. 冻结口径
 
@@ -24,7 +24,7 @@
 > 常驻护栏：`scripts/check_api_freeze.py::check_surface_tiers`（冻结面 vs 根层重扫逐组全等，多一项=污染、
 > 少一项=漏收）。
 
-机器可校验副本：`api/nova-api-1.20.0.json`（schema `nova-api-freeze/1`）。
+机器可校验副本：`api/nova-api-2.0.0.json`（schema `nova-api-freeze/1`）。
 其 `types` 里每个公共成员都是 `名字:类型` / `名字(参数)` 的签名串，任何增删改都会让
 `scripts/check_api_freeze.py` 变红。
 
@@ -66,7 +66,7 @@ console.warn（不污染绑定、不刷屏）。1.0 封版时清单内**无废�
 - [ ] RC2：24 条验收清单（`docs/ECOSYSTEM_PARITY.md` §6）全勾后随 1.0.0 正式生效
 
 **签署结论**：自 2026-12-12 起，上表 161 个类型的公共面视为
-**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `e3806f07d68ef65d` → 新指纹）。
+**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `4e1ffe57aa1352d7` → 新指纹）。
 
 ## 5. 已知偏差与例外（冻结保留，2.0 再谈）
 
@@ -142,7 +142,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaDate` | Nova.Controls | 组件 | interactive | 31 | 2 | 9 |
 | `NovaDateTime` | Nova.Controls | 组件 | interactive | 26 | 3 | 3 |
 | `NovaDialogShell` | Nova.Controls | 组件 | interactive | 21 | 10 | 9 |
-| `NovaDrawer` | Nova.Controls | 组件 | decorative | 20 | 0 | 0 |
+| `NovaDrawer` | Nova.Controls | 组件 | decorative | 24 | 0 | 0 |
 | `NovaEditor` | Nova.Controls | 组件 | interactive | 17 | 3 | 6 |
 | `NovaExpansionItem` | Nova.Controls | 组件 | interactive | 27 | 7 | 4 |
 | `NovaFab` | Nova.Controls | 组件 | interactive | 27 | 5 | 4 |
@@ -153,7 +153,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaFooter` | Nova.Controls | 组件 | decorative | 6 | 0 | 0 |
 | `NovaForm` | Nova.Controls | 组件 | semantic | 5 | 3 | 3 |
 | `NovaGrid` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
-| `NovaHeader` | Nova.Controls | 组件 | decorative | 2 | 0 | 0 |
+| `NovaHeader` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
 | `NovaIcon` | Nova.Controls | 组件 | semantic | 16 | 0 | 0 |
 | `NovaIconPicker` | Nova.Controls | 组件 | interactive | 10 | 1 | 2 |
 | `NovaImg` | Nova.Controls | 组件 | semantic | 20 | 2 | 0 |
@@ -164,7 +164,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaItemLabel` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
 | `NovaItemSection` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
 | `NovaKnob` | Nova.Controls | 组件 | interactive | 23 | 3 | 6 |
-| `NovaLayout` | Nova.Controls | 组件 | decorative | 11 | 0 | 3 |
+| `NovaLayout` | Nova.Controls | 组件 | decorative | 13 | 0 | 3 |
 | `NovaLinearProgress` | Nova.Controls | 组件 | semantic | 15 | 0 | 0 |
 | `NovaList` | Nova.Controls | 组件 | semantic | 5 | 0 | 2 |
 | `NovaMarkdown` | Nova.Controls | 组件 | semantic | 10 | 3 | 3 |
@@ -191,7 +191,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaResponsive` | Nova.Controls | 组件 | decorative | 5 | 0 | 0 |
 | `NovaRouteTab` | Nova.Controls | 组件 | interactive | 21 | 1 | 1 |
 | `NovaRow` | Nova.Controls | 组件 | decorative | 4 | 0 | 1 |
-| `NovaScrollArea` | Nova.Controls | 组件 | decorative | 5 | 0 | 0 |
+| `NovaScrollArea` | Nova.Controls | 组件 | decorative | 6 | 0 | 0 |
 | `NovaScroller` | Nova.Controls | 组件 | interactive | 18 | 2 | 4 |
 | `NovaSection` | Nova.Controls | 组件 | decorative | 5 | 0 | 0 |
 | `NovaSelect` | Nova.Controls | 组件 | interactive | 43 | 3 | 3 |
@@ -222,7 +222,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaToolbarTitle` | Nova.Controls | 组件 | semantic | 3 | 0 | 0 |
 | `NovaTooltip` | Nova.Controls | 组件 | semantic | 15 | 5 | 5 |
 | `NovaTr` | Nova.Controls | 组件 | decorative | 3 | 3 | 0 |
-| `NovaTransition` | Nova.Controls | 组件 | decorative | 7 | 2 | 0 |
+| `NovaTransition` | Nova.Controls | 组件 | decorative | 9 | 2 | 0 |
 | `NovaTree` | Nova.Controls | 组件 | interactive | 16 | 5 | 11 |
 | `NovaUploader` | Nova.Controls | 组件 | interactive | 26 | 6 | 4 |
 | `NovaVideo` | Nova.Controls | 组件 | semantic | 5 | 0 | 0 |
@@ -247,7 +247,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaPlatform` | Nova.Services | 单例 | decorative | 14 | 0 | 2 |
 | `NovaScreen` | Nova.Services | 单例 | decorative | 20 | 0 | 1 |
 | `NovaStorage` | Nova.Services | 单例 | decorative | 4 | 0 | 16 |
-| `NovaTheme` | Nova.Services | 单例 | decorative | 65 | 0 | 7 |
+| `NovaTheme` | Nova.Services | 单例 | decorative | 66 | 0 | 10 |
 
 ---
 

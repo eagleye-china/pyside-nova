@@ -13,6 +13,13 @@ Item {
 
     // ── 预设与状态 ───────────────────────────────────────────
     property string name: "fade"
+    // ── 2.0 S-B3 成对过渡语义（对标 Quasar transition-show / transition-hide）──
+    // 事实源：upstream/cache/api-2.35.5 中 QDialog/QMenu/QPopupProxy/QInnerLoading 等
+    // 12 个组件的 transition-show / transition-hide 契约；值取 NovaMotion.presetNames
+    // 已有的 16 种预设名。留空回落 `name`（兼容 1.20.0 单一 name 用法），
+    // 一次落在通用过渡包装组件上，全库可声明消费，不逐组件加动画开关。
+    property string transitionShow: ""
+    property string transitionHide: ""
     property bool show: true
     property int duration: NovaMotion.duration(NovaMotion.transitionDuration)
     property int easing: NovaMotion.easingStandard
@@ -23,32 +30,37 @@ Item {
     signal entered()
     signal exited()
 
+    // `preset` 保留公开只读（1.20.0 契约，零删除）；成对语义的解析结果缓存到私有位，
+    // 进场只取 _presetIn、离场只取 _presetOut，不新增绑定层或动画对象。
     readonly property var preset: NovaMotion.preset(name)
-    readonly property string axis: preset.axis !== undefined ? preset.axis : "y"
+    readonly property var _presetIn: NovaMotion.preset(transitionShow !== "" ? transitionShow : name)
+    readonly property var _presetOut: NovaMotion.preset(transitionHide !== "" ? transitionHide : name)
+    readonly property string axis: _presetIn.axis !== undefined ? _presetIn.axis
+                                   : (_presetOut.axis !== undefined ? _presetOut.axis : "y")
 
     // 进场起点（未定义的维度不参与动画）
-    readonly property bool _hasOpacity: preset.opacityIn !== undefined || preset.opacityOut !== undefined
-    readonly property bool _hasScale: preset.scaleIn !== undefined || preset.scaleOut !== undefined
-    readonly property bool _hasMoveX: preset.xIn !== undefined || preset.xOut !== undefined
-                                     || preset.pxIn !== undefined || preset.pxOut !== undefined
-    readonly property bool _hasMoveY: preset.yIn !== undefined || preset.yOut !== undefined
-                                     || preset.pyIn !== undefined || preset.pyOut !== undefined
-    readonly property bool _hasAngle: preset.angleIn !== undefined || preset.angleOut !== undefined
+    readonly property bool _hasOpacity: _presetIn.opacityIn !== undefined || _presetOut.opacityOut !== undefined
+    readonly property bool _hasScale: _presetIn.scaleIn !== undefined || _presetOut.scaleOut !== undefined
+    readonly property bool _hasMoveX: _presetIn.xIn !== undefined || _presetOut.xOut !== undefined
+                                     || _presetIn.pxIn !== undefined || _presetOut.pxOut !== undefined
+    readonly property bool _hasMoveY: _presetIn.yIn !== undefined || _presetOut.yOut !== undefined
+                                     || _presetIn.pyIn !== undefined || _presetOut.pyOut !== undefined
+    readonly property bool _hasAngle: _presetIn.angleIn !== undefined || _presetOut.angleOut !== undefined
 
-    readonly property real _inOpacity: preset.opacityIn !== undefined ? preset.opacityIn : 1
-    readonly property real _outOpacity: preset.opacityOut !== undefined ? preset.opacityOut : 1
-    readonly property real _inScale: preset.scaleIn !== undefined ? preset.scaleIn : 1
-    readonly property real _outScale: preset.scaleOut !== undefined ? preset.scaleOut : 1
-    readonly property real _inX: (preset.xIn !== undefined ? preset.xIn : 0) * width
-                                  + (preset.pxIn !== undefined ? preset.pxIn : 0)
-    readonly property real _outX: (preset.xOut !== undefined ? preset.xOut : 0) * width
-                                  + (preset.pxOut !== undefined ? preset.pxOut : 0)
-    readonly property real _inY: (preset.yIn !== undefined ? preset.yIn : 0) * height
-                                  + (preset.pyIn !== undefined ? preset.pyIn : 0)
-    readonly property real _outY: (preset.yOut !== undefined ? preset.yOut : 0) * height
-                                  + (preset.pyOut !== undefined ? preset.pyOut : 0)
-    readonly property real _inAngle: preset.angleIn !== undefined ? preset.angleIn : 0
-    readonly property real _outAngle: preset.angleOut !== undefined ? preset.angleOut : 0
+    readonly property real _inOpacity: _presetIn.opacityIn !== undefined ? _presetIn.opacityIn : 1
+    readonly property real _outOpacity: _presetOut.opacityOut !== undefined ? _presetOut.opacityOut : 1
+    readonly property real _inScale: _presetIn.scaleIn !== undefined ? _presetIn.scaleIn : 1
+    readonly property real _outScale: _presetOut.scaleOut !== undefined ? _presetOut.scaleOut : 1
+    readonly property real _inX: (_presetIn.xIn !== undefined ? _presetIn.xIn : 0) * width
+                                  + (_presetIn.pxIn !== undefined ? _presetIn.pxIn : 0)
+    readonly property real _outX: (_presetOut.xOut !== undefined ? _presetOut.xOut : 0) * width
+                                  + (_presetOut.pxOut !== undefined ? _presetOut.pxOut : 0)
+    readonly property real _inY: (_presetIn.yIn !== undefined ? _presetIn.yIn : 0) * height
+                                  + (_presetIn.pyIn !== undefined ? _presetIn.pyIn : 0)
+    readonly property real _outY: (_presetOut.yOut !== undefined ? _presetOut.yOut : 0) * height
+                                  + (_presetOut.pyOut !== undefined ? _presetOut.pyOut : 0)
+    readonly property real _inAngle: _presetIn.angleIn !== undefined ? _presetIn.angleIn : 0
+    readonly property real _outAngle: _presetOut.angleOut !== undefined ? _presetOut.angleOut : 0
 
     property bool _visible: show
     visible: _visible

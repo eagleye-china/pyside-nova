@@ -9,6 +9,13 @@ import Nova.Services
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property string forceDark: ""   // Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaField: ({
+        "forceDark": root.forceDark
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── T47 additive 成员注入块（生成物，禁手改）──
     property bool itemAligned: false   // itemAligned · T47-ADDITIVE · 可配置可观测
     // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
@@ -17,13 +24,6 @@ Item {
     })
     // ── /T47 additive 成员注入块 ──
 
-    // ── T38 Usage 能力补齐（生成物，禁手改）──
-    property string forceDark: ""   // Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
-    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
-    readonly property var t38CapsNovaField: ({
-        "forceDark": root.forceDark
-    })
-    // ── /T38 Usage 能力补齐 ──
 
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""            // 可读名覆盖（aria-label 等价）

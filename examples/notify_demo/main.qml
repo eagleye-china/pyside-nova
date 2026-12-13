@@ -1,4 +1,5 @@
 // examples/notify_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaNotify · Usage 5 节「逐节真交互」标杆页（T130 通知与浮层反馈类手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + on<Signal> 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,44 +15,34 @@ Item {
     readonly property string componentName: "NovaNotify"
     readonly property var sections: ["基本用法", "属性配置", "状态镜像", "只读派生", "方法契约"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4, c5]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4, c5]
+        st.probes = [
+            { get: function() { return "1:" + NovaNotify.multiline } },
+            { get: function() { return "2:" + NovaNotify.grouping } },
+            { get: function() { return "3:" + NovaNotify.predefined } },
+            { get: function() { return "4:" + NovaNotify.maxVisible } },
+            { get: function() { return "5:" + NovaNotify.programmaticallyClosing } }
+        ]
+        st.effects = [
+            function() { NovaNotify.multiline = [false, true, false][st.at(1)] },
+            function() { NovaNotify.grouping = [false, true, false][st.at(2)] },
+            function() { NovaNotify.predefined = [false, true, false][st.at(3)] },
+            function() { NovaNotify.maxVisible = [5, 3, 7][st.at(4)] },
+            function() { NovaNotify.programmaticallyClosing = [false, true, false][st.at(5)]; NovaNotify.countAt("top-right"); NovaNotify.totalCount() }
+        ]
+    }
 
-    QtObject {
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int c5: 0
-        property int hits: 0
+        count: 5
+        steps: [3, 3, 3, 3, 3]
     }
 
     // ── 逐节交互（属性位绑定 st.cN，切换即读回）──
-    function s1() { st.c1=(st.c1+1)%3; NovaNotify.multiline = [false, true, false][st.c1] }
-    function s2() { st.c2=(st.c2+1)%3; NovaNotify.grouping = [false, true, false][st.c2] }
-    function s3() { st.c3=(st.c3+1)%3; NovaNotify.predefined = [false, true, false][st.c3] }
-    function s4() { st.c4=(st.c4+1)%3; NovaNotify.maxVisible = [5, 3, 7][st.c4] }
-    function s5() { st.c5=(st.c5+1)%3; NovaNotify.programmaticallyClosing = [false, true, false][st.c5]; NovaNotify.countAt("top-right"); NovaNotify.totalCount() }
 
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + NovaNotify.multiline
-        case 2: return "2:" + NovaNotify.grouping
-        case 3: return "3:" + NovaNotify.predefined
-        case 4: return "4:" + NovaNotify.maxVisible
-        case 5: return "5:" + NovaNotify.programmaticallyClosing
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        case 5: s5(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Rectangle {
         anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
@@ -90,8 +81,8 @@ Item {
                         // 单例服务：直接读写 NovaServices 单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -110,8 +101,8 @@ Item {
                         // 单例服务：直接读写 NovaServices 单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -130,8 +121,8 @@ Item {
                         // 单例服务：直接读写 NovaServices 单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -150,8 +141,8 @@ Item {
                         // 单例服务：直接读写 NovaServices 单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }
@@ -170,8 +161,8 @@ Item {
                         // 单例服务：直接读写 NovaServices 单例属性，非可实例化对象（坑位 128）。
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
-                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(5) }
+                        NovaChip { text: "c5=" + st.at(5); dense: true; outlined: true }
                     }
                 }
             }

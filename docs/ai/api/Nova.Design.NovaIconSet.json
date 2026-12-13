@@ -266,7 +266,7 @@
    "readonly": false,
    "default": ": ({",
    "doc": null,
-   "line": 324
+   "line": 330
   },
   {
    "name": "_matMap",
@@ -274,7 +274,7 @@
    "readonly": false,
    "default": ": ({ \"o_\": \"material-outlined\", \"r_\": \"material-round\", \"s_\": \"material-sharp\" })",
    "doc": null,
-   "line": 336
+   "line": 342
   },
   {
    "name": "_symMap",
@@ -282,7 +282,7 @@
    "readonly": false,
    "default": ": ({ \"sym_o_\": \"material-symbols-outlined\",",
    "doc": null,
-   "line": 337
+   "line": 343
   }
  ],
  "signals": [],

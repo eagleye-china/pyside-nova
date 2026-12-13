@@ -1,0 +1,701 @@
+{
+  "schema": "nova-semantic-gap-inventory/1",
+  "generatedBy": "scripts/gen_semantic_gap_inventory.py",
+  "rulesSource": "parity/semantic_gap_rules.json",
+  "status": "inventory-only / zero-api-change",
+  "apiFreeze": "api/nova-api-2.0.0.json",
+  "apiFreezeFingerprint": "4e1ffe57aa1352d7",
+  "normalization": "kebab-case → camelCase 后小写比对；props 去 ':type' 后缀，methods 去 '(' 后参数。",
+  "tierDefinitions": {
+    "A": "已对标：Nova 2.0.0 公开冻结面已有该语义契约的核心成员，且语义可按名称与实现核验。",
+    "B": "待补齐：Quasar 有明确语义契约、Qt Quick 存在对等实现路径，但 Nova 公开面仅最小子集或仅私有/消费侧等效；值得在后续版本按维度一次性补齐。",
+    "C": "不建议对标：Vue/DOM/CSS 框架特有机制、dist/api 面外生态层、文档复用与命名噪声，或冻结面口径不适用；如实标注，不强行造组件、不计入覆盖率分子。"
+  },
+  "legalSources": {
+    "quasar": "upstream/cache/api-2.35.5/*.json（156 条 dist/api 官方机读明细，props 名称与 category）",
+    "nova": "api/nova-api-2.0.0.json::types（161 类型，props/signals/methods 机读明细）",
+    "nova_previous": "api/nova-api-1.20.0.json::types（2.0 解封前基线，用于标出本轮新增成员）",
+    "usage_attribution": "parity/usage_gaps.json（941 用法单元六层归因）、parity/usage_rules.json（同义词/面外口径）",
+    "ecosystem": "parity/ecosystem_baseline.json（L0/L5/L6 与 Flexbox CSS 类系统为面外层）、parity/breadth_taxonomy.json（L0~L6 七层模型）",
+    "spec": "proposals/SPEC_V2_SEMANTIC_API.md（S1–S6 六类语义）、proposals/v2_semantic_api_todo.json（已 done 台账）"
+  },
+  "honestyBoundary": [
+    "本清单只做盘点：零 src/ 改动、零冻结面重签、零指纹变化；不新增任何公开成员。",
+    "机检命中仅表示「该语义词在公开面存在名称对应」，不等于语义完全等效或示例逐像素复刻。",
+    "A 档为人工判定的「已有公开契约」；B 档为「Qt Quick 可对等且值得按维度补」；C 档为「框架特有/面外/口径不适用，不建议对标」。归类属人工判定，数字属机检事实，两者分开陈述。",
+    "冻结清单只记录组件自定义成员，不记录 QML Item 继承的 width/height/anchors 等，故以「冻结面无 width/height」推导功能缺失属口径伪影，不作为缺口。",
+    "TRUE_GAP_CANDIDATE 为待人工核验的候选，不等于确认功能缺失；逐项打磨前须源码核验，不虚报。",
+    "按语义维度盘点，不按组件逐个开文件；三档清单不构成对 161 个类型逐一补配方的授权。"
+  ],
+  "summary": {
+    "dimensionCount": 13,
+    "byTier": {
+      "A": 4,
+      "B": 5,
+      "C": 4
+    },
+    "quasarDistinctPropNames": 615,
+    "novaFrozenTypes": 161,
+    "novaDistinctPublicMemberNames": 1652,
+    "addedMembersIn20": 12,
+    "addedMemberInstancesIn20": 15,
+    "usageUnits": 941,
+    "usageByLayer": {
+      "COVERED": 470,
+      "NO_COUNTERPART": 101,
+      "DOC_SHARED": 185,
+      "FRAMEWORK_SPECIFIC": 32,
+      "NAME_GAP": 128,
+      "TRUE_GAP_CANDIDATE": 25
+    },
+    "trueGapCandidateUnits": 25,
+    "trueGapCandidateTypes": 7,
+    "ecosystemOutOfScopeLayers": 4
+  },
+  "dimensions": [
+    {
+      "id": "S-A1",
+      "tier": "A",
+      "name": "布局契约语义（2.0 S1–S5）",
+      "basis": "2.0 解封把 Quasar QLayout/QDrawer 契约做成公开 prop；container 以 containerizedQlayout 命名存在，属 NAME_GAP 而非缺失；view 由 NovaLayout._applyView 一次解析缓存。",
+      "note": "view 当前只实现 hHh 覆盖位与私有缓存，三段式全组合仍属 B4。",
+      "quasar": {
+        "terms": [
+          "view",
+          "container",
+          "show-if-above",
+          "breakpoint",
+          "side",
+          "reveal",
+          "elevated"
+        ],
+        "hitTerms": [
+          "view",
+          "container",
+          "show-if-above",
+          "breakpoint",
+          "side",
+          "reveal",
+          "elevated"
+        ],
+        "componentCount": 10,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "view",
+          "containerizedQlayout",
+          "showIfAbove",
+          "breakpoint",
+          "side",
+          "reveal",
+          "elevated"
+        ],
+        "hitTerms": [
+          "view",
+          "containerizedQlayout",
+          "showIfAbove",
+          "breakpoint",
+          "side",
+          "reveal",
+          "elevated"
+        ],
+        "typeCount": 12,
+        "missingTerms": [],
+        "newIn20": [
+          "view",
+          "showIfAbove",
+          "elevated"
+        ]
+      }
+    },
+    {
+      "id": "S-A2",
+      "tier": "A",
+      "name": "通用形状与状态语义",
+      "basis": "这些词在冻结面跨多类型分布（dense 19 / disable 45 / modelValue 32 / bordered 11 / square 9 / flat 9），是既有的通用语义底座，非 2.0 新增重点。",
+      "note": "Quasar 与 Nova 的覆盖组件数不同，不据此推导逐组件缺失。",
+      "quasar": {
+        "terms": [
+          "square",
+          "rounded",
+          "flat",
+          "outline",
+          "unelevated",
+          "bordered",
+          "dense",
+          "disable",
+          "readonly",
+          "model-value"
+        ],
+        "hitTerms": [
+          "square",
+          "rounded",
+          "flat",
+          "outline",
+          "unelevated",
+          "bordered",
+          "dense",
+          "disable",
+          "readonly",
+          "model-value"
+        ],
+        "componentCount": 62,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "square",
+          "rounded",
+          "flat",
+          "outline",
+          "unelevated",
+          "bordered",
+          "dense",
+          "disable",
+          "readonly",
+          "modelValue"
+        ],
+        "hitTerms": [
+          "square",
+          "rounded",
+          "flat",
+          "outline",
+          "unelevated",
+          "bordered",
+          "dense",
+          "disable",
+          "readonly",
+          "modelValue"
+        ],
+        "typeCount": 73,
+        "missingTerms": [],
+        "newIn20": []
+      }
+    },
+    {
+      "id": "S-A3",
+      "tier": "A",
+      "name": "颜色语义最小闭环（2.0 S6）",
+      "basis": "2.0 新增 bg prop（3 类型）+ NovaTheme.semanticBg/semanticText 两个公开方法，配方层 _qs* 色板已回收；颜色语义从消费侧上收到组件层。",
+      "note": "色板仅 8 个 bg-* + dark-page / 2 个 text-* 的静态 switch，属最小可用子集，完整矩阵见 B1。",
+      "quasar": {
+        "terms": [
+          "color",
+          "text-color",
+          "bg-color",
+          "dark"
+        ],
+        "hitTerms": [
+          "color",
+          "text-color",
+          "bg-color",
+          "dark"
+        ],
+        "componentCount": 81,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "color",
+          "textColor",
+          "bg",
+          "dark",
+          "semanticBg",
+          "semanticText"
+        ],
+        "hitTerms": [
+          "color",
+          "textColor",
+          "bg",
+          "dark",
+          "semanticBg",
+          "semanticText"
+        ],
+        "typeCount": 20,
+        "missingTerms": [],
+        "newIn20": [
+          "bg",
+          "semanticBg",
+          "semanticText"
+        ]
+      }
+    },
+    {
+      "id": "S-A4",
+      "tier": "A",
+      "name": "滚动适配与内边距语义（2.0 S4/S5）",
+      "basis": "2.0 新增 NovaScrollArea.fit 与 NovaDrawer.padding；冻结面已有 fit 6 类型、padding 10 类型，fit 由私有 _applyFit 只挂一次锚点。",
+      "note": "不含 q-pa-* 间距令牌体系，见 B2。",
+      "quasar": {
+        "terms": [
+          "fit",
+          "padding",
+          "scroll-target"
+        ],
+        "hitTerms": [
+          "fit",
+          "padding",
+          "scroll-target"
+        ],
+        "componentCount": 18,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "fit",
+          "padding",
+          "scrollTarget"
+        ],
+        "hitTerms": [
+          "fit",
+          "padding",
+          "scrollTarget"
+        ],
+        "typeCount": 17,
+        "missingTerms": [],
+        "newIn20": [
+          "fit",
+          "padding"
+        ]
+      }
+    },
+    {
+      "id": "S-B1",
+      "tier": "B",
+      "name": "bg-* / text-* 完整色板矩阵",
+      "basis": "NovaTheme.semanticBg 仅 9 个 case（8 个 bg-* + dark-page）、semanticText 仅 2 个 case；Quasar 色彩体系为主色×色阶矩阵 + 品牌色注入 + 文本色族。建议把色表数据化为只读令牌表并扩展 bg/text 语义名，仍为纯静态查表、无绑定开销。",
+      "note": "属一次性服务层扩充，可覆盖所有组件的 bg/textColor，不是逐组件改造。",
+      "quasar": {
+        "terms": [
+          "color",
+          "text-color",
+          "bg-color"
+        ],
+        "hitTerms": [
+          "color",
+          "text-color",
+          "bg-color"
+        ],
+        "componentCount": 61,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "semanticBg",
+          "semanticText",
+          "bg",
+          "textColor"
+        ],
+        "hitTerms": [
+          "semanticBg",
+          "semanticText",
+          "bg",
+          "textColor"
+        ],
+        "typeCount": 10,
+        "missingTerms": [],
+        "newIn20": [
+          "semanticBg",
+          "semanticText",
+          "bg"
+        ]
+      }
+    },
+    {
+      "id": "S-B2",
+      "tier": "B",
+      "name": "间距 / Flex 令牌体系（q-pa-* / q-ma-* / q-gutter-*）",
+      "basis": "冻结面 padding 10 类型 / spacing 3 类型 / gutter 3 类型，NovaTheme 仅有 spacingS/M/L 三个只读量；缺少统一间距令牌与按方向/档位的语义名。建议以单例令牌 + 可选 spacing 语义属性统一，避免逐组件加 prop。",
+      "note": "CSS class 形态本身归 C2，本条只对标其语义契约。",
+      "quasar": {
+        "terms": [
+          "padding",
+          "gutter",
+          "stretch"
+        ],
+        "hitTerms": [
+          "padding",
+          "gutter",
+          "stretch"
+        ],
+        "componentCount": 13,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "padding",
+          "spacing",
+          "gutter",
+          "ro spacingS",
+          "ro spacingM",
+          "ro spacingL"
+        ],
+        "hitTerms": [
+          "padding",
+          "spacing",
+          "gutter",
+          "ro spacingS",
+          "ro spacingM",
+          "ro spacingL"
+        ],
+        "typeCount": 16,
+        "missingTerms": [],
+        "newIn20": [
+          "padding"
+        ]
+      }
+    },
+    {
+      "id": "S-B3",
+      "tier": "B",
+      "name": "进入/离开过渡语义（transition-show / transition-hide）",
+      "basis": "冻结面只有 transitionDuration 3 类型、animated 4 类型、transitionsMode 1 类型，无 enter/leave 成对语义；Qt Quick 有 Transition/State 可对等，建议按维度补一对语义 prop 而非逐组件加动画开关。",
+      "note": "过渡时长本身已覆盖，不重复立项。",
+      "quasar": {
+        "terms": [
+          "transition-show",
+          "transition-hide",
+          "transition-duration"
+        ],
+        "hitTerms": [
+          "transition-show",
+          "transition-hide",
+          "transition-duration"
+        ],
+        "componentCount": 12,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "transitionDuration",
+          "animated",
+          "transitionsMode",
+          "noTransition",
+          "ro t49CapsNovaSlideTransition"
+        ],
+        "hitTerms": [
+          "transitionDuration",
+          "animated",
+          "transitionsMode",
+          "noTransition",
+          "ro t49CapsNovaSlideTransition"
+        ],
+        "typeCount": 7,
+        "missingTerms": [],
+        "newIn20": []
+      }
+    },
+    {
+      "id": "S-B4",
+      "tier": "B",
+      "name": "view 三段式完整语义",
+      "basis": "2.0 已公开 view:string，但 _applyView 当前只解析 hHh 覆盖位并缓存到 _headerCoversDrawers；Quasar view 的三段式（header/content/footer × 左/中/右）尚有组合未覆盖。建议扩展解析器并补契约测试，仍是一次解析缓存、无新增绑定层。",
+      "note": "属 2.0 S1 的深度完成，不是新 API。",
+      "quasar": {
+        "terms": [
+          "view"
+        ],
+        "hitTerms": [
+          "view"
+        ],
+        "componentCount": 1,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "view",
+          "_headerCoversDrawers",
+          "understandingViewProp"
+        ],
+        "hitTerms": [
+          "view",
+          "understandingViewProp"
+        ],
+        "typeCount": 1,
+        "missingTerms": [
+          "_headerCoversDrawers"
+        ],
+        "newIn20": [
+          "view"
+        ]
+      }
+    },
+    {
+      "id": "S-B5",
+      "tier": "B",
+      "name": "真缺口候选核验池",
+      "basis": "parity/usage_gaps.json 的 TRUE_GAP_CANDIDATE 14 个用法单元 / 5 个 Nova 类型，是「有类型、能力词未机检命中」的待人工核验候选；按维度批量核验源码即可消项，不构成确认缺失。",
+      "note": "不作为新 API 授权，仅列为下一批打磨池。",
+      "quasar": {
+        "terms": [],
+        "hitTerms": [],
+        "componentCount": 0,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [],
+        "hitTerms": [],
+        "typeCount": 0,
+        "missingTerms": [],
+        "newIn20": []
+      }
+    },
+    {
+      "id": "S-C1",
+      "tier": "C",
+      "name": "Vue 框架特有机制",
+      "basis": "v-model 指令、scoped slot、vue-router 的 to/replace、provide/inject、Composition API、DOM tag/tabindex 属 FRAMEWORK_SPECIFIC（31 单元）；Qt Quick 无对等，按 usage_rules.json 面外口径如实标注。Nova 已有 route/activeRoute/target 等语义等价，但「指令形态」不对标。",
+      "note": "命名相近不等于契约相同，不计入缺口分子。",
+      "quasar": {
+        "terms": [
+          "to",
+          "replace",
+          "exact",
+          "active-class",
+          "tabindex",
+          "tag"
+        ],
+        "hitTerms": [
+          "to",
+          "replace",
+          "exact",
+          "active-class",
+          "tabindex",
+          "tag"
+        ],
+        "componentCount": 30,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "replace",
+          "exact",
+          "activeClass",
+          "to"
+        ],
+        "hitTerms": [
+          "replace",
+          "exact",
+          "activeClass"
+        ],
+        "typeCount": 1,
+        "missingTerms": [
+          "to"
+        ],
+        "newIn20": []
+      }
+    },
+    {
+      "id": "S-C2",
+      "tier": "C",
+      "name": "CSS / DOM class 体系形态",
+      "basis": "shadow-*、rounded-borders、q-pa-*、flex/gutter classes、*-class 后缀是 DOM class 拼接机制；ecosystem_baseline.json 已把 Flexbox / 栅格 CSS 类系统列为面外层，不计入任何组件覆盖率分子。语义契约应上收为 prop（B1/B2），class 形态本身不对标。",
+      "note": "冻结面出现 *-class 名称属历史命名沿袭，不代表复刻 CSS class 体系。",
+      "quasar": {
+        "terms": [
+          "content-class",
+          "after-class",
+          "before-class",
+          "active-class"
+        ],
+        "hitTerms": [
+          "content-class",
+          "after-class",
+          "before-class",
+          "active-class"
+        ],
+        "componentCount": 9,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [
+          "contentClass",
+          "afterClass",
+          "beforeClass",
+          "activeClass",
+          "utilityClasses"
+        ],
+        "hitTerms": [
+          "contentClass",
+          "afterClass",
+          "beforeClass",
+          "activeClass",
+          "utilityClasses"
+        ],
+        "typeCount": 3,
+        "missingTerms": [],
+        "newIn20": []
+      }
+    },
+    {
+      "id": "S-C3",
+      "tier": "C",
+      "name": "指令 / 插件 / $q 服务形态",
+      "basis": "v-close-popup、v-ripple、v-intersection、v-touch-* 等 directive 与 $q.dark/$q.screen/$q.platform 插件形态属 NO_COUNTERPART（129 单元）主体；Nova 以 QML 单例服务对等（NovaTheme/NovaScreen/NovaStorage），不对标 Vue 插件 API 形态。",
+      "note": "服务层能力另按生态基线单列，不混入组件语义缺口。",
+      "quasar": {
+        "terms": [],
+        "hitTerms": [],
+        "componentCount": 0,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [],
+        "hitTerms": [],
+        "typeCount": 0,
+        "missingTerms": [],
+        "newIn20": []
+      }
+    },
+    {
+      "id": "S-C4",
+      "tier": "C",
+      "name": "文档复用与命名噪声",
+      "basis": "DOC_SHARED 183 单元（同一文档页覆盖组件族，按 docs_url 去重）与 NAME_GAP 125 单元（能力疑似已在、同义词未覆盖）是机检判定噪声，补法源即可提升命中，不动 QML 源码。冻结面不记录 Item 继承的 width/height/anchors，相关推导属口径伪影。",
+      "note": "明确排除，避免把 820 GAP 之类计数误读成待开发量。",
+      "quasar": {
+        "terms": [],
+        "hitTerms": [],
+        "componentCount": 0,
+        "missingTerms": []
+      },
+      "nova": {
+        "terms": [],
+        "hitTerms": [],
+        "typeCount": 0,
+        "missingTerms": [],
+        "newIn20": []
+      }
+    }
+  ],
+  "trueGapCandidates": [
+    {
+      "nova": "Nova.Controls.NovaUploader",
+      "unitCount": 9,
+      "uniqueTitles": [
+        "Factory function",
+        "Slots",
+        "Node.js",
+        "ASP.NET MVC/Core",
+        "Spring",
+        "PHP/Laravel",
+        "Python/Flask",
+        "Julia/Genie",
+        "Perl/Mojolicious"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaRouteTab",
+      "unitCount": 8,
+      "uniqueTitles": [
+        "Outside, inside and visible on mobile arrows",
+        "Vertical",
+        "Dense",
+        "Alignment",
+        "With dropdown",
+        "On QToolbar",
+        "Dynamic update",
+        "Along with QTabsPanel"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaFile",
+      "unitCount": 2,
+      "uniqueTitles": [
+        "Decorators",
+        "Counters"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaLinearProgress",
+      "unitCount": 2,
+      "uniqueTitles": [
+        "Determined state",
+        "Reversed"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaSplitter",
+      "unitCount": 2,
+      "uniqueTitles": [
+        "Embedded",
+        "Keyboard navigation"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaBtnDropdown",
+      "unitCount": 1,
+      "uniqueTitles": [
+        "Other"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaRating",
+      "unitCount": 1,
+      "uniqueTitles": [
+        "Floating number"
+      ]
+    }
+  ],
+  "ecosystemOutOfScope": [
+    "设计语言",
+    "工具层",
+    "工程化",
+    "Flexbox / 栅格 CSS 类系统"
+  ],
+  "implementation": {
+    "authorizedBy": "CSA 2026-12-12 22:01「先补完 B 档 5 项语义再做模板，我也同意🤝…把该做的工作、该完成的任务都做了，不留空白、遗憾」",
+    "status": "B 档 5 项全部落地；A/C 档不变",
+    "fingerprintBefore": "2f9f10d8e1a993cb",
+    "fingerprintAfter": "4e1ffe57aa1352d7",
+    "newPublicMembers": 4,
+    "privateImplementationFiles": [
+      "NovaTheme.qml（色板矩阵/间距令牌）",
+      "NovaLayout.qml（view 3×3 网格）",
+      "NovaTransition.qml（成对过渡语义）"
+    ],
+    "items": [
+      {
+        "id": "S-B1",
+        "result": "_semanticPalette 数据化令牌表（28 个已核定语义名）+ _shade 色阶派生；semanticBg/semanticText 支持 bg-<color>-<shade>；纯静态查表无绑定开销",
+        "evidence": "output/_probe_b_semantic.py 色板 8 项 PASS",
+        "publicChange": "无（私有表 + 既有公开函数体）"
+      },
+      {
+        "id": "S-B2",
+        "result": "NovaTheme.spacingTokens（none/xs/sm/md/lg/xl = 0/4/8/16/24/32）+ spacingOf(name) 支持 q-pa-*/q-ma-*/q-gutter-* 语义名",
+        "evidence": "探针 5 项 PASS",
+        "publicChange": "+1 ro prop +1 method"
+      },
+      {
+        "id": "S-B3",
+        "result": "NovaTransition.transitionShow / transitionHide 成对语义，复用 NovaMotion 16 种预设；进场取 _presetIn、离场取 _presetOut，preset 公开只读保留",
+        "evidence": "探针 6 项 PASS",
+        "publicChange": "+2 prop"
+      },
+      {
+        "id": "S-B4",
+        "result": "NovaLayout._applyView 深化为 3 段 × 3 字符网格，缓存 6 个覆盖位；footer 覆盖位驱动 drawer bottom 锚点，既有 lff 组合像素零差异",
+        "evidence": "探针 12 项 PASS + --page 38 + _probe_basic_dark.png",
+        "publicChange": "无（纯私有实现）"
+      },
+      {
+        "id": "S-B5",
+        "result": "force-resign 重算后候选池 14/5 → 25 单元/7 类型，逐项源码核验 0 确认功能缺失（5 NAME_GAP / 9 DOC_SHARED / 11 FRAMEWORK_SPECIFIC）",
+        "evidence": "parity/semantic_candidate_review.json（证据全命中）",
+        "publicChange": "无"
+      }
+    ],
+    "verification": [
+      "check_api_freeze 绿（161 类型零漂移 / 指纹 4e1ffe57aa1352d7）",
+      "output/_probe_b_semantic.py 32 项契约 ALL PASS",
+      "--page 38 ok:true exercised=6 noise=0",
+      "resign_chain 15 生成器 + T71 calibration + 6 份签名 exact 锚 + archive 基线前移",
+      "check_coverage_ratchet 80/80 / check_d1_adjudication 21/21 / check_behavior_binding 15/15",
+      "全量 161/161 真机门禁（output/_full_gate_v2_b.log）"
+    ],
+    "honestBoundary": "gen_behavior_matrix.py --apply 因 T42 时点史料锚（api/nova-api-1.13.0.json 指纹漂移）拒写，属存量史料口径，本轮不回改史料、不扩权；其 --check 与 check_behavior_binding 均 PASS。发布归 CSA。"
+  },
+  "signature": "71d5bfcec55107e6c00f2e656832692178469aea54201ca15939be26208edc51"
+}

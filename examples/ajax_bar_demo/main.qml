@@ -1,4 +1,5 @@
 // examples/ajax_bar_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaAjaxBar · Usage 2 节「逐节真交互」标杆页（T131 加载与异步进度反馈类手写，非生成物）。
 // qmllint disable unqualified missing-property
 import QtQuick
@@ -11,31 +12,26 @@ Item {
     readonly property string componentName: "NovaAjaxBar"
     readonly property var sections: ["Basic", "Ajax filter"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2]
+        st.probes = [
+            { get: function() { return "1:" + "h=" + st.hits } },
+            { get: function() { return "2:" + cp2.ajaxFilter } }
+        ]
+        st.effects = [
+            function() { cp1.started() },
+            function() { cp2.increment(0.1); cp2.stop() }
+        ]
+    }
 
-    QtObject {
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int hits: 0
+        count: 2
+        steps: [3, 3]
     }
 
-    function s1() { st.c1=(st.c1+1)%3; cp1.started() }
-    function s2() { st.c2=(st.c2+1)%3; cp2.increment(0.1); cp2.stop() }
-
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "h=" + st.hits
-        case 2: return "2:" + cp2.ajaxFilter
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Rectangle {
         anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
@@ -69,12 +65,12 @@ Item {
                     NovaAjaxBar {
                         id: cp1
                         width: 260; height: 36
-                        progress: [0.2, 0.6, 0.9][st.c1]
-                        onStarted: function() { st.hits++ }
+                        progress: [0.2, 0.6, 0.9][st.at(1)]
+                        onStarted: function() { st.hit() }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -88,11 +84,11 @@ Item {
                     NovaAjaxBar {
                         id: cp2
                         width: 260; height: 36
-                        ajaxFilter: [false, true, false][st.c2]
+                        ajaxFilter: [false, true, false][st.at(2)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }

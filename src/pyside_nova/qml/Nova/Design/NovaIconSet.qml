@@ -313,9 +313,15 @@ QtObject {
         var p = root.provider(id)
         if (p === null)
             return ""
+        // 12-12 B 路反向打磨：Quasar/Material Icons 用 snake_case（chevron_left、
+        // arrow_back…），而 Iconify REST 全集合统一 kebab-case（chevron-left）。
+        // 旧实现原样拼 %1 → 404（真机实测 chevron_left.svg 404 / chevron-left.svg 200）。
+        // 此处只归一化「资源名」，不改 resolve() 返回的 iconName：本地图标包
+        // docs/assets/icons 的文件名仍是 snake_case（_local 需原样），公开签名零变化。
+        var n = String(iconName).replace(/_/g, "-")
         if (typeof p.url === "function")
-            return String(p.url(iconName))
-        return String(p.url).replace("%1", iconName)
+            return String(p.url(n))
+        return String(p.url).replace("%1", n)
     }
 
     // ── 图标名归一化解析器（对标 QIcon.parseIcon，八通道）─────

@@ -24,5 +24,8 @@
     "Handling custom navigation"
   ],
   "tier": "generated-baseline",
+  "interactive": true,
+  "interactiveSections": 16,
+  "exerciseContract": "snapshot(idx)/exercise(idx)",
   "generator": "scripts/gen_usage_demos.py"
 }

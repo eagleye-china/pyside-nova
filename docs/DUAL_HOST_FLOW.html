@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova 双宿主发行版落地流程</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --surface-2: #eef1f5;
+    --text: #16202c;
+    --muted: #5b6875;
+    --line: #d9e0e8;
+    --blue: #185fa5;
+    --blue-soft: #e6f1fb;
+    --amber: #854f0b;
+    --amber-soft: #faeeda;
+    --teal: #0f6e56;
+    --red: #a32d2d;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151a21;
+      --surface: #1d242d;
+      --surface-2: #252e39;
+      --text: #eef2f6;
+      --muted: #a9b6c4;
+      --line: #36424f;
+      --blue: #85b7eb;
+      --blue-soft: #1a2b3d;
+      --amber: #efb75a;
+      --amber-soft: #332918;
+      --teal: #5dcaa5;
+      --red: #f09595;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 24px 72px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 30px; font-weight: 600; margin: 0 0 8px; letter-spacing: .3px; }
+  .sub { font-size: 16px; color: var(--muted); margin: 0 0 28px; }
+  .status {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 22px; margin-bottom: 36px;
+  }
+  .status div { flex: 1 1 200px; }
+  .status .k { font-size: 13px; color: var(--muted); letter-spacing: .5px; }
+  .status .v { font-size: 18px; font-weight: 600; margin-top: 2px; }
+  .status .v.hl { color: var(--blue); }
+  .flow { position: relative; }
+  .stage {
+    position: relative; display: flex; gap: 22px;
+    padding: 0 0 30px 0;
+  }
+  .rail { flex: 0 0 76px; display: flex; flex-direction: column; align-items: center; }
+  .dot {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 600; color: #fff;
+    background: var(--blue); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  .stage.gate .dot { background: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
+  .stage.done .dot { background: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
+  .bar { flex: 1; width: 3px; background: var(--line); margin-top: 10px; }
+  .card {
+    flex: 1; background: var(--surface); border: 1px solid var(--line);
+    border-left: 5px solid var(--blue); border-radius: var(--radius);
+    padding: 22px 26px;
+  }
+  .stage.gate .card { border-left-color: var(--amber); }
+  .stage.done .card { border-left-color: var(--teal); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .name { font-size: 22px; font-weight: 600; margin: 0; }
+  .badge {
+    font-size: 14px; font-weight: 600; padding: 3px 12px; border-radius: 999px;
+    background: var(--blue-soft); color: var(--blue);
+  }
+  .stage.gate .badge { background: var(--amber-soft); color: var(--amber); }
+  .stage.done .badge { color: var(--teal); }
+  ul { margin: 8px 0 14px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .row {
+    display: flex; gap: 10px; padding: 9px 0;
+    border-top: 1px dashed var(--line); font-size: 16px;
+  }
+  .row .lab { flex: 0 0 84px; font-weight: 600; color: var(--muted); }
+  .row .val { flex: 1; }
+  .row.stop .lab { color: var(--red); }
+  .note {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px 26px; margin-top: 12px;
+  }
+  .note h2 { font-size: 20px; font-weight: 600; margin: 0 0 12px; }
+  .note ol { margin: 0; padding-left: 22px; }
+  .note li { margin: 8px 0; }
+  .foot { margin-top: 32px; font-size: 14px; color: var(--muted); text-align: center; }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 15px;
+    background: var(--surface-2); padding: 1px 6px; border-radius: 5px;
+  }
+  @media print {
+    body { padding: 0; font-size: 13px; }
+    .card, .note, .status { break-inside: avoid; }
+    .stage { padding-bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Nova 双宿主发行版落地流程</h1>
+  <p class="sub">同一套 QML 内核，PySide6 与 Qt6 C++ 两个宿主发行版 · 决策已定，按「战略期权 + 证伪型 PoC」推进</p>
+
+  <div class="status">
+    <div><div class="k">当前版本</div><div class="v">1.20.0</div></div>
+    <div><div class="k">C++ 发行版名</div><div class="v">qt6-nova（待建）</div></div>
+    <div><div class="k">内核 / 母品牌</div><div class="v">nova-qml</div></div>
+    <div><div class="k">当前位置</div><div class="v hl">S0 之前 · 工具链未安装</div></div>
+  </div>
+
+  <div class="flow">
+
+    <div class="stage done">
+      <div class="rail"><div class="dot">0</div><div class="bar"></div></div>
+      <div class="card">
+        <div class="head"><p class="name">决策与基线收口</p><span class="badge">已完成 · 12-12</span></div>
+        <ul>
+          <li>命名定案：<code>qt6-nova</code> / <code>nova-qml</code> / <code>pyside-nova</code> 2.0 照常推进</li>
+          <li>品牌伞方案 A 落地，新增品牌说明页，两份方案文档归档入项目</li>
+          <li>版本升至 1.20.0，API 冻结面 161 类型零漂移</li>
+        </ul>
+        <div class="row"><div class="lab">出口</div><div class="val">命名约定、许可边界、事实基线全部书面化</div></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="rail"><div class="dot">S0</div><div class="bar"></div></div>
+      <div class="card">
+        <div class="head"><p class="name">工具链与基线对齐</p><span class="badge">1 天</span></div>
+        <ul>
+          <li>安装 C++ 工具链（CMake / Qt6 C++ / 编译器 / conan），与 Qt 6.12.1 对齐版本</li>
+          <li>核对现网 5 个 <code>Nova.*</code> 模块 URI 与 <code>qmldir</code> 导出清单</li>
+        </ul>
+        <div class="row"><div class="lab">出口</div><div class="val">能编译空 Qt Quick 应用，并加载 <code>usage_host.qml</code> 的参数化精简版</div></div>
+        <div class="row stop"><div class="lab">止损</div><div class="val">目标平台拿不到对齐版本的 Qt 模块 → 暂停并报告阻塞</div></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="rail"><div class="dot">S1</div><div class="bar"></div></div>
+      <div class="card">
+        <div class="head"><p class="name">证伪型 PoC</p><span class="badge">2–4 天 · 核心阶段</span></div>
+        <ul>
+          <li>范围：<code>NovaBtn</code> + <code>NovaCard</code> + <code>NovaTheme</code> 单例，C++ 宿主层 ≤120 行</li>
+          <li><code>qt_add_qml_module</code> 注册 2 个真实 URI，QML_FILES 指向同一份 <code>src/</code> 文件，不复制</li>
+          <li>逐项实测：实例化成功 / qmllint 0 error / 组件层 0 宿主注入 / 双宿主契约一致 / 断网图标可见</li>
+        </ul>
+        <div class="row"><div class="lab">出口</div><div class="val">五项判据实测报告（含 D1 断网 + 本地图标根）</div></div>
+        <div class="row stop"><div class="lab">止损</div><div class="val">任一必选项失败且 2 天内无法定位 → 停止发行计划，保留 PoC 归档</div></div>
+      </div>
+    </div>
+
+    <div class="stage gate">
+      <div class="rail"><div class="dot">G1</div><div class="bar"></div></div>
+      <div class="card">
+        <div class="head"><p class="name">Gate 1 · 决策门（CSA 行权）</p><span class="badge">0.5 天</span></div>
+        <ul>
+          <li>基于 S1 实测报告三选一：行权 / 不行权（归档 PoC）/ 条件行权（列明条件与复核日期）</li>
+          <li>D1 决策：开发态在线 + 发行态本地兜底双轨，或 C++ 版仅支持离线资源</li>
+        </ul>
+        <div class="row"><div class="lab">出口</div><div class="val">书面行权结论；不通过即止损，产能回到 PySide6 单宿主</div></div>
+        <div class="row stop"><div class="lab">止损</div><div class="val">未行权则不投入 S0 以外的资源</div></div>
+      </div>
+    </div>
+
+    <div class="stage gate">
+      <div class="rail"><div class="dot">S2</div><div class="bar"></div></div>
+      <div class="card">
+        <div class="head"><p class="name">发行工程（仅行权后）</p><span class="badge">4–8 周</span></div>
+        <ul>
+          <li>按组件域分批，每批跑 API 冻结 / a11y / 双宿主冒烟</li>
+          <li>复用 <code>parity/</code> 新增双宿主维度，保留对标 Quasar 的基线不动</li>
+        </ul>
+        <div class="row"><div class="lab">每批出口</div><div class="val">冻结面零漂移 + 双宿主组件清单一致 + 无 <code>qt6-nova/qml/</code> 组件副本</div></div>
+      </div>
+    </div>
+
+    <div class="stage gate">
+      <div class="rail"><div class="dot">S3</div></div>
+      <div class="card">
+        <div class="head"><p class="name">条件性发布 qt6-nova</p><span class="badge">与 Py 版本解耦</span></div>
+        <ul>
+          <li>前置：商业红线裁决完成、离线资源包成型、两套宿主指南齐备</li>
+          <li>发布节奏与 PySide6 版本解耦，避免绑定发布互相阻塞</li>
+        </ul>
+        <div class="row"><div class="lab">边界</div><div class="val">MIT 原样不动，不含 Qt 授权；C++ 商业许可由客户自行向 Qt 官方购置</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <h2>三个必须记住的真实障碍</h2>
+    <ol>
+      <li><strong>工具链为零</strong>：本机无 cmake / qmake / moc / conan / g++，项目 0 个 <code>.cpp</code>、0 个 <code>CMakeLists.txt</code>。C++ 宿主是待建，不是不可建。</li>
+      <li><strong>Nova.Runtime 单例</strong>：4 个核心 QML <code>import Nova.Runtime</code>，该单例由 PySide 侧 <code>qmlRegisterSingletonType</code> 注册 Python QObject。C++ 侧须提供等价单例，或避开依赖它的组件。</li>
+      <li><strong>D1 离线资源门</strong>：图标全走 <code>api.iconify.design</code>、头像配图走 <code>cdn.quasar.dev</code>；企业内网 / 离线部署断网即渲染一致失效，必须实测本地图标根兜底。</li>
+    </ol>
+  </div>
+
+  <p class="foot">依据：docs/prescript/PLAN_DUAL_HOST.md §6 · docs/DUAL_HOST_USAGE.md · 2026-12-12</p>
+</div>
+</body>
+</html>

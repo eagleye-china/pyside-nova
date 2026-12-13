@@ -105,6 +105,25 @@ QtObject {
     readonly property int spacingS: 6
     readonly property int spacingM: 12
     readonly property int spacingL: 24
+
+    // ── 2.0 S-B2 间距令牌（对标 Quasar q-pa-*/q-ma-*/q-gutter-* 档位）──────
+    // 事实源：Quasar spacing 档位 none/xs/sm/md/lg/xl = 0/4/8/16/24/32 px。
+    // 既有 spacingS/M/L 逐字保留（不改动、不回归）；本组按维度一次登记，
+    // 组件统一取 NovaTheme.spacingTokens.<档位>，不逐组件加 prop。
+    // 纯静态 var 查表 + 一次字符串解析，无绑定层、无重绘开销。
+    readonly property var spacingTokens: ({
+        "none": 0, "xs": 4, "sm": 8, "md": 16, "lg": 24, "xl": 32
+    })
+    // 语义名查表：接受 "q-pa-md" / "q-gutter-sm" / "md"，未知名回落 md（不抛错）。
+    function spacingOf(name) {
+        if (name === undefined || name === null || name === "") return 16
+        let key = String(name)
+        let i = key.lastIndexOf("-")
+        if (i >= 0) key = key.substring(i + 1)
+        let v = theme.spacingTokens[key]
+        return v !== undefined ? v : 16
+    }
+
     readonly property int radiusS: 6
     readonly property int radiusM: 10
     readonly property int radiusL: 14
@@ -195,5 +214,66 @@ QtObject {
         while (lv > 0 && theme.elevation[lv] === undefined)
             --lv
         return theme.elevation[lv]
+    }
+
+    // ── 2.0 语义色板（S6 + S-B1 数据化令牌矩阵 · 对标 Quasar bg-* / text-*）──
+    // 事实源：output/_q*_src/*.vue 共 756 份官方 Usage 用例中实际出现的 bg-*/text-*
+    // 颜色语义名（已剔除 text-center/text-h6/text-weight-* 等排版类，只留颜色族）。
+    // 已核定值与 1.20.0 配方 _qs* 同值、与官方 9 份 QDrawer Usage 像素对齐；
+    // 基准色族按 Quasar/Material 通用调色板登记，色阶名（如 purple-3）由 _shade()
+    // 从基准色做 Nova 侧明度派生 —— 如实标注：派生色阶非 Quasar sass 色阶 1:1 复刻。
+    // 纯静态 var 查表 + 一次 Qt.lighter/darker，无对象构造、无绑定重算开销（不牺牲性能）。
+    // 私有 `_` 前缀：令牌表不进冻结面，语义入口仍是公开 `semanticBg/semanticText`。
+    readonly property var _semanticPalette: ({
+        "primary": "#3D78D0", "secondary": "#26A69A", "accent": "#FF7043",
+        "positive": "#22C55E", "negative": "#EF4444", "info": "#38BDF8",
+        "warning": "#F59E0B", "dark": "#1D1D1D",
+        "black": "#000000", "white": "#FFFFFF",
+        "grey-2": "#EEEEEE", "grey-3": "#E0E0E0", "grey-8": "#424242",
+        "grey-9": "#212121", "grey-10": "#3A3A3A",
+        "purple": "#9C27B0", "teal": "#009688", "orange": "#FF9800",
+        "indigo": "#3F51B5", "cyan": "#00BCD4", "cyan-8": "#0097A7",
+        "amber": "#FFC107", "yellow": "#FFEB3B", "red": "#F44336",
+        "brown": "#795548", "deep-orange": "#FF5722",
+        "dark-page": "#1D1D1D"
+    })
+
+    // 色阶派生：以 8 为基准，1..7 提亮、9..14 压暗，步长 0.09 近似 Material 色阶。
+    // 已核定全名（grey-3/grey-9/cyan-8 等）优先查全表，不参与派生，保证像素零差异。
+    function _shade(base, level) {
+        let lv = Math.min(Math.max(parseInt(level, 10) || 8, 1), 14)
+        let f = 1 + Math.abs(lv - 8) * 0.09
+        return lv < 8 ? Qt.lighter(base, f)
+                      : (lv > 8 ? Qt.darker(base, f) : base)
+    }
+
+    // 语义名解析：接受 "bg-primary" / "primary" / "bg-purple-3" / "purple-3"；
+    // 先查全名，再拆末段色阶从基准色派生；未知名回落透明，不静默染错色。
+    function _resolveSemanticColor(name, prefix, fallback) {
+        if (name === undefined || name === null || name === "") return fallback
+        let key = String(name)
+        if (prefix !== "" && key.indexOf(prefix) === 0) key = key.substring(prefix.length)
+        let p = theme._semanticPalette
+        let c = p[key]
+        if (c !== undefined) return c
+        let i = key.lastIndexOf("-")
+        if (i > 0) {
+            let base = p[key.substring(0, i)]
+            let lv = parseInt(key.substring(i + 1), 10)
+            if (base !== undefined && !isNaN(lv))
+                return theme._shade(base, lv)
+        }
+        return fallback
+    }
+
+    function semanticBg(name) {
+        return theme._resolveSemanticColor(name, "bg-", "transparent")
+    }
+    function semanticText(name) {
+        // text-dark / text-white 保持 1.20.0 配方同值，避免既有像素差异
+        let key = name === undefined || name === null ? "" : String(name)
+        if (key === "text-dark" || key === "dark") return "#1F2128"
+        if (key === "text-white" || key === "white") return "#FFFFFF"
+        return theme._resolveSemanticColor(name, "text-", theme.textColor)
     }
 }

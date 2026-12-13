@@ -9,5 +9,8 @@
     "Usage"
   ],
   "tier": "generated-baseline",
+  "interactive": true,
+  "interactiveSections": 1,
+  "exerciseContract": "snapshot(idx)/exercise(idx)",
   "generator": "scripts/gen_usage_demos.py"
 }

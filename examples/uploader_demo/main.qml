@@ -1,4 +1,5 @@
 // examples/uploader_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaUploader · Quasar Usage 14 节「逐节真交互」标杆页（服务/复合类手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,81 +15,35 @@ Item {
     readonly property string componentName: "NovaUploader"
     readonly property var sections: ["Design", "Uploading multiple files", "Restricting upload", "Adding headers", "Handling upload", "Factory function", "Slots", "Node.js", "ASP.NET MVC/Core", "Spring", "PHP/Laravel", "Python/Flask", "Julia/Genie", "Perl/Mojolicious"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14]
+        st.probes = [
+            { get: function() { return "1:" + "flat=" + (up1.flat) + "/" + "bd=" + (up1.bordered) } },
+            { get: function() { return "2:" + "multi=" + (up2.multiple) } },
+            { get: function() { return "3:" + "accept=" + (up3.accept) + "/" + "mf=" + (up3.maxFiles) } },
+            { get: function() { return "4:" + "hdr=" + (st.at(4)) } },
+            { get: function() { return "5:" + "auto=" + (up5.autoUpload) } },
+            { get: function() { return "6:" + "method=" + (up6.method) } },
+            { get: function() { return "7:" + "label=" + (up7.label) + "/" + "sq=" + (up7.square) } },
+            { get: function() { return "8:" + "url=" + (up8.url) } },
+            { get: function() { return "9:" + "url=" + (up9.url) } },
+            { get: function() { return "10:" + "url=" + (up10.url) } },
+            { get: function() { return "11:" + "url=" + (up11.url) } },
+            { get: function() { return "12:" + "url=" + (up12.url) } },
+            { get: function() { return "13:" + "url=" + (up13.url) } },
+            { get: function() { return "14:" + "url=" + (up14.url) } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int c5: 0
-        property int c6: 0
-        property int c7: 0
-        property int c8: 0
-        property int c9: 0
-        property int c10: 0
-        property int c11: 0
-        property int c12: 0
-        property int c13: 0
-        property int c14: 0
+        count: 14
+        steps: [2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%2 }
-    function s2() { st.c2=(st.c2+1)%2 }
-    function s3() { st.c3=(st.c3+1)%3 }
-    function s4() { st.c4=(st.c4+1)%2 }
-    function s5() { st.c5=(st.c5+1)%2 }
-    function s6() { st.c6=(st.c6+1)%2 }
-    function s7() { st.c7=(st.c7+1)%2 }
-    function s8() { st.c8=(st.c8+1)%2 }
-    function s9() { st.c9=(st.c9+1)%2 }
-    function s10() { st.c10=(st.c10+1)%2 }
-    function s11() { st.c11=(st.c11+1)%2 }
-    function s12() { st.c12=(st.c12+1)%2 }
-    function s13() { st.c13=(st.c13+1)%2 }
-    function s14() { st.c14=(st.c14+1)%2 }
-
-    // ── 门禁取证钩子：snapshot → exercise → snapshot 前≠后 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "flat=" + (up1.flat) + "/" + "bd=" + (up1.bordered)
-        case 2: return "2:" + "multi=" + (up2.multiple)
-        case 3: return "3:" + "accept=" + (up3.accept) + "/" + "mf=" + (up3.maxFiles)
-        case 4: return "4:" + "hdr=" + (st.c4)
-        case 5: return "5:" + "auto=" + (up5.autoUpload)
-        case 6: return "6:" + "method=" + (up6.method)
-        case 7: return "7:" + "label=" + (up7.label) + "/" + "sq=" + (up7.square)
-        case 8: return "8:" + "url=" + (up8.url)
-        case 9: return "9:" + "url=" + (up9.url)
-        case 10: return "10:" + "url=" + (up10.url)
-        case 11: return "11:" + "url=" + (up11.url)
-        case 12: return "12:" + "url=" + (up12.url)
-        case 13: return "13:" + "url=" + (up13.url)
-        case 14: return "14:" + "url=" + (up14.url)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        case 5: s5(); break
-        case 6: s6(); break
-        case 7: s7(); break
-        case 8: s8(); break
-        case 9: s9(); break
-        case 10: s10(); break
-        case 11: s11(); break
-        case 12: s12(); break
-        case 13: s13(); break
-        case 14: s14(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -123,12 +78,12 @@ Item {
                     NovaUploader {
                         id: up1
                         width: parent.width; height: 40
-                        flat: st.c1===1
-                        bordered: st.c1===0
+                        flat: st.at(1)===1
+                        bordered: st.at(1)===0
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -142,11 +97,11 @@ Item {
                     NovaUploader {
                         id: up2
                         width: parent.width; height: 40
-                        multiple: st.c2===1
+                        multiple: st.at(2)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -160,12 +115,12 @@ Item {
                     NovaUploader {
                         id: up3
                         width: parent.width; height: 40
-                        accept: ['', '.jpg', '.pdf'][st.c3]
-                        maxFiles: st.c3===2 ? 3 : 0
+                        accept: ['', '.jpg', '.pdf'][st.at(3)]
+                        maxFiles: st.at(3)===2 ? 3 : 0
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -174,16 +129,16 @@ Item {
                 id: c4; pal: demoRoot.pal
                 title: "04 · Adding headers"
                 note: "Quasar QUploader · Adding headers → 本库 NovaUploader 真交互；属性位/意图信号真实切换读回。"
-                status: "c4=" + "hdr=" + (st.c4)
+                status: "c4=" + "hdr=" + (st.at(4))
                 Column { width: parent.width; spacing: 8
                     NovaUploader {
                         id: up4
                         width: parent.width; height: 40
-                        headers: st.c4===1 ? ({'X-T':'v'}) : ({})
+                        headers: st.at(4)===1 ? ({'X-T':'v'}) : ({})
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }
@@ -197,12 +152,12 @@ Item {
                     NovaUploader {
                         id: up5
                         width: parent.width; height: 40
-                        autoUpload: st.c5===1
-                        onUploadRequested: function(){ st.c5=1 }
+                        autoUpload: st.at(5)===1
+                        onUploadRequested: function(){ st.setLevel(5, 1)}
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
-                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(5) }
+                        NovaChip { text: "c5=" + st.at(5); dense: true; outlined: true }
                     }
                 }
             }
@@ -216,11 +171,11 @@ Item {
                     NovaUploader {
                         id: up6
                         width: parent.width; height: 40
-                        method: st.c6===1 ? 'PUT' : 'POST'
+                        method: st.at(6)===1 ? 'PUT' : 'POST'
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s6() }
-                        NovaChip { text: "c6=" + st.c6; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(6) }
+                        NovaChip { text: "c6=" + st.at(6); dense: true; outlined: true }
                     }
                 }
             }
@@ -234,12 +189,12 @@ Item {
                     NovaUploader {
                         id: up7
                         width: parent.width; height: 40
-                        label: st.c7===1 ? 'Choose' : '选择文件上传'
-                        square: st.c7===1
+                        label: st.at(7)===1 ? 'Choose' : '选择文件上传'
+                        square: st.at(7)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s7() }
-                        NovaChip { text: "c7=" + st.c7; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(7) }
+                        NovaChip { text: "c7=" + st.at(7); dense: true; outlined: true }
                     }
                 }
             }
@@ -253,11 +208,11 @@ Item {
                     NovaUploader {
                         id: up8
                         width: parent.width; height: 40
-                        url: st.c8===1 ? '/node' : ''
+                        url: st.at(8)===1 ? '/node' : ''
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s8() }
-                        NovaChip { text: "c8=" + st.c8; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(8) }
+                        NovaChip { text: "c8=" + st.at(8); dense: true; outlined: true }
                     }
                 }
             }
@@ -271,11 +226,11 @@ Item {
                     NovaUploader {
                         id: up9
                         width: parent.width; height: 40
-                        url: st.c9===1 ? '/aspnet' : ''
+                        url: st.at(9)===1 ? '/aspnet' : ''
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s9() }
-                        NovaChip { text: "c9=" + st.c9; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(9) }
+                        NovaChip { text: "c9=" + st.at(9); dense: true; outlined: true }
                     }
                 }
             }
@@ -289,11 +244,11 @@ Item {
                     NovaUploader {
                         id: up10
                         width: parent.width; height: 40
-                        url: st.c10===1 ? '/spring' : ''
+                        url: st.at(10)===1 ? '/spring' : ''
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s10() }
-                        NovaChip { text: "c10=" + st.c10; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(10) }
+                        NovaChip { text: "c10=" + st.at(10); dense: true; outlined: true }
                     }
                 }
             }
@@ -307,11 +262,11 @@ Item {
                     NovaUploader {
                         id: up11
                         width: parent.width; height: 40
-                        url: st.c11===1 ? '/laravel' : ''
+                        url: st.at(11)===1 ? '/laravel' : ''
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s11() }
-                        NovaChip { text: "c11=" + st.c11; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(11) }
+                        NovaChip { text: "c11=" + st.at(11); dense: true; outlined: true }
                     }
                 }
             }
@@ -325,11 +280,11 @@ Item {
                     NovaUploader {
                         id: up12
                         width: parent.width; height: 40
-                        url: st.c12===1 ? '/flask' : ''
+                        url: st.at(12)===1 ? '/flask' : ''
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s12() }
-                        NovaChip { text: "c12=" + st.c12; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(12) }
+                        NovaChip { text: "c12=" + st.at(12); dense: true; outlined: true }
                     }
                 }
             }
@@ -343,11 +298,11 @@ Item {
                     NovaUploader {
                         id: up13
                         width: parent.width; height: 40
-                        url: st.c13===1 ? '/genie' : ''
+                        url: st.at(13)===1 ? '/genie' : ''
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s13() }
-                        NovaChip { text: "c13=" + st.c13; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(13) }
+                        NovaChip { text: "c13=" + st.at(13); dense: true; outlined: true }
                     }
                 }
             }
@@ -361,11 +316,11 @@ Item {
                     NovaUploader {
                         id: up14
                         width: parent.width; height: 40
-                        url: st.c14===1 ? '/mojo' : ''
+                        url: st.at(14)===1 ? '/mojo' : ''
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s14() }
-                        NovaChip { text: "c14=" + st.c14; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(14) }
+                        NovaChip { text: "c14=" + st.at(14); dense: true; outlined: true }
                     }
                 }
             }

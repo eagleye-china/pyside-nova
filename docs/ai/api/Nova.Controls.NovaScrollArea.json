@@ -45,14 +45,27 @@
    "line": 17
   },
   {
+   "name": "fit",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 28
+  },
+  {
    "name": "_flick",
    "type": "alias",
    "readonly": true,
    "default": ": flick",
    "doc": null,
-   "line": 28
+   "line": 40
   }
  ],
  "signals": [],
- "methods": []
+ "methods": [
+  {
+   "name": "_applyFit",
+   "params": ""
+  }
+ ]
 }

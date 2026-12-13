@@ -3,9 +3,11 @@
 // 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、
 //       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。
 //       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。
+//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。
 // qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
+import Nova.Controls
 import Nova.Composite.LayoutShell
 import "../_kit"
 
@@ -16,6 +18,11 @@ Item {
     readonly property var sections: ["Basic", "Accessibility v2.25+", "Outside, inside and visible on mobile arrows", "Vertical", "Dense", "Individual colors", "Ripple", "Custom indicator", "Tab notifications", "Alignment", "With dropdown", "On QToolbar", "Dynamic update", "Along with QTabsPanel", "Matching QRouteTab to current route", "Handling custom navigation"]
     property var cards: []
     Component.onCompleted: page.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16]
+
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness { id: st; count: 16 }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Flickable {
         id: flick
@@ -37,13 +44,14 @@ Item {
                 pal: page.pal
                 title: "01 · Basic"
                 note: "Quasar QTabs · Basic → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c1=" + st.at(1)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(1) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -58,13 +66,14 @@ Item {
                 pal: page.pal
                 title: "02 · Accessibility v2.25+"
                 note: "Quasar QTabs · Accessibility v2.25+ → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c2=" + st.at(2)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(2) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -79,13 +88,14 @@ Item {
                 pal: page.pal
                 title: "03 · Outside, inside and visible on mobile arrows"
                 note: "Quasar QTabs · Outside, inside and visible on mobile arrows → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c3=" + st.at(3)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(3) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -100,13 +110,14 @@ Item {
                 pal: page.pal
                 title: "04 · Vertical"
                 note: "Quasar QTabs · Vertical → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c4=" + st.at(4)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(4) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -121,13 +132,14 @@ Item {
                 pal: page.pal
                 title: "05 · Dense"
                 note: "Quasar QTabs · Dense → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c5=" + st.at(5)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(5) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -142,13 +154,14 @@ Item {
                 pal: page.pal
                 title: "06 · Individual colors"
                 note: "Quasar QTabs · Individual colors → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c6=" + st.at(6)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(6) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -163,13 +176,14 @@ Item {
                 pal: page.pal
                 title: "07 · Ripple"
                 note: "Quasar QTabs · Ripple → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c7=" + st.at(7)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(7) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -184,13 +198,14 @@ Item {
                 pal: page.pal
                 title: "08 · Custom indicator"
                 note: "Quasar QTabs · Custom indicator → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c8=" + st.at(8)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(8) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -205,13 +220,14 @@ Item {
                 pal: page.pal
                 title: "09 · Tab notifications"
                 note: "Quasar QTabs · Tab notifications → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c9=" + st.at(9)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(9) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -226,13 +242,14 @@ Item {
                 pal: page.pal
                 title: "10 · Alignment"
                 note: "Quasar QTabs · Alignment → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c10=" + st.at(10)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(10) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -247,13 +264,14 @@ Item {
                 pal: page.pal
                 title: "11 · With dropdown"
                 note: "Quasar QTabs · With dropdown → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c11=" + st.at(11)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(11) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -268,13 +286,14 @@ Item {
                 pal: page.pal
                 title: "12 · On QToolbar"
                 note: "Quasar QTabs · On QToolbar → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c12=" + st.at(12)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(12) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -289,13 +308,14 @@ Item {
                 pal: page.pal
                 title: "13 · Dynamic update"
                 note: "Quasar QTabs · Dynamic update → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c13=" + st.at(13)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(13) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -310,13 +330,14 @@ Item {
                 pal: page.pal
                 title: "14 · Along with QTabsPanel"
                 note: "Quasar QTabs · Along with QTabsPanel → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c14=" + st.at(14)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(14) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -331,13 +352,14 @@ Item {
                 pal: page.pal
                 title: "15 · Matching QRouteTab to current route"
                 note: "Quasar QTabs · Matching QRouteTab to current route → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c15=" + st.at(15)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(15) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -352,13 +374,14 @@ Item {
                 pal: page.pal
                 title: "16 · Handling custom navigation"
                 note: "Quasar QTabs · Handling custom navigation → 本库 NovaTabShell：NovaTabShell 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏（对标 Quasar QTabs） 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTabShell · 公开属性 20 / 信号 3 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c16=" + st.at(16)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTabShell { width: 220; height: 44 }
                     NovaTabShell { width: 220; height: 44; showTabBar: true; showFooter: true }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(16) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap

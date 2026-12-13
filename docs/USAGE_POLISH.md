@@ -2,7 +2,7 @@
 
 > 生成物，禁手改。法源：`parity/usage_gaps.json` + `parity/usage_rules.json`
 > + `parity/usage_polish_rules.json`（唯一手写法源）+ `api` 基线冻结面。
-> 台账签名 `9b661ee6aadf8cbd…` · 本页签名 `7400b9533c08093e…`
+> 台账签名 `9b661ee6aadf8cbd…` · 本页签名 `725180a652fec9dd…`
 
 > **本层改 QML 源 + 重跑生成器链**；新增公共成员属 additive，按宪法升 minor 并重签 147 冻结面。
 
@@ -33,12 +33,12 @@
 
 | Nova 类型 | 既有成员 | 基类成员 | 新增属性 | 属性名 |
 |---|---|---|---|---|
-| `Nova.Controls.NovaInput` | 13 | 61 | 15 | `filledMode`、`outlinedMode`、`standoutMode`、`borderlessMode`、`squareBorders`、`force`、`clearenabled`、`inputTypes`、`textarea`、`prefixSuffix`、`loadingState`、`masks`、`thirdPartyMask`、`internalValidation`、`externalValidation` |
+| `Nova.Controls.NovaInput` | 13 | 60 | 15 | `filledMode`、`outlinedMode`、`standoutMode`、`borderlessMode`、`squareBorders`、`force`、`clearenabled`、`inputTypes`、`textarea`、`prefixSuffix`、`loadingState`、`masks`、`thirdPartyMask`、`internalValidation`、`externalValidation` |
 | `Nova.Services.NovaNotify` | 21 | 0 | 9 | `caption`、`iconAvatarSpinner`、`actionsMode`、`multiline`、`grouping`、`updatableNotifications`、`predefined`、`settingAttributes`、`programmaticallyClosing` |
 | `Nova.Controls.NovaEditor` | 19 | 53 | 7 | `openingDropdownsHover`、`helpDialog`、`autocorrectSpellcheck`、`images`、`plaintextPasting`、`printing`、`internationalization` |
 | `Nova.Controls.NovaFab` | 31 | 0 | 6 | `nonExpandable`、`expandableMode`、`inset`、`slots`、`qpagesticky`、`draggable` |
 | `Nova.Controls.NovaSelect` | 24 | 80 | 6 | `decorators`、`showclear`、`hoverOpen`、`lazyLoading`、`sanitizationMode`、`renderPerformance` |
-| `Nova.Controls.NovaToggle` | 3 | 35 | 6 | `indeterminateState`、`order`、`arrayModel`、`interactiveMode`、`pixelsize`、`qoptiongroupVariant` |
+| `Nova.Controls.NovaToggle` | 3 | 36 | 6 | `indeterminateState`、`order`、`arrayModel`、`interactiveMode`、`pixelsize`、`qoptiongroupVariant` |
 | `Nova.Controls.NovaCard` | 4 | 0 | 5 | `actions`、`mediaContent`、`horizontal`、`contentMode`、`expandable` |
 | `Nova.Controls.NovaDate` | 44 | 0 | 5 | `functionality`、`additionalButtons`、`qsplitterQtabpanels`、`qinput`、`persianCalendar` |
 | `Nova.Controls.NovaPopupEdit` | 22 | 0 | 5 | `standalone`、`qtable`、`slot`、`textareaQeditor`、`validation` |

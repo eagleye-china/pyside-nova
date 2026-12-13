@@ -3,6 +3,7 @@
 // 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、
 //       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。
 //       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。
+//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。
 // qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
@@ -16,6 +17,11 @@ Item {
     readonly property var sections: ["Basic usage", "Omitting columns definition", "Sticky header/column", "Separators", "Styling", "Virtual scrolling", "Selection", "Visible columns, custom top, fullscreen", "Popup editing", "Editing with an input", "Grid style", "Expanding rows", "Before/after slots", "Pagination", "Pagination slot", "Loading state", "Custom top", "Body slots", "Header slots", "No data", "Handling bottom layer", "Custom sorting", "Responsive tables", "Server side pagination, filter and sorting", "Exporting data", "Keyboard navigation"]
     property var cards: []
     Component.onCompleted: page.cards = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23, c24, c25, c26]
+
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness { id: st; count: 26 }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Flickable {
         id: flick
@@ -37,13 +43,14 @@ Item {
                 pal: page.pal
                 title: "01 · Basic usage"
                 note: "Quasar QTd · Basic usage → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c1=" + st.at(1)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(1) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -58,13 +65,14 @@ Item {
                 pal: page.pal
                 title: "02 · Omitting columns definition"
                 note: "Quasar QTd · Omitting columns definition → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c2=" + st.at(2)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(2) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -79,13 +87,14 @@ Item {
                 pal: page.pal
                 title: "03 · Sticky header/column"
                 note: "Quasar QTd · Sticky header/column → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c3=" + st.at(3)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(3) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -100,13 +109,14 @@ Item {
                 pal: page.pal
                 title: "04 · Separators"
                 note: "Quasar QTd · Separators → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c4=" + st.at(4)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(4) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -121,13 +131,14 @@ Item {
                 pal: page.pal
                 title: "05 · Styling"
                 note: "Quasar QTd · Styling → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c5=" + st.at(5)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(5) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -142,13 +153,14 @@ Item {
                 pal: page.pal
                 title: "06 · Virtual scrolling"
                 note: "Quasar QTd · Virtual scrolling → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c6=" + st.at(6)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(6) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -163,13 +175,14 @@ Item {
                 pal: page.pal
                 title: "07 · Selection"
                 note: "Quasar QTd · Selection → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c7=" + st.at(7)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(7) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -184,13 +197,14 @@ Item {
                 pal: page.pal
                 title: "08 · Visible columns, custom top, fullscreen"
                 note: "Quasar QTd · Visible columns, custom top, fullscreen → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c8=" + st.at(8)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(8) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -205,13 +219,14 @@ Item {
                 pal: page.pal
                 title: "09 · Popup editing"
                 note: "Quasar QTd · Popup editing → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c9=" + st.at(9)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(9) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -226,13 +241,14 @@ Item {
                 pal: page.pal
                 title: "10 · Editing with an input"
                 note: "Quasar QTd · Editing with an input → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c10=" + st.at(10)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(10) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -247,13 +263,14 @@ Item {
                 pal: page.pal
                 title: "11 · Grid style"
                 note: "Quasar QTd · Grid style → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c11=" + st.at(11)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(11) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -268,13 +285,14 @@ Item {
                 pal: page.pal
                 title: "12 · Expanding rows"
                 note: "Quasar QTd · Expanding rows → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c12=" + st.at(12)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(12) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -289,13 +307,14 @@ Item {
                 pal: page.pal
                 title: "13 · Before/after slots"
                 note: "Quasar QTd · Before/after slots → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c13=" + st.at(13)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(13) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -310,13 +329,14 @@ Item {
                 pal: page.pal
                 title: "14 · Pagination"
                 note: "Quasar QTd · Pagination → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c14=" + st.at(14)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(14) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -331,13 +351,14 @@ Item {
                 pal: page.pal
                 title: "15 · Pagination slot"
                 note: "Quasar QTd · Pagination slot → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c15=" + st.at(15)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(15) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -352,13 +373,14 @@ Item {
                 pal: page.pal
                 title: "16 · Loading state"
                 note: "Quasar QTd · Loading state → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c16=" + st.at(16)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(16) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -373,13 +395,14 @@ Item {
                 pal: page.pal
                 title: "17 · Custom top"
                 note: "Quasar QTd · Custom top → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c17=" + st.at(17)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(17) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -394,13 +417,14 @@ Item {
                 pal: page.pal
                 title: "18 · Body slots"
                 note: "Quasar QTd · Body slots → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c18=" + st.at(18)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(18) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -415,13 +439,14 @@ Item {
                 pal: page.pal
                 title: "19 · Header slots"
                 note: "Quasar QTd · Header slots → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c19=" + st.at(19)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(19) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -436,13 +461,14 @@ Item {
                 pal: page.pal
                 title: "20 · No data"
                 note: "Quasar QTd · No data → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c20=" + st.at(20)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(20) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -457,13 +483,14 @@ Item {
                 pal: page.pal
                 title: "21 · Handling bottom layer"
                 note: "Quasar QTd · Handling bottom layer → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c21=" + st.at(21)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(21) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -478,13 +505,14 @@ Item {
                 pal: page.pal
                 title: "22 · Custom sorting"
                 note: "Quasar QTd · Custom sorting → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c22=" + st.at(22)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(22) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -499,13 +527,14 @@ Item {
                 pal: page.pal
                 title: "23 · Responsive tables"
                 note: "Quasar QTd · Responsive tables → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c23=" + st.at(23)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(23) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -520,13 +549,14 @@ Item {
                 pal: page.pal
                 title: "24 · Server side pagination, filter and sorting"
                 note: "Quasar QTd · Server side pagination, filter and sorting → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c24=" + st.at(24)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(24) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -541,13 +571,14 @@ Item {
                 pal: page.pal
                 title: "25 · Exporting data"
                 note: "Quasar QTd · Exporting data → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c25=" + st.at(25)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(25) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -562,13 +593,14 @@ Item {
                 pal: page.pal
                 title: "26 · Keyboard navigation"
                 note: "Quasar QTd · Keyboard navigation → 本库 NovaTd：NovaTd 单元格（对标 QTd）：文本/对齐/自定义内容 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaTd · 公开属性 3 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c26=" + st.at(26)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaTd { width: 220; height: 44 }
                     NovaTd { width: 220; height: 44; text: "示例"; align: "示例" }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(26) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap

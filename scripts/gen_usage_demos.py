@@ -19,6 +19,9 @@
   - 生成页每张 DemoCard 内含真实组件实例（探测可实例化者）或如实契约卡片
     （单例/附加行为/需宿主上下文者），状态行标注 CAPABILITY / DOC_NOTE /
     INTEGRATION 位是可配置可观测的状态镜像，不是视觉复刻。
+  - A 路铺开（12-12）：生成页由 _kit/DemoHarness.qml 数据驱动逐节取证，
+    snapshot/exercise 两行转发 + 每节一个演练锚点，tier 仍为 generated-baseline
+    （如实：状态镜像取证，不等于 Quasar 视觉复刻）。
 
 用法::
 
@@ -390,6 +393,7 @@ def render_card(idx: int, title: str, e: dict, doc: dict, probe_status: str,
             f"    {comp} {{ width: 220; height: 44 }}",
             f"    {variant}",
             "}",
+            f"NovaBtn {{ text: \"演练本节\"; size: \"sm\"; onClicked: page.exercise({idx}) }}",
             "Text {",
             "    width: parent.width",
             "    wrapMode: Text.WordWrap",
@@ -420,6 +424,7 @@ def render_card(idx: int, title: str, e: dict, doc: dict, probe_status: str,
             "    font.pixelSize: NovaTheme.fontXS",
             "    color: (page.pal ? page.pal.textMuted : NovaTheme.textMuted)",
             "}",
+            f"NovaBtn {{ text: \"演练本节\"; size: \"sm\"; onClicked: page.exercise({idx}) }}",
         ]
 
     lines = [
@@ -428,7 +433,7 @@ def render_card(idx: int, title: str, e: dict, doc: dict, probe_status: str,
         "                pal: page.pal",
         f"                title: {qml_str(f'{idx:02d} · {title}')}",
         f"                note: {qml_str(note)}",
-        f"                status: {qml_str(status)}",
+        f"                status: {qml_str(status)} + \" · c{idx}=\" + st.at({idx})",
     ]
     lines.extend("                " + ln for ln in body)
     lines.append("            }")
@@ -457,8 +462,8 @@ def render_page(e: dict, probe_results: dict) -> str:
     doc_path = ROOT / e["apiDoc"]
     doc = read_json(doc_path) if doc_path.is_file() else {}
 
-    imports = ["import QtQuick", "import Nova.Services"]
-    if status in ("ok", "sized") and e["module"] != "Nova.Services":
+    imports = ["import QtQuick", "import Nova.Services", "import Nova.Controls"]
+    if status in ("ok", "sized") and e["module"] not in ("Nova.Services", "Nova.Controls"):
         imports.append(f"import {e['module']}")
     imports.append('import "../_kit"')
 
@@ -475,6 +480,7 @@ def render_page(e: dict, probe_results: dict) -> str:
         f"// 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、\n"
         f"//       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。\n"
         f"//       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。\n"
+        f"//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。\n"
         "// qmllint disable unqualified missing-property\n"
     )
     return (
@@ -486,6 +492,10 @@ def render_page(e: dict, probe_results: dict) -> str:
         f"    readonly property var sections: [{sections}]\n"
         "    property var cards: []\n"
         f"    Component.onCompleted: page.cards = [{ids}]\n\n"
+        "    // ── 逐节取证脚手架（共享 kit · 数据驱动）──\n"
+        f"    DemoHarness {{ id: st; count: {len(e['sections'])} }}\n"
+        "    function snapshot(idx) { return st.snap(idx) }\n"
+        "    function exercise(idx) { st.step(idx) }\n\n"
         "    Flickable {\n"
         "        id: flick\n"
         '        objectName: "demoFlick"\n'
@@ -518,6 +528,9 @@ def demo_manifest(e: dict) -> str:
         "mode": "page",
         "sections": e["sections"],
         "tier": GENERATED_TIER,
+        "interactive": True,
+        "interactiveSections": len(e["sections"]),
+        "exerciseContract": "snapshot(idx)/exercise(idx)",
         "generator": GENERATOR,
     }
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"

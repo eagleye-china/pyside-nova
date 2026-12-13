@@ -29,12 +29,84 @@
    "line": 19
   },
   {
+   "name": "view",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"hHh Lpr lff\"",
+   "doc": null,
+   "line": 34
+  },
+  {
+   "name": "bg",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "S6：页面区语义背景名，空则沿用 pageColor",
+   "line": 35
+  },
+  {
+   "name": "_viewGrid",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": "[row][col] = { ch, cover }",
+   "line": 36
+  },
+  {
+   "name": "_headerCoversDrawers",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": null,
+   "line": 37
+  },
+  {
+   "name": "_footerCoversDrawers",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 38
+  },
+  {
+   "name": "_leftCoversHeader",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 39
+  },
+  {
+   "name": "_rightCoversHeader",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 40
+  },
+  {
+   "name": "_leftCoversFooter",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 41
+  },
+  {
+   "name": "_rightCoversFooter",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 42
+  },
+  {
    "name": "headerItem",
    "type": "Item",
    "readonly": true,
    "default": ": _headerItem",
    "doc": null,
-   "line": 28
+   "line": 70
   },
   {
    "name": "footerItem",
@@ -42,7 +114,7 @@
    "readonly": true,
    "default": ": _footerItem",
    "doc": null,
-   "line": 29
+   "line": 71
   },
   {
    "name": "drawerItem",
@@ -50,7 +122,7 @@
    "readonly": true,
    "default": ": _drawerItem",
    "doc": null,
-   "line": 30
+   "line": 72
   },
   {
    "name": "pageArea",
@@ -58,7 +130,7 @@
    "readonly": true,
    "default": ": pageHost",
    "doc": null,
-   "line": 31
+   "line": 73
   },
   {
    "name": "drawerOpen",
@@ -66,7 +138,7 @@
    "readonly": true,
    "default": ": _drawerItem ? _drawerItem.open : false",
    "doc": null,
-   "line": 34
+   "line": 76
   },
   {
    "name": "pageColor",
@@ -74,7 +146,7 @@
    "readonly": false,
    "default": ": NovaTheme.page",
    "doc": null,
-   "line": 40
+   "line": 82
   },
   {
    "name": "_headerItem",
@@ -82,7 +154,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 42
+   "line": 84
   },
   {
    "name": "_footerItem",
@@ -90,35 +162,55 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 43
+   "line": 85
   },
   {
    "name": "_drawerItem",
-   "type": "Item",
+   "type": "var",
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 44
+   "line": 88
+  },
+  {
+   "name": "_drawers",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": null,
+   "line": 91
+  },
+  {
+   "name": "_scanning",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 93
   },
   {
    "name": "pushLeft",
    "type": "real",
    "readonly": true,
-   "default": ": _drawerItem && _drawerItem.effectiveSide === \"left\" && !_drawerItem.effectiveOverlay",
+   "default": ": {",
    "doc": null,
-   "line": 68
+   "line": 119
   },
   {
    "name": "pushRight",
    "type": "real",
    "readonly": true,
-   "default": ": _drawerItem && _drawerItem.effectiveSide === \"right\" && !_drawerItem.effectiveOverlay",
+   "default": ": {",
    "doc": null,
-   "line": 70
+   "line": 128
   }
  ],
  "signals": [],
  "methods": [
+  {
+   "name": "_applyView",
+   "params": ""
+  },
   {
    "name": "openDrawer",
    "params": ""

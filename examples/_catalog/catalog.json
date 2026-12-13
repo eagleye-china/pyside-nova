@@ -1163,7 +1163,7 @@
       "tier": "handcrafted",
       "handmadePath": "checkbox_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaCheckbox.json",
-      "propCount": 37,
+      "propCount": 38,
       "signalCount": 2,
       "methodCount": 3
     },
@@ -1183,7 +1183,7 @@
       "tier": "handcrafted",
       "handmadePath": "chip_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaChip.json",
-      "propCount": 14,
+      "propCount": 15,
       "signalCount": 2,
       "methodCount": 0
     },
@@ -1393,7 +1393,7 @@
       "tier": "handcrafted",
       "handmadePath": "drawer_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaDrawer.json",
-      "propCount": 20,
+      "propCount": 24,
       "signalCount": 0,
       "methodCount": 0
     },
@@ -1691,7 +1691,7 @@
       "tier": "handcrafted",
       "handmadePath": "header_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaHeader.json",
-      "propCount": 2,
+      "propCount": 4,
       "signalCount": 0,
       "methodCount": 0
     },
@@ -1720,7 +1720,7 @@
       "tier": "handcrafted",
       "handmadePath": "icon_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaIcon.json",
-      "propCount": 22,
+      "propCount": 23,
       "signalCount": 0,
       "methodCount": 1
     },
@@ -1772,7 +1772,7 @@
       "tier": "handcrafted",
       "handmadePath": "img_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaImg.json",
-      "propCount": 22,
+      "propCount": 24,
       "signalCount": 2,
       "methodCount": 3
     },
@@ -1982,9 +1982,9 @@
       "tier": "handcrafted",
       "handmadePath": "layout_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaLayout.json",
-      "propCount": 14,
+      "propCount": 25,
       "signalCount": 0,
-      "methodCount": 5
+      "methodCount": 6
     },
     {
       "full": "Nova.Controls.NovaLinearProgress",
@@ -2477,7 +2477,7 @@
       "tier": "handcrafted",
       "handmadePath": "radio_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaRadio.json",
-      "propCount": 24,
+      "propCount": 25,
       "signalCount": 2,
       "methodCount": 1
     },
@@ -2668,9 +2668,9 @@
       "tier": "handcrafted",
       "handmadePath": "scroll_area_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaScrollArea.json",
-      "propCount": 6,
+      "propCount": 7,
       "signalCount": 0,
-      "methodCount": 0
+      "methodCount": 1
     },
     {
       "full": "Nova.Controls.NovaScroller",
@@ -2878,7 +2878,7 @@
       "tier": "handcrafted",
       "handmadePath": "slider_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaSlider.json",
-      "propCount": 56,
+      "propCount": 57,
       "signalCount": 2,
       "methodCount": 4
     },
@@ -3553,7 +3553,7 @@
       "tier": "handcrafted",
       "handmadePath": "transition_demo",
       "apiDoc": "docs/ai/api/Nova.Controls.NovaTransition.json",
-      "propCount": 23,
+      "propCount": 27,
       "signalCount": 2,
       "methodCount": 2
     },
@@ -4157,9 +4157,9 @@
       "tier": "handcrafted",
       "handmadePath": "theme_demo",
       "apiDoc": "docs/ai/api/Nova.Services.NovaTheme.json",
-      "propCount": 65,
+      "propCount": 67,
       "signalCount": 0,
-      "methodCount": 7
+      "methodCount": 12
     }
   ]
 }

@@ -1,4 +1,5 @@
 // examples/btn_group_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaBtnGroup · Quasar Usage 1 节「逐节真交互」标杆页（第⑤批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,30 +15,22 @@ Item {
     readonly property string componentName: "NovaBtnGroup"
     readonly property var sections: ["Usage"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1]
+    Component.onCompleted: {
+        demoRoot.cards = [c1]
+        st.probes = [
+            { get: function() { return "1:" + "vt=" + (bg1.vertical) } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int hits: 0
+        count: 1
+        steps: [2]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%2 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "vt=" + (bg1.vertical)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -71,14 +64,14 @@ Item {
                 Column { width: parent.width; spacing: 8
                     NovaBtnGroup {
                         id: bg1
-                        vertical: st.c1===1
+                        vertical: st.at(1)===1
                         NovaBtn { text: "A"; size: "sm" }
                         NovaBtn { text: "B"; size: "sm" }
                         NovaBtn { text: "C"; size: "sm" }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }

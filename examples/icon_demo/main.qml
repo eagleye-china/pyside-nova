@@ -1,4 +1,5 @@
 // examples/icon_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaIcon · Quasar Usage 10 节「逐节真交互」标杆页（第⑦批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -40,66 +41,30 @@ Item {
             }
         })
         NovaTheme.iconLocalRoot = ""   // 清空：强制 name 走在线动态资源，不读本地静态包
+    
+        st.probes = [
+            { get: function() { return "1:" + "sz=" + (ic1.size) } },
+            { get: function() { return "2:" + "ic=" + (ic2.icon) } },
+            { get: function() { return "3:" + "mv=" + (ic3.materialSymbolsVariations) } },
+            { get: function() { return "4:" + "nc=" + (ic4.namingConvention) } },
+            { get: function() { return "5:" + "mc=" + (ic5.monochrome) } },
+            { get: function() { return "6:" + "ig=" + (ic6.importGuide) } },
+            { get: function() { return "7:" + "cl=" + (ic7.color) } },
+            { get: function() { return "8:" + "cf=" + (ic8.cloudFallback) } },
+            { get: function() { return "9:" + "al=" + (ic9.a11yLabel) } },
+            { get: function() { return "10:" + "sz=" + (ic10.size) } }
+        ]
     }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int c5: 0
-        property int c6: 0
-        property int c7: 0
-        property int c8: 0
-        property int c9: 0
-        property int c10: 0
-        property int hits: 0
+        count: 10
+        steps: [3, 3, 2, 2, 2, 2, 3, 2, 3, 3]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%3 }
-    function s3() { st.c3=(st.c3+1)%2 }
-    function s4() { st.c4=(st.c4+1)%2 }
-    function s5() { st.c5=(st.c5+1)%2 }
-    function s6() { st.c6=(st.c6+1)%2 }
-    function s7() { st.c7=(st.c7+1)%3 }
-    function s8() { st.c8=(st.c8+1)%2 }
-    function s9() { st.c9=(st.c9+1)%3 }
-    function s10() { st.c10=(st.c10+1)%3 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "sz=" + (ic1.size)
-        case 2: return "2:" + "ic=" + (ic2.icon)
-        case 3: return "3:" + "mv=" + (ic3.materialSymbolsVariations)
-        case 4: return "4:" + "nc=" + (ic4.namingConvention)
-        case 5: return "5:" + "mc=" + (ic5.monochrome)
-        case 6: return "6:" + "ig=" + (ic6.importGuide)
-        case 7: return "7:" + "cl=" + (ic7.color)
-        case 8: return "8:" + "cf=" + (ic8.cloudFallback)
-        case 9: return "9:" + "al=" + (ic9.a11yLabel)
-        case 10: return "10:" + "sz=" + (ic10.size)
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        case 5: s5(); break
-        case 6: s6(); break
-        case 7: s7(); break
-        case 8: s8(); break
-        case 9: s9(); break
-        case 10: s10(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -146,12 +111,12 @@ Item {
                     NovaIcon {
                         id: ic1
                         icon: "home"; monochrome: false
-                        size: [24,32,48][st.c1]
+                        size: [24,32,48][st.at(1)]
                         visible: false   // 演练状态载体（六连图标 size 绑定于此，本身不占位）
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1 + " size=" + ic1.size; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1) + " size=" + ic1.size; dense: true; outlined: true }
                     }
                 }
             }
@@ -165,11 +130,11 @@ Item {
                     NovaIcon {
                         id: ic2
                         size: 32
-                        icon: ['home','warning','print'][st.c2]; monochrome: false
+                        icon: ['home','warning','print'][st.at(2)]; monochrome: false
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -184,11 +149,11 @@ Item {
                         id: ic3
                         icon: "home"; monochrome: false
                         size: 32
-                        materialSymbolsVariations: st.c3===1
+                        materialSymbolsVariations: st.at(3)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -203,11 +168,11 @@ Item {
                         id: ic4
                         icon: "home"; monochrome: false
                         size: 32
-                        namingConvention: st.c4===1
+                        namingConvention: st.at(4)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }
@@ -222,11 +187,11 @@ Item {
                         id: ic5
                         icon: "home"
                         size: 32
-                        monochrome: st.c5===1
+                        monochrome: st.at(5)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
-                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(5) }
+                        NovaChip { text: "c5=" + st.at(5); dense: true; outlined: true }
                     }
                 }
             }
@@ -241,11 +206,11 @@ Item {
                         id: ic6
                         icon: "home"; monochrome: false
                         size: 32
-                        importGuide: st.c6===1
+                        importGuide: st.at(6)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s6() }
-                        NovaChip { text: "c6=" + st.c6; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(6) }
+                        NovaChip { text: "c6=" + st.at(6); dense: true; outlined: true }
                     }
                 }
             }
@@ -260,11 +225,11 @@ Item {
                         id: ic7
                         icon: "home"; monochrome: false
                         size: 32
-                        color: ['#1976d2','#e91e63','#4caf50'][st.c7]
+                        color: ['#1976d2','#e91e63','#4caf50'][st.at(7)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s7() }
-                        NovaChip { text: "c7=" + st.c7; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(7) }
+                        NovaChip { text: "c7=" + st.at(7); dense: true; outlined: true }
                     }
                 }
             }
@@ -279,11 +244,11 @@ Item {
                         id: ic8
                         icon: "home"; monochrome: false
                         size: 32
-                        cloudFallback: st.c8===1
+                        cloudFallback: st.at(8)===1
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s8() }
-                        NovaChip { text: "c8=" + st.c8; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(8) }
+                        NovaChip { text: "c8=" + st.at(8); dense: true; outlined: true }
                     }
                 }
             }
@@ -298,11 +263,11 @@ Item {
                         id: ic9
                         icon: "home"; monochrome: false
                         size: 32
-                        a11yLabel: ['','home','图标'][st.c9]
+                        a11yLabel: ['','home','图标'][st.at(9)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s9() }
-                        NovaChip { text: "c9=" + st.c9; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(9) }
+                        NovaChip { text: "c9=" + st.at(9); dense: true; outlined: true }
                     }
                 }
             }
@@ -316,11 +281,11 @@ Item {
                     NovaIcon {
                         id: ic10
                         icon: "home"; monochrome: false
-                        size: [32,40,56][st.c10]
+                        size: [32,40,56][st.at(10)]
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s10() }
-                        NovaChip { text: "c10=" + st.c10; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(10) }
+                        NovaChip { text: "c10=" + st.at(10); dense: true; outlined: true }
                     }
                 }
             }

@@ -289,12 +289,12 @@
     }
   ],
   "frozen_anchors": {
-    "freeze_file": "api/nova-api-1.19.0.json",
+    "freeze_file": "api/nova-api-2.0.0.json",
     "version_field": "apiVersion",
-    "version": "1.19.0",
+    "version": "2.0.0",
     "types": 161,
-    "fingerprint": "e3806f07d68ef65d",
-    "note": "Quasar 2.36.0 对标补齐 · 11 项缺失组件 additive（1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3）：NovaCircularProgress/NovaDateTime/NovaAudio/NovaContextMenu/NovaPopover/NovaPageContainer/NovaSection/NovaPanel/NovaFile/NovaUploader/NovaGrid；破坏性 0、纪律 0，指纹由 gen_api_freeze 实算（types[].file 新增 11）。治理基线 ratchet_policy.baseline_body 与 parity 历史签名锚未动、挂账须 CSA 明示重锚。下方 T59 沿革逐字保留为史料：T59 同版封版重签（1.14.0 35c0bf7d49e5929a / 155 → 1.16.0 d7a35b44aabff803 / 157）。沿革：T58 additive 第 23 组合根 NovaSmart 首签 c08fac3babdcf539（当时定位为工业 HMI 通用壳）；CSA 12-01 纠偏「NovaSmart 面向智慧工厂但零具体 HMI 信息」后，壳公共契约整体重写为「卓越智慧工厂 · 认知底座舞台壳」（七槽 brand/horizon/nav/stage/detail/status/gate + 6 中性意图信号），指纹随之重签为 d7a35b44aabff803；1.15.0 09f26bca59643101（NovaKiosk 第 22 组合根）与T58 中间态 c08fac3babdcf539 均转史料、逐字不回改。【1.18.0 重锚（12-02 11:3x）】Quasar 官方应用扩展 9 项完现：新增 7 个公共类型（NovaFlashcard / NovaScroller / NovaIconPicker / NovaCalendar / NovaPdfViewer 归 Nova.Controls；NovaWindow / NovaMediaPlayer 归 Nova.Composite.LayoutShell），qoverlay / qactivity 以 docs/prescript/GUIDE_OVERLAY.md 组合范式固化、不新造公共类型；冻结面 1.17.0/168/4c72a4ba13283ed3 → 1.18.0/175/86e9e6c9ec4a09c0，指纹由 gen_api_freeze 实算（types[].file 新增 7）；破坏性 0、纪律 0。【T60 重锚（12-09 12:3x）】目录整理：① nova 侧 NovaWindow / NovaMediaPlayer 自 Composite/LayoutShell/ 上移 Composite/ 父目录（与 10 个布局原语同层，qmldir 用 ../ 转发），LayoutShell/ 只余 13 个 @orbit-forward 转发壳（计划 2.0 移除）；② types[].file 路径规范化（`Composite/LayoutShell/../X.qml` → `Composite/X.qml`）。公共面零变化（175 类型 / 成员签名全同），指纹 86e9e6c9ec4a09c0 → 69e5852d6dbe358e（仅 file 字段变）。③ pyside-orbit 同类整理：14 类型分 LayoutShell/(13 壳) 与 Controls/(NovaDataGrid)，其冻结面 da2ca8ecf8f5fb23 → 16785bc2fe8316d0。T84 / T59 沿革逐字保留为史料、零回改。【T68 重锚（12-09 15:2x）】冻结面扫描口径改「缩进定层」（与 pyside-orbit T67 同一实现）：行级正则把委托 / 内联组件作用域的声明当成组件公开成员收进冻结面，本次削掉 42 类型 / 150 条签名（NovaDataGrid 19 项委托属性 + 8 个 onXxxChanged 回调名、NovaTree 18 项节点属性、NovaBtnToggle 的 ro on:bool 等），全部为伪公开成员；**真公共面无一条被删**（175 类型不变、a11y 分布不变、13 个转发壳与 pyside-orbit 0.3.0 冻结面逐成员零差异）。指纹 69e5852d6dbe358e → d52b85b61bfc505f。T84 / T59 / T58 沿革逐字保留为史料、零回改。【T69 重锚（12-09 16:1x）】1.19.0 退场清理：删除 nova 侧 14 个 @orbit-forward 薄转发展开件（13 提升组合壳 + NovaDataGrid），实现只在 pyside-orbit `Nova.Orbit`；types[].file 少 14、模块分布 Nova.Controls 117→116 / Composite.LayoutShell 25→12、a11y 45/35/95→44/35/82。冻结面 1.18.0/175/d52b85b61bfc505f → 1.19.0/161/e3806f07d68ef65d。破坏性删除按语义版本应升 major，CSA 明示按 1.19.0 minor 发布并登记已知破坏面。T84 / T59 / T58 / T60 / T68 沿革逐字保留为史料、零回改。"
+    "fingerprint": "4e1ffe57aa1352d7",
+    "note": "Quasar 2.36.0 对标补齐 · 11 项缺失组件 additive（1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3）：NovaCircularProgress/NovaDateTime/NovaAudio/NovaContextMenu/NovaPopover/NovaPageContainer/NovaSection/NovaPanel/NovaFile/NovaUploader/NovaGrid；破坏性 0、纪律 0，指纹由 gen_api_freeze 实算（types[].file 新增 11）。治理基线 ratchet_policy.baseline_body 与 parity 历史签名锚未动、挂账须 CSA 明示重锚。下方 T59 沿革逐字保留为史料：T59 同版封版重签（1.14.0 35c0bf7d49e5929a / 155 → 1.16.0 d7a35b44aabff803 / 157）。沿革：T58 additive 第 23 组合根 NovaSmart 首签 c08fac3babdcf539（当时定位为工业 HMI 通用壳）；CSA 12-01 纠偏「NovaSmart 面向智慧工厂但零具体 HMI 信息」后，壳公共契约整体重写为「卓越智慧工厂 · 认知底座舞台壳」（七槽 brand/horizon/nav/stage/detail/status/gate + 6 中性意图信号），指纹随之重签为 d7a35b44aabff803；1.15.0 09f26bca59643101（NovaKiosk 第 22 组合根）与T58 中间态 c08fac3babdcf539 均转史料、逐字不回改。【1.18.0 重锚（12-02 11:3x）】Quasar 官方应用扩展 9 项完现：新增 7 个公共类型（NovaFlashcard / NovaScroller / NovaIconPicker / NovaCalendar / NovaPdfViewer 归 Nova.Controls；NovaWindow / NovaMediaPlayer 归 Nova.Composite.LayoutShell），qoverlay / qactivity 以 docs/prescript/GUIDE_OVERLAY.md 组合范式固化、不新造公共类型；冻结面 1.17.0/168/4c72a4ba13283ed3 → 1.18.0/175/86e9e6c9ec4a09c0，指纹由 gen_api_freeze 实算（types[].file 新增 7）；破坏性 0、纪律 0。【T60 重锚（12-09 12:3x）】目录整理：① nova 侧 NovaWindow / NovaMediaPlayer 自 Composite/LayoutShell/ 上移 Composite/ 父目录（与 10 个布局原语同层，qmldir 用 ../ 转发），LayoutShell/ 只余 13 个 @orbit-forward 转发壳（计划 2.0 移除）；② types[].file 路径规范化（`Composite/LayoutShell/../X.qml` → `Composite/X.qml`）。公共面零变化（175 类型 / 成员签名全同），指纹 86e9e6c9ec4a09c0 → 69e5852d6dbe358e（仅 file 字段变）。③ pyside-orbit 同类整理：14 类型分 LayoutShell/(13 壳) 与 Controls/(NovaDataGrid)，其冻结面 da2ca8ecf8f5fb23 → 16785bc2fe8316d0。T84 / T59 沿革逐字保留为史料、零回改。【T68 重锚（12-09 15:2x）】冻结面扫描口径改「缩进定层」（与 pyside-orbit T67 同一实现）：行级正则把委托 / 内联组件作用域的声明当成组件公开成员收进冻结面，本次削掉 42 类型 / 150 条签名（NovaDataGrid 19 项委托属性 + 8 个 onXxxChanged 回调名、NovaTree 18 项节点属性、NovaBtnToggle 的 ro on:bool 等），全部为伪公开成员；**真公共面无一条被删**（175 类型不变、a11y 分布不变、13 个转发壳与 pyside-orbit 0.3.0 冻结面逐成员零差异）。指纹 69e5852d6dbe358e → d52b85b61bfc505f。T84 / T59 / T58 沿革逐字保留为史料、零回改。【T69 重锚（12-09 16:1x）】1.19.0 退场清理：删除 nova 侧 14 个 @orbit-forward 薄转发展开件（13 提升组合壳 + NovaDataGrid），实现只在 pyside-orbit `Nova.Orbit`；types[].file 少 14、模块分布 Nova.Controls 117→116 / Composite.LayoutShell 25→12、a11y 45/35/95→44/35/82。冻结面 1.18.0/175/d52b85b61bfc505f → 1.19.0/161/e3806f07d68ef65d。破坏性删除按语义版本应升 major，CSA 明示按 1.19.0 minor 发布并登记已知破坏面。T84 / T59 / T58 / T60 / T68 沿革逐字保留为史料、零回改。 【2.0 解封现行映射（2026-12-12 · CSA 明示「就按节奏实现吧」）】S1–S6 六类 Quasar 语义进入公开面，gen_api_freeze 重签 2.0.0/161/2f9f10d8e1a993cb（9 prop + 2 method，零删除）；上方 T84/T69 沿革逐字保留为史料。发布归 CSA。 【2.0 第二批现行映射（2026-12-12 · CSA「不留空白」）】B 档 5 项语义补齐后重签 2.0.0/161/4e1ffe57aa1352d7（累计 15 个类型×成员实例）；上方沿革逐字保留为史料。发布归 CSA。"
   },
   "signature_anchors": [
     {
@@ -381,7 +381,7 @@
     }
   ],
   "ratchet_policy": {
-    "baseline_body": "parity/archive/governance-baseline-t69.json（T69 重锚：冻结面 1.19.0/161/e3806f07d68ef65d —— 14 个 @orbit-forward 转发展开件退场，类型 175→161、a11y 45/35/95→44/35/82；19 项指标 / 1 集合现读与 T68 基线逐项一致零倒退，usage_matrix / usage_gaps 签名随重冻前移。T84 / T68 / T60 / T59 / T49-F1 / T49 / T47 / T44 / appext9 基线保留史料不回改。对外升版发布（PyPI / tag）与「封版」状态声明按「升版先挂账」继续挂账）",
+    "baseline_body": "parity/archive/governance-baseline-t71.json（T71 重锚：2.0 第二批 B 档语义补齐，冻结面 2.0.0/161/4e1ffe57aa1352d7，6 份生成物签名按 resign_chain 全部前移；T69 / T84 / T68 / T60 / T59 / T49-F1 / T49 / T47 / T44 基线保留史料不回改）。【以下为 T69 时点法源原文，逐字保留为史料、不回改】parity/archive/governance-baseline-t69.json（T69 重锚：冻结面 1.19.0/161/e3806f07d68ef65d —— 14 个 @orbit-forward 转发展开件退场，类型 175→161、a11y 45/35/95→44/35/82；19 项指标 / 1 集合现读与 T68 基线逐项一致零倒退，usage_matrix / usage_gaps 签名随重冻前移。T84 / T68 / T60 / T59 / T49-F1 / T49 / T47 / T44 / appext9 基线保留史料不回改。对外升版发布（PyPI / tag）与「封版」状态声明按「升版先挂账」继续挂账）",
     "current_snapshot": "parity/baseline.json（生成物，每次 --apply 从现盘重算；含 metrics[].baseline / current / status）",
     "numeric_tolerance": 1e-09,
     "directions": {
@@ -394,11 +394,27 @@
     "independent_read": "check_coverage_ratchet.py 必须自己现读现盘矩阵，不得信任 parity/baseline.json 的 current 字段（生成物禁手改 / 防伪造）。",
     "no_hardcode": "所有指标数值由 JSON path 现读；法源与生成器内不得出现指标数值常量。",
     "calibration_note": {
-      "id": "T69-orbit-forward-retired-1.19.0",
-      "authorized_by": "CSA 2026-12-09「1.删除pyside-nova库迁移的14个组件，2.nova 按 1.19.0 发版，放宽 gate 的 apiVersion」",
-      "supersedes": "parity/archive/governance-baseline-t68.json（史料不回改）"
+      "id": "T71-v2-semantic-b档-unfreeze-resign-2.0.0",
+      "authorized_by": "CSA 2026-12-12 22:01「你的建议是：先补完 B 档 5 项语义再做模板，我也同意🤝总之，把该做的工作、该完成的任务都做了，不留空白、遗憾」",
+      "supersedes": "T70-v2-semantic-api-unfreeze-2.0.0（史料不回改，入 calibration_note_history）",
+      "change": "2.0 解封第二批：B 档 5 项语义补齐落地，新增 4 个公开成员（NovaTransition.transitionShow/transitionHide、NovaTheme.ro spacingTokens、NovaTheme.spacingOf）；冻结面 2.0.0/161/2f9f10d8e1a993cb → 2.0.0/161/4e1ffe57aa1352d7；累计相对 1.20.0 为 15 个类型×成员实例，零删除零改签名。S-B1 色板矩阵、S-B4 view 3×3 网格为私有实现深化（不进冻结面）；S-B5 14 单元核验 0 确认缺失。",
+      "verification": "gen_api_freeze.py 重签 → check_api_freeze.py 绿 → qmllint 新增段 0 警告 → --page 38 ok:true exercised=6 noise=0 → output/_probe_b_semantic.py 32 项契约 PASS → 全量 161/161 真机门禁 → resign_chain 15 生成器 + exact 锚重校准",
+      "scope": "按 CSA「不留空白」明示执行 resign_chain 全流程：archive 基线前移、6 份生成物签名 exact 锚、matrix/breadth --force-resign、章程 §7 授权注记、迁移指南与 DEPRECATED 标注。2.0.0 尚未发布，同版本重签不升 minor；发布归 CSA。"
     },
     "calibration_note_history": [
+      {
+        "id": "T70-v2-semantic-api-unfreeze-2.0.0",
+        "authorized_by": "CSA 2026-12-12 21:19「小诺，就按节奏实现吧！…咱们的目标已经很明确的，在不牺牲性能的前提下，完全对标 Quasar 框架生态，反观基础没打好的就要修正🤝」",
+        "supersedes": "parity/archive/governance-baseline-t69.json（史料不回改）",
+        "change": "冻结面 1.20.0/161/e3806f07d68ef65d → 2.0.0/161/2f9f10d8e1a993cb；additive 9 个公开 prop（NovaLayout.view/bg、NovaHeader.elevated/bg、NovaDrawer.elevated/showIfAbove/padding/bg、NovaScrollArea.fit）+ 2 个公开方法（NovaTheme.semanticBg/semanticText），零删除零改签名；兑现 S1–S6 六类 Quasar 语义。",
+        "verification": "scripts/gen_api_freeze.py 重签 api/nova-api-2.0.0.json → scripts/check_api_freeze.py 绿 → qmllint 改动文件 0 issue → verify_usage_gallery.py --static / --page 38 / 全量 161/161 → 配方回收后 _probe_basic_dark.png 与官方逐项比对",
+        "open_independent_issue": "parity/archive/governance-baseline-t69.json 未前移（史料不回改）；archive 基线 / 6 份生成物签名 exact 锚 / matrix·breadth --force-resign 属 D5 独立议题，须 CSA 明示后按 resign_chain 执行；本轮只登记 calibration，不覆写史料快照。"
+      },
+      {
+        "id": "T69-orbit-forward-retired-1.19.0",
+        "authorized_by": "CSA 2026-12-09「1.删除pyside-nova库迁移的14个组件，2.nova 按 1.19.0 发版，放宽 gate 的 apiVersion」",
+        "supersedes": "parity/archive/governance-baseline-t68.json（史料不回改）"
+      },
       {
         "id": "T84-quasar-2.36-full-ecosystem-recalibration",
         "authorized_by": "CSA 2026-12-02「完现1、2两项任务，对标目标是 Quasar 框架全生态，而不仅仅是 Quasar 框架组件」",

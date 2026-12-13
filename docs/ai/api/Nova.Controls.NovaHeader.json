@@ -19,6 +19,22 @@
    "default": ": NovaTheme.textOnPrimary",
    "doc": null,
    "line": 17
+  },
+  {
+   "name": "elevated",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 23
+  },
+  {
+   "name": "bg",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 24
   }
  ],
  "signals": [],

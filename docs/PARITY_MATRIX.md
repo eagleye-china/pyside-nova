@@ -1,9 +1,9 @@
 # Parity 机读矩阵 · 现行覆盖率与逐项欠账清单
 
-<!-- parity-signature: b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47 -->
+<!-- parity-signature: 9482d691617ae13eb8d44dd8da071231404208c28f019c1c07f33ca3871ef9c7 -->
 
 > **生成物 · 禁手改**：由 `scripts/gen_parity_matrix.py` 写出；`check_parity.py` 用此签名做矩阵 / 视图 / 冻结面三方一致校验。
-> **上游事实源**：npm `quasar@2.35.5` `dist/api/*.json`（`upstream/manifest-2.35.5.json`）；**Nova 事实源**：`nova-api-1.14.0.json`（147 类型）。
+> **上游事实源**：npm `quasar@2.35.5` `dist/api/*.json`（`upstream/manifest-2.35.5.json`）；**Nova 事实源**：`nova-api-2.0.0.json`（147 类型）。
 > **关系口径**：Inspired by Quasar (MIT) · 只用公开 API 元数据 · 不复制源码、不构成 fork / port。
 > **口径纪律**：`docs/PARITY.md` 是历史审计史料（不删、不回改）；本页是**现行机读视图**，与 `ECOSYSTEM_PARITY.md` 的历史评分无继承关系。
 
@@ -12,19 +12,19 @@
 | 指标 | 值 |
 |---|---|
 | 上游条目 | **156**（component 123 / directive 13 / plugin 20） |
-| 与冻结面自动同名映射 | **111** |
-| 逐项展开成员项 | **2041** |
-| 未逐项展开（无 Nova 对应类型，组件级带里程碑） | **291** |
+| 与冻结面自动同名映射 | **115** |
+| 逐项展开成员项 | **2186** |
+| 未逐项展开（无 Nova 对应类型，组件级带里程碑） | **146** |
 | 零悬空率 | **100.00%**（悬空 0） |
-| 适用项（扣除 N/A / 元数据） | **1804** |
+| 适用项（扣除 N/A / 元数据） | **1942** |
 
 ### 1.1 三层口径覆盖率（口径见 `parity/scope.json::coverage_definitions`）
 
 | 档 | 定义 | 全量面 | P0 集 |
 |---|---|---|---|
-| 字面 literal | ALIGNED / 适用项 | **2.49%** | **8.04%** |
-| 可解释 explainable | (ALIGNED+MAPPED+N/A) / 全量项（GAP 不计入） | **59.82%** | **64.76%** |
-| 机检固化 test_frozen | 带真实 PASS `test_id` 的 ALIGNED / 适用项（独立计） | **2.49%** | **8.04%** |
+| 字面 literal | ALIGNED / 适用项 | **2.32%** | **8.04%** |
+| 可解释 explainable | (ALIGNED+MAPPED+N/A) / 全量项（GAP 不计入） | **59.15%** | **64.76%** |
+| 机检固化 test_frozen | 带真实 PASS `test_id` 的 ALIGNED / 适用项（独立计） | **2.32%** | **8.04%** |
 
 > **验收红线（2026-11-28 12:35 CSA 采纳 A 类）**：三层必须并列呈现，禁止只报可解释率；**GAP = 保守下界**（语义等价但未登记映射的项暂落 GAP），提升只能靠**补登记 + 补机检**，不许改判五态放宽口径；**机检固化独立计**，MAPPED / N/A 无对应机检用例不计入。详见 `proposals/SPEC_COMPONENT_PARITY_MEASURES.md` §2 / §3。
 
@@ -35,9 +35,9 @@
 | 状态 | 数量 | 含义 |
 |---|---|---|
 | `ALIGNED` | 45 | 有机检固化（`test_id` 真实存在） |
-| `MAPPED` | 939 | 语义承接（同名或改名），可解释但未固化 |
-| `N/A` | 237 | 带理由码的合法不适用 |
-| `GAP` | 820 | 真实缺口，带优先级 + 里程碑 |
+| `MAPPED` | 1004 | 语义承接（同名或改名），可解释但未固化 |
+| `N/A` | 244 | 带理由码的合法不适用 |
+| `GAP` | 893 | 真实缺口，带优先级 + 里程碑 |
 | `ENHANCEMENT` | 0 | Nova 增强（登记不混入 ALIGNED） |
 
 ## 2. P0 组件集全表审计（12 个旗舰配对 · CSA 09:13 授权依磁盘事实核定）
@@ -205,4 +205,4 @@ P0 集口径见 `parity/scope.json::p0_pairs`（**CSA 2026-11-28 09:13 授权「
 
 ---
 
-*签名 `b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47` · 由 `gen_parity_matrix.py` 生成，`check_parity.py` 校验。*
+*签名 `9482d691617ae13eb8d44dd8da071231404208c28f019c1c07f33ca3871ef9c7` · 由 `gen_parity_matrix.py` 生成，`check_parity.py` 校验。*

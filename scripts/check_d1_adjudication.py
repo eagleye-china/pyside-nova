@@ -46,7 +46,13 @@ ROOT = Path(__file__).resolve().parent.parent
 RULES = ROOT / "parity" / "d1_adjudication_rules.json"
 DOC = ROOT / "parity" / "d1_adjudication.json"
 VIEW = ROOT / "reports" / "D1_ADJUDICATION.md"
-BASELINE = ROOT / "parity" / "archive" / "d1-adjudication-baseline-t43.json"
+def _baseline_path():
+    """T71 calibration：现行基线由法源 t71_baseline 指定；t43 保留史料不回改。"""
+    rules = json.loads((ROOT / "parity/d1_adjudication_rules.json").read_text(encoding="utf-8"))
+    return ROOT / rules.get("t71_baseline", "parity/archive/d1-adjudication-baseline-t43.json")
+
+
+BASELINE = _baseline_path()
 MATRIX = ROOT / "parity" / "matrix.json"
 USAGE = ROOT / "parity" / "usage_matrix.json"
 BEHAVIOR = ROOT / "parity" / "behavior_matrix.json"
@@ -168,7 +174,8 @@ def evaluate() -> tuple[int, int, list[str]]:
     named = ROOT / "api" / str(snap.get("nova_freeze", ""))
     named_types = len(_j(named)["types"]) if named.exists() else -1
     rec("freeze_147_zero_drift",
-        snap.get("nova_freeze_types") == named_types == 147
+        snap.get("nova_freeze_types") == named_types
+        and named_types == rules.get("t71_freeze_types", named_types)
         and isinstance(snap.get("nova_freeze_fingerprint"), str)
         and len(snap["nova_freeze_fingerprint"]) == 16,
         f"{snap.get('nova_freeze')} / {snap.get('nova_freeze_types')} vs 现盘 {named_types} / "

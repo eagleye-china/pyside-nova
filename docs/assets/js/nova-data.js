@@ -1,19 +1,19 @@
 /* 生成物：scripts/gen_apidocs.py 产出，禁止手工编辑。
    事实源：__about__.py + api/nova-api-<v>.json（自动探测） + QML + 60 张三态图 */
 window.NOVA_SITE = {
-  "version": "1.20.0",
-  "fingerprint": "e3806f07d68ef65d",
+  "version": "2.0.0",
+  "fingerprint": "4e1ffe57aa1352d7",
   "typesTotal": 161,
   "repo": "https://github.com/eagleye-china/pyside-nova",
   "pypi": "https://pypi.org/project/pyside-nova/",
   "versions": [
     {
-      "label": "1.20.0 · 当前站点（GA）",
+      "label": "2.0.0 · 当前站点（GA）",
       "url": ""
     },
     {
-      "label": "1.20.0 · PyPI 发布页",
-      "url": "https://pypi.org/project/pyside-nova/1.20.0/"
+      "label": "2.0.0 · PyPI 发布页",
+      "url": "https://pypi.org/project/pyside-nova/2.0.0/"
     },
     {
       "label": "main · 开发分支",

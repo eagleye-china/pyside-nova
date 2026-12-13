@@ -3,9 +3,11 @@
 // 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、
 //       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。
 //       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。
+//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。
 // qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
+import Nova.Controls
 import Nova.Behaviors
 import "../_kit"
 
@@ -16,6 +18,11 @@ Item {
     readonly property var sections: ["基本用法", "属性配置", "只读派生"]
     property var cards: []
     Component.onCompleted: page.cards = [c1, c2, c3]
+
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness { id: st; count: 3 }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Flickable {
         id: flick
@@ -37,13 +44,14 @@ Item {
                 pal: page.pal
                 title: "01 · 基本用法"
                 note: "本库 NovaFocusRing · 基本用法（nova-native 事实源，无 Quasar Usage 对标）：NovaFocusRing 焦点环行为：键盘模态下为可聚焦控件绘制焦点环（WCAG 2.4.7 焦点可见 / 1.4.11 非文本对比）——Quasar 无对应，Nova 增强 NovaFocusRing —— 可挂载行 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaFocusRing · 公开属性 7 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaFocusRing · 公开属性 7 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c1=" + st.at(1)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaFocusRing { width: 220; height: 44 }
                     NovaFocusRing { width: 220; height: 44; tint: "#5B6EF5"; ringWidth: 2 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(1) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -58,13 +66,14 @@ Item {
                 pal: page.pal
                 title: "02 · 属性配置"
                 note: "本库 NovaFocusRing · 属性配置（nova-native 事实源，无 Quasar Usage 对标）：NovaFocusRing 焦点环行为：键盘模态下为可聚焦控件绘制焦点环（WCAG 2.4.7 焦点可见 / 1.4.11 非文本对比）——Quasar 无对应，Nova 增强 NovaFocusRing —— 可挂载行 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaFocusRing · 公开属性 7 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaFocusRing · 公开属性 7 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c2=" + st.at(2)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaFocusRing { width: 220; height: 44 }
                     NovaFocusRing { width: 220; height: 44; tint: "#5B6EF5"; ringWidth: 2 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(2) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -79,13 +88,14 @@ Item {
                 pal: page.pal
                 title: "03 · 只读派生"
                 note: "本库 NovaFocusRing · 只读派生（nova-native 事实源，无 Quasar Usage 对标）：NovaFocusRing 焦点环行为：键盘模态下为可聚焦控件绘制焦点环（WCAG 2.4.7 焦点可见 / 1.4.11 非文本对比）——Quasar 无对应，Nova 增强 NovaFocusRing —— 可挂载行 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaFocusRing · 公开属性 7 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaFocusRing · 公开属性 7 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c3=" + st.at(3)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaFocusRing { width: 220; height: 44 }
                     NovaFocusRing { width: 220; height: 44; tint: "#5B6EF5"; ringWidth: 2 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(3) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap

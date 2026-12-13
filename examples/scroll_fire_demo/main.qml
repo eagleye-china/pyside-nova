@@ -3,9 +3,11 @@
 // 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、
 //       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。
 //       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。
+//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。
 // qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
+import Nova.Controls
 import Nova.Behaviors
 import "../_kit"
 
@@ -16,6 +18,11 @@ Item {
     readonly property var sections: ["基本用法", "属性配置", "状态镜像", "只读派生", "信号契约", "方法契约"]
     property var cards: []
     Component.onCompleted: page.cards = [c1, c2, c3, c4, c5, c6]
+
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness { id: st; count: 6 }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Flickable {
         id: flick
@@ -37,13 +44,14 @@ Item {
                 pal: page.pal
                 title: "01 · 基本用法"
                 note: "本库 NovaScrollFire · 基本用法（nova-native 事实源，无 Quasar Usage 对标）：NovaScrollFire 首次进入视口触发一次的行为：阈值可调、可再武装（对标 Quasar v-scroll-fire） NovaScrollFire —— 滚动到视口触发一次（L3 行为层） 用法（懒加载图片的经 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c1=" + st.at(1)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaScrollFire { width: 220; height: 44 }
                     NovaScrollFire { width: 220; height: 44; disablingReArming: true; threshold: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(1) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -58,13 +66,14 @@ Item {
                 pal: page.pal
                 title: "02 · 属性配置"
                 note: "本库 NovaScrollFire · 属性配置（nova-native 事实源，无 Quasar Usage 对标）：NovaScrollFire 首次进入视口触发一次的行为：阈值可调、可再武装（对标 Quasar v-scroll-fire） NovaScrollFire —— 滚动到视口触发一次（L3 行为层） 用法（懒加载图片的经 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c2=" + st.at(2)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaScrollFire { width: 220; height: 44 }
                     NovaScrollFire { width: 220; height: 44; disablingReArming: true; threshold: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(2) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -79,13 +88,14 @@ Item {
                 pal: page.pal
                 title: "03 · 状态镜像"
                 note: "本库 NovaScrollFire · 状态镜像（nova-native 事实源，无 Quasar Usage 对标）：NovaScrollFire 首次进入视口触发一次的行为：阈值可调、可再武装（对标 Quasar v-scroll-fire） NovaScrollFire —— 滚动到视口触发一次（L3 行为层） 用法（懒加载图片的经 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c3=" + st.at(3)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaScrollFire { width: 220; height: 44 }
                     NovaScrollFire { width: 220; height: 44; disablingReArming: true; threshold: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(3) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -100,13 +110,14 @@ Item {
                 pal: page.pal
                 title: "04 · 只读派生"
                 note: "本库 NovaScrollFire · 只读派生（nova-native 事实源，无 Quasar Usage 对标）：NovaScrollFire 首次进入视口触发一次的行为：阈值可调、可再武装（对标 Quasar v-scroll-fire） NovaScrollFire —— 滚动到视口触发一次（L3 行为层） 用法（懒加载图片的经 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c4=" + st.at(4)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaScrollFire { width: 220; height: 44 }
                     NovaScrollFire { width: 220; height: 44; disablingReArming: true; threshold: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(4) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -121,13 +132,14 @@ Item {
                 pal: page.pal
                 title: "05 · 信号契约"
                 note: "本库 NovaScrollFire · 信号契约（nova-native 事实源，无 Quasar Usage 对标）：NovaScrollFire 首次进入视口触发一次的行为：阈值可调、可再武装（对标 Quasar v-scroll-fire） NovaScrollFire —— 滚动到视口触发一次（L3 行为层） 用法（懒加载图片的经 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c5=" + st.at(5)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaScrollFire { width: 220; height: 44 }
                     NovaScrollFire { width: 220; height: 44; disablingReArming: true; threshold: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(5) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -142,13 +154,14 @@ Item {
                 pal: page.pal
                 title: "06 · 方法契约"
                 note: "本库 NovaScrollFire · 方法契约（nova-native 事实源，无 Quasar Usage 对标）：NovaScrollFire 首次进入视口触发一次的行为：阈值可调、可再武装（对标 Quasar v-scroll-fire） NovaScrollFire —— 滚动到视口触发一次（L3 行为层） 用法（懒加载图片的经 节由属性/信号/方法派生，不伪造上游史料。"
-                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaScrollFire · 公开属性 8 / 信号 1 / 方法 1 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c6=" + st.at(6)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaScrollFire { width: 220; height: 44 }
                     NovaScrollFire { width: 220; height: 44; disablingReArming: true; threshold: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(6) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap

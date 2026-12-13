@@ -10,7 +10,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "可读名覆盖（aria-label 等价）",
-   "line": 11
+   "line": 12
   },
   {
    "name": "inset",
@@ -18,7 +18,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 19
+   "line": 20
   }
  ],
  "signals": [],

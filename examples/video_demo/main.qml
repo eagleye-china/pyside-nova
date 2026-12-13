@@ -3,6 +3,7 @@
 // 口径：A 类逐字对齐 Quasar Usage 节标题；B 类由本库 API 事实源派生、
 //       明确非上游对标。真实实例取自离屏探测可实例化者，其余如实契约卡片。
 //       CAPABILITY/DOC_NOTE/INTEGRATION 位为可配置可观测状态镜像，非视觉复刻。
+//       A 路铺开：snapshot/exercise 由 _kit/DemoHarness.qml 数据驱动取证。
 // qmllint disable unqualified missing-property
 import QtQuick
 import Nova.Services
@@ -16,6 +17,11 @@ Item {
     readonly property var sections: ["Basic", "With aspect ratio", "Markup equivalent"]
     property var cards: []
     Component.onCompleted: page.cards = [c1, c2, c3]
+
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness { id: st; count: 3 }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     Flickable {
         id: flick
@@ -37,13 +43,14 @@ Item {
                 pal: page.pal
                 title: "01 · Basic"
                 note: "Quasar QVideo · Basic → 本库 NovaVideo：NovaVideo 视频嵌入包装（对标 QVideo）：QtMultimedia Video 的皮肤化容器， ratio 默认 16/9 等比缩放，controls 常驻（QML Video 自带回放控件） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaVideo · 公开属性 5 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaVideo · 公开属性 5 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c1=" + st.at(1)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaVideo { width: 220; height: 44 }
                     NovaVideo { width: 220; height: 44; markupEquivalent: true; ratio: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(1) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -58,13 +65,14 @@ Item {
                 pal: page.pal
                 title: "02 · With aspect ratio"
                 note: "Quasar QVideo · With aspect ratio → 本库 NovaVideo：NovaVideo 视频嵌入包装（对标 QVideo）：QtMultimedia Video 的皮肤化容器， ratio 默认 16/9 等比缩放，controls 常驻（QML Video 自带回放控件） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaVideo · 公开属性 5 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaVideo · 公开属性 5 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c2=" + st.at(2)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaVideo { width: 220; height: 44 }
                     NovaVideo { width: 220; height: 44; markupEquivalent: true; ratio: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(2) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
@@ -79,13 +87,14 @@ Item {
                 pal: page.pal
                 title: "03 · Markup equivalent"
                 note: "Quasar QVideo · Markup equivalent → 本库 NovaVideo：NovaVideo 视频嵌入包装（对标 QVideo）：QtMultimedia Video 的皮肤化容器， ratio 默认 16/9 等比缩放，controls 常驻（QML Video 自带回放控件） 属性取值来自本库 API 事实源，非 Quasar 视觉复刻（如实标注）。"
-                status: "NovaVideo · 公开属性 5 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻"
+                status: "NovaVideo · 公开属性 5 / 信号 0 / 方法 0 · CAPABILITY/DOC_NOTE/INTEGRATION 为可配置可观测状态镜像，非视觉复刻" + " · c3=" + st.at(3)
                 Flow {
                     width: parent.width
                     spacing: NovaTheme.spacingM
                     NovaVideo { width: 220; height: 44 }
                     NovaVideo { width: 220; height: 44; markupEquivalent: true; ratio: 0.5 }
                 }
+                NovaBtn { text: "演练本节"; size: "sm"; onClicked: page.exercise(3) }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap

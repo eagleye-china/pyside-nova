@@ -1,0 +1,20 @@
+{
+  "schema": "nova-d1-adjudication-baseline/1",
+  "task": "T71 / 2.0 第二批 B 档语义补齐重锚",
+  "matrix_signature": "9482d691617ae13eb8d44dd8da071231404208c28f019c1c07f33ca3871ef9c7",
+  "d1_signature": "c50cef1eaa9196fbad7e3f8d9ca9fc5241777bd4a0c4739d4d506e8fbc284461",
+  "total": 216,
+  "by_verdict": {
+    "FRAMEWORK_EXEMPT": 41,
+    "SEMANTIC_EQUIVALENT": 65,
+    "TRUE_GAP": 110
+  },
+  "metrics": {
+    "d1_explainability": 1.0,
+    "name_coverage": 0.559524,
+    "behavior_frozen_global": 0.058824,
+    "test_frozen": 0.023172,
+    "p0_test_frozen": 0.080357
+  },
+  "note": "T71 现行棘轮基线（CSA 2026-12-12「不留空白」+ T71 calibration）：P0 缺口 265 → 216，全量 216/216 可解释只升不降；t43 史料基线不回改。本层不回写既有矩阵，test_frozen 以现读值为基线（零增量）。"
+}

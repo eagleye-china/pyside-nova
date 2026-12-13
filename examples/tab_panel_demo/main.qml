@@ -1,4 +1,5 @@
 // examples/tab_panel_demo/main.qml
+// A 路铺开：状态机/切档/双 switch 上收 _kit/DemoHarness.qml（语义与门禁契约不变）。
 // NovaTabPanel · Quasar Usage 8 节「逐节真交互」标杆页（第⑧批续批手写，非生成物）。
 // 规格：每节 = 真实组件实例 + 可操作控件 + 状态行可见反馈 + signal 接线；
 //   页级 snapshot(idx)/exercise(idx) 供门禁真机逐节取证，演练按钮与 exercise 同路径。
@@ -14,58 +15,29 @@ Item {
     readonly property string componentName: "NovaTabPanel"
     readonly property var sections: ["Basic", "Accessibility v2.25+", "With QTabs", "Coloring", "With vertical QTabs and QSplitter", "Custom transitions", "Swipeable and infinite", "Vertical swipeable and infinite"]
     property var cards: []
-    Component.onCompleted: demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8]
+    Component.onCompleted: {
+        demoRoot.cards = [c1, c2, c3, c4, c5, c6, c7, c8]
+        st.probes = [
+            { get: function() { return "1:" + "nm=" + tp1.name } },
+            { get: function() { return "2:" + "ac=" + tp2.accessibility } },
+            { get: function() { return "3:" + "qt=" + tp3.qtabs } },
+            { get: function() { return "4:" + "ds=" + tp4.disable + "/nm=" + tp4.name } },
+            { get: function() { return "5:" + "vq=" + tp5.verticalQtabsQsplitter } },
+            { get: function() { return "6:" + "si=" + tp6.swipeableInfinite } },
+            { get: function() { return "7:" + "vs=" + tp7.verticalSwipeableInfinite } },
+            { get: function() { return "8:" + "nm=" + tp8.name + "/ds=" + tp8.disable } }
+        ]
+    }
 
-    // ── 交互状态模型（每节一个切档位；snapshot 读回保证前≠后）──
-    QtObject {
+    // ── 逐节取证脚手架（共享 kit · 数据驱动）──
+    DemoHarness {
         id: st
-        property int c1: 0
-        property int c2: 0
-        property int c3: 0
-        property int c4: 0
-        property int c5: 0
-        property int c6: 0
-        property int c7: 0
-        property int c8: 0
-        property int hits: 0
+        count: 8
+        steps: [3, 2, 2, 2, 2, 2, 2, 3]
     }
 
-    // ── 逐节真实交互函数 ──
-    function s1() { st.c1=(st.c1+1)%3 }
-    function s2() { st.c2=(st.c2+1)%2 }
-    function s3() { st.c3=(st.c3+1)%2 }
-    function s4() { st.c4=(st.c4+1)%2 }
-    function s5() { st.c5=(st.c5+1)%2 }
-    function s6() { st.c6=(st.c6+1)%2 }
-    function s7() { st.c7=(st.c7+1)%2 }
-    function s8() { st.c8=(st.c8+1)%3 }
-
-    // ── 门禁取证钩子 ──
-    function snapshot(idx) {
-        switch (idx) {
-        case 1: return "1:" + "nm=" + tp1.name
-        case 2: return "2:" + "ac=" + tp2.accessibility
-        case 3: return "3:" + "qt=" + tp3.qtabs
-        case 4: return "4:" + "ds=" + tp4.disable + "/nm=" + tp4.name
-        case 5: return "5:" + "vq=" + tp5.verticalQtabsQsplitter
-        case 6: return "6:" + "si=" + tp6.swipeableInfinite
-        case 7: return "7:" + "vs=" + tp7.verticalSwipeableInfinite
-        case 8: return "8:" + "nm=" + tp8.name + "/ds=" + tp8.disable
-        default: return ""
-        }
-    }
-    function exercise(idx) {
-        switch (idx) {
-        case 1: s1(); break
-        case 2: s2(); break
-        case 3: s3(); break
-        case 4: s4(); break
-        case 5: s5(); break
-        case 6: s6(); break
-        case 7: s7(); break
-        case 8: s8(); break
-        }
-    }
+    function snapshot(idx) { return st.snap(idx) }
+    function exercise(idx) { st.step(idx) }
 
     // ── 演练条 ──
     Rectangle {
@@ -100,12 +72,12 @@ Item {
                     NovaTabPanel {
                         id: tp1
                         width: 320; height: 72
-                        name: ['','panelA','tab1'][st.c1]
+                        name: ['','panelA','tab1'][st.at(1)]
                         Text { width: parent.width; text: "面板内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s1() }
-                        NovaChip { text: "c1=" + st.c1; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(1) }
+                        NovaChip { text: "c1=" + st.at(1); dense: true; outlined: true }
                     }
                 }
             }
@@ -119,12 +91,12 @@ Item {
                     NovaTabPanel {
                         id: tp2
                         width: 320; height: 72
-                        accessibility: st.c2===1
+                        accessibility: st.at(2)===1
                         Text { width: parent.width; text: "面板内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s2() }
-                        NovaChip { text: "c2=" + st.c2; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(2) }
+                        NovaChip { text: "c2=" + st.at(2); dense: true; outlined: true }
                     }
                 }
             }
@@ -138,12 +110,12 @@ Item {
                     NovaTabPanel {
                         id: tp3
                         width: 320; height: 72
-                        qtabs: st.c3===1
+                        qtabs: st.at(3)===1
                         Text { width: parent.width; text: "面板内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s3() }
-                        NovaChip { text: "c3=" + st.c3; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(3) }
+                        NovaChip { text: "c3=" + st.at(3); dense: true; outlined: true }
                     }
                 }
             }
@@ -157,13 +129,13 @@ Item {
                     NovaTabPanel {
                         id: tp4
                         width: 320; height: 72
-                        disable: st.c4===1
-                        name: st.c4===1 ? 'off' : 'on'
+                        disable: st.at(4)===1
+                        name: st.at(4)===1 ? 'off' : 'on'
                         Text { width: parent.width; text: "面板内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s4() }
-                        NovaChip { text: "c4=" + st.c4; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(4) }
+                        NovaChip { text: "c4=" + st.at(4); dense: true; outlined: true }
                     }
                 }
             }
@@ -177,12 +149,12 @@ Item {
                     NovaTabPanel {
                         id: tp5
                         width: 320; height: 72
-                        verticalQtabsQsplitter: st.c5===1
+                        verticalQtabsQsplitter: st.at(5)===1
                         Text { width: parent.width; text: "面板内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s5() }
-                        NovaChip { text: "c5=" + st.c5; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(5) }
+                        NovaChip { text: "c5=" + st.at(5); dense: true; outlined: true }
                     }
                 }
             }
@@ -196,12 +168,12 @@ Item {
                     NovaTabPanel {
                         id: tp6
                         width: 320; height: 72
-                        swipeableInfinite: st.c6===1
+                        swipeableInfinite: st.at(6)===1
                         Text { width: parent.width; text: "面板内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s6() }
-                        NovaChip { text: "c6=" + st.c6; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(6) }
+                        NovaChip { text: "c6=" + st.at(6); dense: true; outlined: true }
                     }
                 }
             }
@@ -215,12 +187,12 @@ Item {
                     NovaTabPanel {
                         id: tp7
                         width: 320; height: 72
-                        verticalSwipeableInfinite: st.c7===1
+                        verticalSwipeableInfinite: st.at(7)===1
                         Text { width: parent.width; text: "面板内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s7() }
-                        NovaChip { text: "c7=" + st.c7; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(7) }
+                        NovaChip { text: "c7=" + st.at(7); dense: true; outlined: true }
                     }
                 }
             }
@@ -234,13 +206,13 @@ Item {
                     NovaTabPanel {
                         id: tp8
                         width: 320; height: 72
-                        name: ['p1','p2','p3'][st.c8]
-                        disable: st.c8===2
+                        name: ['p1','p2','p3'][st.at(8)]
+                        disable: st.at(8)===2
                         Text { width: parent.width; text: "面板内容"; color: NovaTheme.textColor }
                     }
                     Flow { width: parent.width; spacing: 6
-                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.s8() }
-                        NovaChip { text: "c8=" + st.c8; dense: true; outlined: true }
+                        NovaBtn { text: "演练本节"; size: "sm"; onClicked: demoRoot.exercise(8) }
+                        NovaChip { text: "c8=" + st.at(8); dense: true; outlined: true }
                     }
                 }
             }
