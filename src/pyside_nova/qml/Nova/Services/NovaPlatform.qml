@@ -17,7 +17,12 @@ QtObject {
     id: pf
 
     // ── 系统标识（与 Qt.platform.os 同名：windows / osx / linux / android / ios / wasm） ──
-    readonly property string os: NovaRuntime ? NovaRuntime.osName : Qt.platform.os
+    // 12-15 真机实证：p4a 的 CPython sys.platform 是 "linux"，NovaRuntime.osName 会误报；
+    // 故移动端一律以 Qt 平台插件的 Qt.platform.os 为准（它恒为 "android"/"ios"），
+    // 桌面端仍走 Python 后端（osVersion / cpuArch 只有后端拿得到）。零新增成员、冻结面不变。
+    readonly property string os: (Qt.platform.os === "android" || Qt.platform.os === "ios")
+                                 ? Qt.platform.os
+                                 : (NovaRuntime ? NovaRuntime.osName : Qt.platform.os)
     readonly property string osVersion: NovaRuntime ? NovaRuntime.osVersion : ""
     readonly property string cpuArch: NovaRuntime ? NovaRuntime.cpuArch : ""
 

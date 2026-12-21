@@ -45,7 +45,16 @@ _FILTER: "_InputModalityFilter | None" = None
 
 
 def _detect_os() -> str:
-    """返回与 ``Qt.platform.os`` 同名的操作系统标识（windows / osx / linux / android / ios / wasm）。"""
+    """返回与 ``Qt.platform.os`` 同名的操作系统标识（windows / osx / linux / android / ios / wasm）。
+
+    12-15 真机实证（nova-shizi / p4a / TAS-AN00 Android 12）：python-for-android 交叉编译的
+    CPython 3.12.9 ``sys.platform == "linux"``，并非 "android"；logcat BOOT 01 行实测
+    ``platform=linux android=True``。若只按 ``sys.platform`` 分流，``NovaPlatform.isMobile``
+    与 ``hasTouch`` 在 Android 上恒为 false，所有移动端布局/交互分流失效。
+    因此先看 Android 运行时环境变量（与 Qt 平台插件、宿主 _IS_ANDROID 同源），再回落 sys.platform。
+    """
+    if any(os.environ.get(k) for k in ("ANDROID_ROOT", "ANDROID_DATA", "ANDROID_BOOTLOGO")):
+        return "android"
     if sys.platform.startswith("win"):
         return "windows"
     if sys.platform == "darwin":

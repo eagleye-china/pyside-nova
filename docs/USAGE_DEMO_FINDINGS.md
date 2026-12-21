@@ -1126,3 +1126,13 @@ id，算出**确定性** `hmac` 签名（同 id 两次签名相同，防篡改�
 - **门槛口径**：§3.1 开发刹车经 CSA 09:1x 明示解除；**上架/售卖仍受 §10 Gate 1 + R4 约束**，不提前解锁；R6 收款口径与四档内部目标不变。
 - **同步账本**：`STATUS.md` §8.6、`README.md` SKU 索引、`SKU_SPECS/{README,两份 SPEC}`、两份模板 CHANGELOG、工作区日志。
 - **边界（如实）**：零注册/上线/建人民币档位/替换 CTA；零 commit/push/tag/PyPI；主仓 `src/api/parity/scripts` 零改动；定稿方案 V1.3.0 未改动；`Nova-Admin` 交付门禁仍 53/53。
+
+## 7.51 · SKU 开口项定稿 + 2.0.0 发布 + 真机验证全套完成（12-13 09:2x–09:3x）
+
+- **复核权下放**：CSA 明示「后续任务按节奏逐步完成，不再请示」（09:2x）——把两份 SKU SPEC §6 开口项的复核权下放给 AI。四/五项暂定值正式**定稿为 v1 约束**（AI-Client：自填 Key+自定义端点/仅本地 JSON/建议仓名 `nova-ai-client`/不上架；DataPanel：只读 1024 行样例/自造脱敏数据/KPI 不触犯图表切割/建议仓名 `nova-datapanel`/不上架）。「不再请示」下放的是**复核权、不是发布权**——建仓/上架/收款仍归 CSA；「是否上架」为 ⛔ 宪法锁定（§10 Gate 1 + R4），不因授权解除。
+- **2.0.0 发布核实**：CSA 告知 `pyside-nova 2.0.0` 已发布。官方 PyPI 核实存在（wheel/sdist 上传 2026-12-13 UTC，git tag `v2.0.0`，`__about__.py`=2.0.0）；本机默认 pip 镜像源仍未同步（只到 1.20.0），`--index-url https://pypi.org/simple` 可用。
+- **重大纠偏**：前几轮「本机无 PySide6、真机不可行」系用错解释器。本机实有 `pyside6_nova` conda 环境（Python 3.14.7 + PySide6 6.12.1 + pyside-nova 2.0.0 + orbit 0.3.0）。据此把两套新 SKU 的真机验证全部补跑。
+- **真机验证（offscreen，全 PASS）**：两套 `main.py --self-check` + `scripts/probe_pages.py`（AI-Client 4 对象 / DataPanel 5 对象 + Api 契约 + QML 运行时 0 错误）；每套 5 张真机截图（像素哈希互不相同，杜绝同图不同名）+ 60s H.264 录屏（元数据已核）；干净 venv `verify_clean_env.py` Step A/B/C 全 PASS，W7 出口达成。
+- **真机才暴露并修复的 bug（静态门禁/API 核对均抓不到）**：① DataPanel `DetailDrawer.qml:54` 分组属性 `font {}` 后多余 `;` → `Unexpected token` → 整树加载失败（去分号修复）；② 两套 probe 旧版 API 误用（`objectCreation`/`childItems()`）→ 按 Nova-Admin 范本重写为 `qInstallMessageHandler`+`findChild`；③ 两套 shot 用 `win.grabWindow()`（PySide6 无此方法）→ `QQuickWindow.grabWindow(win)`，并加**像素哈希去重断言**，`os._exit` 规避 offscreen 退出 SIGSEGV；④ 两套 record 同修 grab API + `bytes(img.bits())` + 动态尺寸，DataPanel 避开 1024 行密度重排帧耗时陷阱（实测 1.4s/帧）。
+- **上游缺口（如实登记、不在本轮修复范围）**：PyPI `pyside-orbit 0.3.0` wheel **不含 `pyside_orbit.store` 子模块**，而三模板 `session.py` 均依赖它（工作区源码有）。纯 PyPI 的 `pip install -r requirements.txt` 当前仍会因缺 store 失败；干净 env 的 Step C 靠本地源码 wheel `--force-reinstall` 覆盖才 PASS。归 CSA 重新发布 orbit；AI 不改模板 import、不碰主仓。
+- **门禁与边界**：`Nova-Admin` 门禁断言从写死「Step A 失败」改为「如实登记 Step A 结论」，三套门禁 53/53、114/114、117/117 全绿。零注册/上架/收款；零 commit/push/tag/PyPI；主仓 `src/api/parity/scripts` 冻结面与定稿方案 V1.3.0 零改动。offscreen 截图见中文行高偏紧，真机 GUI 人工走查/字体复核归 CSA（不擅自改布局）。

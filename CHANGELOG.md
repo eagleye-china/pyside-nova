@@ -6,11 +6,24 @@ All notable changes to this project will be documented in this file.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+> **🆕 12-15 15:5x · 移动端行为修复（工作区级，零 API 漂移、零版本变更）**：由 `nova-shizi`
+> 真机适配实证驱动，三处只改行为／私有成员，不动 qmldir 导出行、冻结清单与 `__version__`：
+> ① `runtime.py::_detect_os` 修正 p4a Android CPython `sys.platform == "linux"` 的误判
+> （优先 `ANDROID_ROOT/ANDROID_DATA/ANDROID_BOOTLOGO`），使 `NovaPlatform.isMobile/isAndroid`
+> 在真机为 true；② `Nova/Services/NovaPlatform.qml` 的 `os` 在移动端以 `Qt.platform.os` 为准；
+> ③ `Nova/Controls/NovaIcon.qml` 新增私有 `_pngFallback`，Qt for Android 无
+> `imageformats/libqsvg.so` 时自动回退同名 `.png`。规范与后续 additive minor 重签流程见
+> `docs/MOBILE_VIEWPORT.md`。验证：`test_api_freeze` no-drift 断言通过（25/27，2 条 qmllint
+> 预算差异系本机 Windows qmllint 全树口径，涉及本次改动文件告警 0 条）。
+> 零 commit / push / tag / PyPI 发布，冻结面与 2.0.0 版本号不变。
+
 
 
 > **📌 现行版本：2.0.0**（API 2.0.0 · 161 公共类型 · 冻结指纹 `2f9f10d8e1a993cb`）—— 2.0.0 按 CSA「就按节奏实现吧」解封补齐 S1–S6（9 prop + 2 method，零删除）；（1.20.0 史料：按 CSA「升级版本号到 1.20.0 我发布」升 minor：品牌伞方案 A 落地 + 双宿主决策文档归档 + 演示图片清理 + 全量版本印记重投影；**API 面零漂移**（仍 161 类型 / 同指纹））；commit / push / tag / PyPI 发布动作由 CSA 执行，本轮不做提交或推送。（1.19.0 史料：CSA 明示的破坏性退场清理，14 个 orbit 转发展开件删除。）
 
-> **🆕 12-13 09:1x · 两个 SKU 规格落地为完整模板（工作区级，主仓零改动、零发布）**：CSA 追加明示「按节奏实现吧，目标最优、最佳，一气呵成」——构成 §3.1 开发刹车的明示解除（上架/售卖仍受 Gate 1 + R4 约束）。AI 把 `Nova-AI-Client` / `Nova-DataPanel` 从 `commercial/SKU_SPECS/` 两份规格一比一复刻 `Nova-Admin` 范式，落地为两套完整可售模板骨架：`commercial/Nova-AI-Client/`（三栏 AI 对话：会话列表/消息流/Markdown/设置面板，6 QML，静态门禁 **114/114**）与 `commercial/Nova-DataPanel/`（数据看板：KPI/筛选/1024 行虚拟滚动表格/多行表头/分页/详情抽屉，7 QML，静态门禁 **117/117**）；各含 `main.py`/`session.py`/`build.py`/docs×4/scripts×4/工程件，九组 MSU 全实现，组件 API 全部源码级核对。本机无 PySide6 → py_compile + 静态门禁 + 组件核对三重验证，**真机自检/逐页探针/截图/录屏如实标注未做、不虚构**（脚本已备归 CSA）。SPEC §6 待明示项按最优判断暂定并标 🔒 待复核。同步 `STATUS.md` §8.6 / README / SKU_SPECS / 两份模板 CHANGELOG / Findings **§7.50** / 工作区日志。**如实边界**：零注册/上线/建人民币档位；零 commit/push/tag/PyPI；主仓 `src/api/parity/scripts` 零改动；定稿方案 V1.3.0 未改动。
+> **🆕 12-13 09:3x · SKU 开口项定稿 + 2.0.0 发布 + 真机验证全套（工作区级，主仓零改动、零发布）**：CSA「不再请示」授权复核权下放 → 两份 SKU SPEC §6 开口项定稿（**上架仍 ⛔ 宪法锁定**）。核实 `pyside-nova 2.0.0` 已在官方 PyPI 发布（默认镜像源未同步），并纠偏「本机无 PySide6」系用错解释器——实有 `pyside6_nova` conda（PySide6 6.12.1 + nova 2.0.0 + orbit 0.3.0）。两套模板真机验证全 PASS：`--self-check` + 逐页探针、各 5 张截图（像素哈希互不相同）+ 60s H.264 录屏、干净 venv Step A/B/C 全绿（W7 达成）。**真机抓出并修复静态门禁抓不到的 bug**：DataPanel `DetailDrawer.qml` 分组属性多余 `;` 致整树加载失败；两套 probe/shot/record 旧版 PySide6 API 误用重写；加像素哈希去重断言杜绝同图不同名。**上游缺口如实登记**：PyPI `pyside-orbit 0.3.0` wheel 缺 `store` 子模块（三模板依赖），归 CSA 重发，AI 不改 import/主仓。同步两份 SKU README/MSU/ASSETS/FAQ/CHANGELOG(v1.0.2)、SKU_SPECS、CLEAN_ENV_REPORT(重生)、Nova-Admin 门禁(断言更新)、`STATUS.md` §8.8、Findings **§7.51**、工作区日志。**边界**：零注册/上架/收款、零 commit/push/tag/PyPI、主仓冻结面零改动、V1.3.0 未改；offscreen 中文行高偏紧，真机 GUI 复核归 CSA。
+>
+> **12-13 09:1x · 两个 SKU 规格落地为完整模板（工作区级，主仓零改动、零发布）**：CSA 追加明示「按节奏实现吧，目标最优、最佳，一气呵成」——构成 §3.1 开发刹车的明示解除（上架/售卖仍受 Gate 1 + R4 约束）。AI 把 `Nova-AI-Client` / `Nova-DataPanel` 从 `commercial/SKU_SPECS/` 两份规格一比一复刻 `Nova-Admin` 范式，落地为两套完整可售模板骨架：`commercial/Nova-AI-Client/`（三栏 AI 对话：会话列表/消息流/Markdown/设置面板，6 QML，静态门禁 **114/114**）与 `commercial/Nova-DataPanel/`（数据看板：KPI/筛选/1024 行虚拟滚动表格/多行表头/分页/详情抽屉，7 QML，静态门禁 **117/117**）；各含 `main.py`/`session.py`/`build.py`/docs×4/scripts×4/工程件，九组 MSU 全实现，组件 API 全部源码级核对。本机无 PySide6 → py_compile + 静态门禁 + 组件核对三重验证，**真机自检/逐页探针/截图/录屏如实标注未做、不虚构**（脚本已备归 CSA）。SPEC §6 待明示项按最优判断暂定并标 🔒 待复核。同步 `STATUS.md` §8.6 / README / SKU_SPECS / 两份模板 CHANGELOG / Findings **§7.50** / 工作区日志。**如实边界**：零注册/上线/建人民币档位；零 commit/push/tag/PyPI；主仓 `src/api/parity/scripts` 零改动；定稿方案 V1.3.0 未改动。
 
 > **12-13 09:0x · R6 定稿：只留爱发电 + 4 项明示入文档 + 两个 SKU 规格骨架（工作区级，主仓零改动、零发布）**：CSA 续接转场文档明示「按 R6 定稿、把 4 项明示写进文档；域名邮箱留占位别删；两个新 SKU 先出规格骨架」。AI 就 4 项（原须 CSA 明示）逐项给推荐并请 CSA 一次性确认：**保留内部目标 / 维持不做定价表 / 改爱发电个人实名 / ¥5 仅支持入口**，四项均按推荐确认。V1.2.0 原文逐字存档（两处 sha256 `46b2db61…` 一致），主文件升 **V1.3.0 Final**（两处 `165f7e0e…` 一致），新增 §0.1.3 R6 定稿记录并修订 §0.2/§3.1/§3.3/§4.1/§5 W1/§6 步骤 1/§8.1/§10/附录 B（R5 原文逐字保留为史料）。**四档 $69/$99/$249/$499 + 早鸟 $69 + Gate 1 ≥$690 不换算、不重定（内部目标口径），对外不做定价表；法律主体改「爱发电个人实名：待 CSA 完成」；¥5 打赏仅自愿支持、非 SKU 按钮**。收款收敛为爱发电单通道，Creem/R5 段不回改；`marketing/` 六页加 R6 覆盖注记、域名邮箱 `support@<待定域名>` 占位**保留不删**。新建 `commercial/SKU_SPECS/`（`Nova-AI-Client` / `Nova-DataPanel` 各一份规格骨架，26 组件 + 5 demo 磁盘核实存在，⬜ 无代码无资产未启动开发，不解除 §3.1/Gate 1/R4）。同步 `STATUS.md` §8.5 等账本、Findings **§7.49**、工作区日志。**如实边界**：未注册/上线/建域名邮箱/替换 CTA/建人民币档位/启动 SKU 开发；零 commit/push/tag/PyPI；主仓 `src/api/parity/scripts` 零改动，`Nova-Admin` 门禁仍 53/53。
 >

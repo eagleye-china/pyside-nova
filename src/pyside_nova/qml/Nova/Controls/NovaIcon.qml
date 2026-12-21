@@ -62,7 +62,12 @@ Item {
 
     // ── 地址解析：本地图标包优先 → provider CDN ────────────────
     property bool _useCloud: false
-    onIconChanged: _useCloud = false
+    // 12-15 真机实证：Qt for Android 轮子不带 imageformats/libqsvg.so，`Image` 加载
+    // `.svg` 直接 Image.Error（"不支持的图像格式"），整片图标空白。宿主可预渲染同名
+    // `.png`；此处在首次 SVG 失败后自动切到 PNG 位图。私有成员，不进冻结面。
+    property bool _pngFallback: false
+    onIconChanged: { _useCloud = false; _pngFallback = false }
+    onSourceChanged: _pngFallback = false
 
     function _stripSlash(s) {
         while (s.length > 0 && s.charAt(s.length - 1) === "/")
@@ -96,8 +101,13 @@ Item {
     readonly property string _url: {
         if (source.toString() !== "")
             return source.toString()
-        if (kind === "image")
+        if (kind === "image") {
+            // SVG 插件缺失 → 同名 PNG 位图回退（宿主由 build_qrc.py 预渲染）。
+            // 内联取值，避免块内 var 声明确被 qmllint 判为 block-scope-var-declaration。
+            if (_pngFallback && parsed.src.toString().slice(-4).toLowerCase() === ".svg")
+                return parsed.src.toString().slice(0, -4) + ".png"
             return parsed.src
+        }
         if (kind !== "svg")
             return ""
         if (!_useCloud && _local !== "")
@@ -116,9 +126,19 @@ Item {
         asynchronous: true
         cache: true
         onStatusChanged: {
-            if (status === Image.Error && root.source.toString() === ""
-                    && root.kind === "svg" && !root._useCloud && root.cloudFallback)
-                root._useCloud = true   // 本地图标缺失 → 回落 provider CDN
+            if (status !== Image.Error)
+                return
+            // ① 图片直出通道的 SVG 加载失败（多为 Qt for Android 无 libqsvg.so）→ 同名 PNG
+            var u = root._url.toString()
+            if (root.kind === "image" && !root._pngFallback
+                    && u.length >= 4 && u.slice(-4).toLowerCase() === ".svg") {
+                root._pngFallback = true
+                return
+            }
+            // ② 本地图标包缺失 → 回落 provider CDN（既有语义，不变）
+            if (root.source.toString() === "" && root.kind === "svg"
+                    && !root._useCloud && root.cloudFallback)
+                root._useCloud = true
         }
     }
 
