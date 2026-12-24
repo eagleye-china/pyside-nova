@@ -6,7 +6,8 @@
 - 上游实现：quasar@2.36.0 ``ui/src/utils/format/format.js``（tag 与 dev 双份逐字一致）
 - 上游期望表：``ui/src/utils/format/format.test.js``
 - 变更登记：``upstream/changes/2.35.5-2.36.0.json``（GitHub Releases + npm 双源核实）
-- 基线事实源：``upstream/quasar-pin.json``（pinned 2.35.5 / observed 2.36.0 · CSA D4）
+- 基线事实源：``upstream/quasar-pin.json``（pinned 2.35.5 / observed 2.37.0 · CSA D4 + 12-24 方案 A）
+- 2.37.0 独立窗口登记：``upstream/changes/2.36.0-2.37.0.json`` + ``upstream/reports/2.36.0-2.37.0.md``
 
 本文件三条主用例即 P0 DoD 的「三条边界用例」；其余为官方期望表抽样、回归保护
 （``test_smoke.py:2151-2152`` 的 1536 / 1023）、TypeError 契约与分类器端到端验证。
@@ -14,6 +15,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import re
 from pathlib import Path
@@ -190,13 +192,13 @@ def test_classifier_covers_all_seven_categories():
 
 
 def test_offline_gate_is_green_and_pin_unchanged():
-    """离线门 PASS；CSA D4：pinned 仍 2.35.5、observed 登记 2.36.0；6 处口径零漂移。"""
+    """离线门 PASS；CSA D4 + 12-24 方案 A：pinned 仍 2.35.5、observed 登记 2.37.0；6 处口径零漂移。"""
     mod = _drift_module()
     pin = mod.load_pin()
     report = mod.evaluate(pin, mod.load_changes(pin))
     assert report["status"] == "PASS", report
     assert report["pinned_version"] == "2.35.5"
-    assert report["observed_version"] == "2.36.0"
+    assert report["observed_version"] == "2.37.0"
     assert report["total_changes"] == 5
     assert report["by_category"] == {"C1": 3, "C3": 1, "C4": 1}
     assert report["blocking_open"] == []
@@ -236,3 +238,23 @@ def test_c1_test_ids_are_real_test_functions():
     }
     assert bound, "阻断类必须绑定机检用例"
     assert bound <= defined, f"悬空 test_id：{sorted(bound - defined)}"
+
+
+def test_observed_2_37_0_window_registered_honestly():
+    """12-24 方案 A：observed 2.37.0 独立窗口登记，分类一致、C1 如实挂账不伪装销号。"""
+    mod = _drift_module()
+    pin = mod.load_pin()
+    assert pin["pinned_version"] == "2.35.5"
+    assert pin["observed_version"] == "2.37.0"
+    assert pin["changes_file"] == "changes/2.35.5-2.36.0.json"
+    rel = pin["observed_changes_file"]
+    assert rel == "changes/2.36.0-2.37.0.json"
+    data = json.loads((ROOT / "upstream" / rel).read_text(encoding="utf-8"))
+    assert (data["from"], data["to"]) == ("2.36.0", "2.37.0")
+    assert len(data["changes"]) == 22
+    for c in data["changes"]:
+        assert mod.classify(c) == c["category"], c["id"]
+    c1 = [c for c in data["changes"] if mod.classify(c) == "C1"]
+    assert len(c1) == 6
+    assert all(c["status"] == "registered" and not c["test_ids"] for c in c1)
+    assert (ROOT / "upstream" / pin["observed_report"]).exists()
