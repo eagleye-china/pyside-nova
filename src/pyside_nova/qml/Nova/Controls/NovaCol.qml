@@ -20,11 +20,11 @@ Item {
     property int gutter: 0
 
     // CARF 基础组件 Robustness：gutter 极端非法入参钳制，body margins 恒非负且不超父半尺寸。
-    readonly property int _gutter: Math.max(0, Math.min(root.gutter,
-                                                       Math.floor(root.width / 2),
-                                                       Math.floor(root.height / 2)))
+    // 仅按宽度钳制（不依赖 root.height / body.childrenRect，避免与 NovaRow 高度链形成绑定环）。
+    readonly property int _gutter: Math.max(0, Math.min(root.gutter, Math.floor(root.width / 2)))
 
     implicitWidth: 100
+    implicitHeight: body.childrenRect.height + 2 * _gutter
 
     width: parent && parent instanceof NovaRow ? parent.width * cols / 12 : implicitWidth
 

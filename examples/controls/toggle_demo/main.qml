@@ -234,13 +234,16 @@ Item {
         border.width: 1
         border.color: (page.pal ? page.pal.outline : NovaTheme.outline)
         Flickable {
+            id: barFlick
             anchors.fill: parent
             anchors.margins: 6
-            contentWidth: barRow.width
+            contentWidth: Math.max(barFlick.width, barRow.implicitWidth)
+            contentHeight: barRow.implicitHeight
             clip: true
-            Row {
+            NovaRow {
                 id: barRow
-                spacing: 6
+                width: barFlick.width
+                spacing: NovaTheme.spacingS
                 Repeater {
                     model: 14
                     delegate: NovaBtn {
@@ -285,9 +288,11 @@ Item {
                             title: "01 · Basic · 基础"
                             note: "Use the `color` prop to control the toggle's color. —— NovaToggle 用 `tint` 对标 `color`，下列 6 色全部取自 NovaTheme 令牌。"
                             status: "示例值：b1=" + st.fmt(st.vals.b1) + " · b2=" + st.fmt(st.vals.b2) + " · b3=" + st.fmt(st.vals.b3)
-                            Flow {
+                            NovaRow {
+                                id: basicGrid
                                 width: parent.width
-                                spacing: NovaTheme.spacingM
+                                height: basicGrid.implicitHeight
+                                spacing: 0
                                 Repeater {
                                     model: [
                                         { k: "b1", label: "primary", c: appPal.primary },
@@ -297,13 +302,18 @@ Item {
                                         { k: "b5", label: "warning", c: appPal.warning },
                                         { k: "b6", label: "accent", c: appPal.accent }
                                     ]
-                                    delegate: NovaToggle {
-                                        id: basicToggle
+                                    delegate: NovaCol {
+                                        id: basicCol
                                         required property var modelData
-                                        label: basicToggle.modelData.label
-                                        tint: basicToggle.modelData.c
-                                        modelValue: st.vals[basicToggle.modelData.k]
-                                        onValueChanged: function(v) { st.setVal(basicToggle.modelData.k, v) }
+                                        cols: 2
+                                        gutter: NovaTheme.spacingS
+                                        NovaToggle {
+                                            width: parent.width
+                                            label: basicCol.modelData.label
+                                            tint: basicCol.modelData.c
+                                            modelValue: st.vals[basicCol.modelData.k]
+                                            onValueChanged: function(v) { st.setVal(basicCol.modelData.k, v) }
+                                        }
                                     }
                                 }
                             }
@@ -326,9 +336,11 @@ Item {
                                     font.pixelSize: NovaTheme.fontS
                                     color: appPal.textMuted
                                 }
-                                Flow {
+                                NovaRow {
+                                    id: rightGrid
                                     width: parent.width
-                                    spacing: NovaTheme.spacingM
+                                    height: rightGrid.implicitHeight
+                                    spacing: 0
                                     Repeater {
                                         model: [
                                             { k: "l1", c: appPal.primary },
@@ -336,13 +348,18 @@ Item {
                                             { k: "l3", c: appPal.positive },
                                             { k: "l4", c: appPal.accent }
                                         ]
-                                        delegate: NovaToggle {
-                                            id: rightToggle
+                                        delegate: NovaCol {
+                                            id: rightCol
                                             required property var modelData
-                                            label: "On Right"
-                                            tint: rightToggle.modelData.c
-                                            modelValue: st.vals[rightToggle.modelData.k]
-                                            onValueChanged: function(v) { st.setVal(rightToggle.modelData.k, v) }
+                                            cols: 3
+                                            gutter: NovaTheme.spacingS
+                                            NovaToggle {
+                                                width: parent.width
+                                                label: "On Right"
+                                                tint: rightCol.modelData.c
+                                                modelValue: st.vals[rightCol.modelData.k]
+                                                onValueChanged: function(v) { st.setVal(rightCol.modelData.k, v) }
+                                            }
                                         }
                                     }
                                 }
@@ -352,9 +369,11 @@ Item {
                                     font.pixelSize: NovaTheme.fontS
                                     color: appPal.textMuted
                                 }
-                                Flow {
+                                NovaRow {
+                                    id: leftGrid
                                     width: parent.width
-                                    spacing: NovaTheme.spacingM
+                                    height: leftGrid.implicitHeight
+                                    spacing: 0
                                     Repeater {
                                         model: [
                                             { k: "l5", c: appPal.primary },
@@ -362,14 +381,19 @@ Item {
                                             { k: "l7", c: appPal.positive },
                                             { k: "l8", c: appPal.accent }
                                         ]
-                                        delegate: NovaToggle {
-                                            id: leftToggle
+                                        delegate: NovaCol {
+                                            id: leftCol
                                             required property var modelData
-                                            label: "On Left"
-                                            leftLabel: true
-                                            tint: leftToggle.modelData.c
-                                            modelValue: st.vals[leftToggle.modelData.k]
-                                            onValueChanged: function(v) { st.setVal(leftToggle.modelData.k, v) }
+                                            cols: 3
+                                            gutter: NovaTheme.spacingS
+                                            NovaToggle {
+                                                width: parent.width
+                                                label: "On Left"
+                                                leftLabel: true
+                                                tint: leftCol.modelData.c
+                                                modelValue: st.vals[leftCol.modelData.k]
+                                                onValueChanged: function(v) { st.setVal(leftCol.modelData.k, v) }
+                                            }
                                         }
                                     }
                                 }
@@ -684,38 +708,60 @@ Item {
                             Column {
                                 width: parent.width
                                 spacing: 8
-                                Flow {
+                                NovaRow {
+                                    id: arrGrid
                                     width: parent.width
-                                    spacing: NovaTheme.spacingL
-                                    NovaToggle {
-                                        id: arrBlue
-                                        label: "Blue"
-                                        val: "blue"
-                                        tint: appPal.info
-                                        modelValue: st.arr
-                                        onValueChanged: function(v) { st.arr = v }
+                                    height: arrGrid.implicitHeight
+                                    spacing: 0
+                                    NovaCol {
+                                        cols: 3
+                                        gutter: NovaTheme.spacingM
+                                        NovaToggle {
+                                            id: arrBlue
+                                            width: parent.width
+                                            label: "Blue"
+                                            val: "blue"
+                                            tint: appPal.info
+                                            modelValue: st.arr
+                                            onValueChanged: function(v) { st.arr = v }
+                                        }
                                     }
-                                    NovaToggle {
-                                        id: arrYellow
-                                        label: "Yellow"
-                                        val: "yellow"
-                                        tint: appPal.warning
-                                        modelValue: st.arr
-                                        onValueChanged: function(v) { st.arr = v }
+                                    NovaCol {
+                                        cols: 3
+                                        gutter: NovaTheme.spacingM
+                                        NovaToggle {
+                                            id: arrYellow
+                                            width: parent.width
+                                            label: "Yellow"
+                                            val: "yellow"
+                                            tint: appPal.warning
+                                            modelValue: st.arr
+                                            onValueChanged: function(v) { st.arr = v }
+                                        }
                                     }
-                                    NovaToggle {
-                                        label: "Green"
-                                        val: "green"
-                                        tint: appPal.positive
-                                        modelValue: st.arr
-                                        onValueChanged: function(v) { st.arr = v }
+                                    NovaCol {
+                                        cols: 3
+                                        gutter: NovaTheme.spacingM
+                                        NovaToggle {
+                                            width: parent.width
+                                            label: "Green"
+                                            val: "green"
+                                            tint: appPal.positive
+                                            modelValue: st.arr
+                                            onValueChanged: function(v) { st.arr = v }
+                                        }
                                     }
-                                    NovaToggle {
-                                        label: "Red"
-                                        val: "red"
-                                        tint: appPal.negative
-                                        modelValue: st.arr
-                                        onValueChanged: function(v) { st.arr = v }
+                                    NovaCol {
+                                        cols: 3
+                                        gutter: NovaTheme.spacingM
+                                        NovaToggle {
+                                            width: parent.width
+                                            label: "Red"
+                                            val: "red"
+                                            tint: appPal.negative
+                                            modelValue: st.arr
+                                            onValueChanged: function(v) { st.arr = v }
+                                        }
                                     }
                                 }
                                 Text {

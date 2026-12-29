@@ -23,45 +23,52 @@ Item {
     Component.onCompleted: relayout()
 
     function relayout() {
-        var items = []
-        for (var i = 0; i < children.length; i++)
-            items.push(children[i])
+        const items = []
+        for (let i = 0; i < children.length; i++) {
+            const child = children[i]
+            if (child instanceof Repeater)
+                continue
+            items.push(child)
+        }
         if (items.length === 0) {
+            implicitWidth = 0
             implicitHeight = 0
             return
         }
 
         // 分行
-        var lines = [ [] ]
-        var lineWidths = [ 0 ]
-        var lineHeights = [ 0 ]
-        var x = 0
-        for (var j = 0; j < items.length; j++) {
-            var it = items[j]
-            var w = it.width
+        const lines = [ [] ]
+        const lineWidths = [ 0 ]
+        const lineHeights = [ 0 ]
+        let x = 0
+        for (let j = 0; j < items.length; j++) {
+            const it = items[j]
+            const w = it.width
             if (root.wrap && x > 0 && x + w > root.width) {
                 lines.push([])
                 lineWidths.push(0)
                 lineHeights.push(0)
                 x = 0
             }
-            var cur = lines.length - 1
+            const cur = lines.length - 1
             lines[cur].push(it)
             lineWidths[cur] += w
-            lineHeights[cur] = Math.max(lineHeights[cur], it.height)
+            lineHeights[cur] = Math.max(lineHeights[cur], it.height > 0 ? it.height : it.implicitHeight)
             x += w + root.spacing
         }
 
         // 逐行排布
-        var y = 0
-        for (var l = 0; l < lines.length; l++) {
-            var line = lines[l]
-            var n = line.length
+        let y = 0
+        let maxLineWidth = 0
+        for (let l = 0; l < lines.length; l++) {
+            const line = lines[l]
+            const n = line.length
             if (n === 0)
                 continue
-            var sumW = lineWidths[l]
-            var startX = 0
-            var gap = root.spacing
+            const sumW = lineWidths[l]
+            maxLineWidth = Math.max(maxLineWidth, sumW + root.spacing * (n - 1))
+            let startX = 0
+            let gap = root.spacing
             if (justify === "center")
                 startX = (root.width - sumW - gap * (n - 1)) / 2
             else if (justify === "end")
@@ -69,15 +76,16 @@ Item {
             else if (justify === "between" && n > 1)
                 gap = (root.width - sumW) / (n - 1)
 
-            var cx = startX
-            for (var k = 0; k < n; k++) {
-                var c = line[k]
-                var off = (c instanceof NovaCol) ? root.width * c.offset / 12 : 0
+            let cx = startX
+            for (let k = 0; k < n; k++) {
+                const c = line[k]
+                const ch = c.height > 0 ? c.height : c.implicitHeight
+                const off = (c instanceof NovaCol) ? root.width * c.offset / 12 : 0
                 c.x = Math.round(cx + off)
                 if (align === "center")
-                    c.y = Math.round(y + (lineHeights[l] - c.height) / 2)
+                    c.y = Math.round(y + (lineHeights[l] - ch) / 2)
                 else if (align === "bottom")
-                    c.y = Math.round(y + lineHeights[l] - c.height)
+                    c.y = Math.round(y + lineHeights[l] - ch)
                 else
                     c.y = y
                 cx += off + c.width + gap
@@ -85,5 +93,6 @@ Item {
             y += lineHeights[l] + (l < lines.length - 1 ? root.spacing : 0)
         }
         implicitHeight = Math.max(y, 0)
+        implicitWidth = Math.max(maxLineWidth, 0)
     }
 }
