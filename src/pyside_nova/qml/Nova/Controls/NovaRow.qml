@@ -18,9 +18,37 @@ Item {
     property string align: "top"       // top | center | bottom
     property bool wrap: false
 
+    // 12-30 Dogfooding 反向打磨（私有实现，公开签名零变化）：
+    // ① 响应式属性 spacing/justify/align/wrap 运行时变更须触发重排；
+    // ② 子项几何/可见性异步确定（如 NovaCardSection 内容撑开 NovaCol 高度）时须回流重排，
+    //    否则行高滞留在 Component.onCompleted 时的 0 值，后续内容被同容器覆盖。
+    property var _boundChildren: []
+
+    function _bindChildren() {
+        const live = []
+        for (let i = 0; i < children.length; i++) {
+            const c = children[i]
+            if (c instanceof Repeater)
+                continue
+            live.push(c)
+            if (_boundChildren.indexOf(c) === -1) {
+                c.widthChanged.connect(relayout)
+                c.heightChanged.connect(relayout)
+                c.implicitWidthChanged.connect(relayout)
+                c.implicitHeightChanged.connect(relayout)
+                c.visibleChanged.connect(relayout)
+            }
+        }
+        _boundChildren = live
+    }
+
     onWidthChanged: relayout()
-    onChildrenChanged: relayout()
-    Component.onCompleted: relayout()
+    onChildrenChanged: { _bindChildren(); relayout() }
+    onSpacingChanged: relayout()
+    onJustifyChanged: relayout()
+    onAlignChanged: relayout()
+    onWrapChanged: relayout()
+    Component.onCompleted: { _bindChildren(); relayout() }
 
     function relayout() {
         const items = []

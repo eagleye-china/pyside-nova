@@ -6,6 +6,13 @@
 
 以下快照即全部必要上下文（按「最后更新」时间由上至下，现行段在最上、下方均为史料），读完按第二步汇报；**未汇报前不得动手写代码**。
 
+> **🆕 12-30 09:3x · nova-safety × pyside-nova Dogfooding 检查与反向打磨（活动项目 pyside-nova · **最后更新：2026-12-30 09:3x**；下方 12-28 20:3x 及更早为史料、逐字不回改）**
+> **① 口径与基线**：CSA「nova-safety做pyside-nova组件库之Dogfoodling检查、优化」。基线实测 `nova-safety` 为 12-29 骨架（69 行 QML / 87 行 Python）：未声明 `pyside-nova` 依赖、未 `init_nova`、QML 零 Nova 组件，裸 `QtQuick.Layouts` 3 处、裸 `Rectangle`/`Text` 3 处，新建 `scripts/check_dogfooding.py` 量化基线 **1/9 PASS**。
+> **② 消费侧 Dogfooding 落地**：`nova-safety/pyproject.toml` 声明 `pyside-nova>=2.0.0`；`main.py` 调 `init_nova(engine)` 并增 `--width/--height/--theme/--shot` 取证参数；`qml/main.qml` 业务 UI 100% 改为 11 类 Nova 组件（`NovaTheme`/`NovaHeader`/`NovaRow`×`NovaCol`/`NovaCard`/`NovaCardSection`/`NovaText`/`NovaChip`/`NovaBtn`/`NovaSeparator`/`NovaBadge`），裸布局与裸图形清零，断点 `<720 / >=720 / >=1200` 与 `utils/platform.py` 单一事实源一致，1/2/3 栏 + 明暗主题切换；Dogfooding 门禁 **9/9 PASS**（NovaTheme 令牌 29 处）。
+> **③ 反向打磨（探针抓到 4 处真缺陷，仅修私有实现，公开签名逐字不变）**：① `NovaCardSection._pad` 原钳制含 `root.height`，内容隐式高度驱动时 `height=0 → _pad=0 → implicitHeight=0` 自锁，整块内容区塌陷（探针 `card.height=0 / sec.implicitHeight=0 / row.implicitHeight=26`）；改为仅按宽度钳制（与 `NovaCol._gutter` 同构），修复后 `card.height=48 / sec._pad=24`；② `NovaRow` 响应式属性 `spacing/justify/align/wrap` 运行时变更不触发重排，补四条 `on*Changed: relayout()`；③ `NovaRow` 不监听子项几何与可见性变化，内容异步撑高时行高滞留 `Component.onCompleted` 的 0，补私有 `_boundChildren` + `_bindChildren()` 连接 `width/height/implicitWidth/implicitHeight/visibleChanged`；④ 同机制解决响应式 `NovaCol.cols` 变化时列宽已变而 `x` 滞留旧值（1400px 三栏原 `x=0/676/1127` 溢出 → 修复后 `0/451/901` 精确铺满）。消费侧概览行 `wrap:true` + compact 12 栅格纵向堆叠，390/1024/1400 三宽度明暗取证目检零重叠零裁切。
+> **④ 门禁（全部实测）**：`check_dogfooding.py --lib` **11/11 PASS**；改动三文件 `qmllint -I` **0 error / 0 warning**；`check_api_freeze --quiet` **161 类型零漂移 / 指纹 `4e1ffe57aa1352d7`**、`check_a11y` **161/161**、`verify_usage_gallery --static` PASS；`check_qmllint.py` **1079 warning / 0 error**（与基线逐类持平，零新增）；全量 `verify_usage_gallery.py` **161/161 PASS、真机失败 0、Qt 资源噪声 0、155/161 demo、1084/1092 节取证**。如实挂账：`check_qmllint` 6 类超预算为存量；本机未装 pytest，`tests/test_smoke.py` 未跑（全量画廊已真实实例化 161 页覆盖两处改动组件）。
+> **⑤ 账本与边界**：`nova-safety/CHANGELOG.md`（Unreleased）、`README.md`、`README_zh.md` 同步；本段入快照源 → `gen_prompt.py` 重投影 `pyside-nova/PROMPT.md` → 根 `PROMPT.md` §1 与置顶锚点 + 当日 memory `2026-12-30.md`。工作树仅 2 个组件私有文件 + nova-safety 4 个产品文件 + 1 份护栏脚本 + 3 份文档 + 账本；零 mixed-EOL；**零 commit/push/tag/升版/PyPI/站点发布**，发布归 CSA；冻结面 `2.0.0` / 161 类型 / `4e1ffe57aa1352d7` 不变。
+>
 > **🆕 12-28 20:3x · #113 hover 断链销号（CSA「#112、#113 都完成、销号🤝」· 活动项目 pyside-nova · **最后更新：2026-12-28 20:3x**；下方 20:0x 及更早为史料、逐字不回改）**
 >
 > **① 口径与销号**：伙伴明示「#112、#113 都完成、销号🤝」→ 按 §A.1 常见做法，#112 已于 20:0x 销号（「CSA 明示销号 · 已交付完成」），本段落实 **#113 已销号、编号不复用**，移入根 `PROMPT.md` §A.2 归档区并标注「**CSA 明示销号 · 已交付完成**」（非 CSA 结案特例，与 #111「议题结案、非交付完成」区分）。依据：12-10 17:4x 根治 `NovaCheckbox`/`NovaRadio` 基类 `_hovered: ma.containsMouse` 输入→视觉断链、19:4x 定稿 Neon 三层同心柔光、20:5x 全库 id 级断链清零（`NovaChip`/`NovaSlider`/orbit `NovaSegmented`），12-28 20:2x 复核现行零断链 + 真机 6/6 PASS。
@@ -3387,8 +3394,8 @@ pyside-nova：面向 PySide6 的企业级 QML 组件库，QML 元素 Quasar 生�
 
 ## 快照指纹
 
-- 快照版本：unknown（2026-12-28）
-- 内容指纹：`689b1c9a4ae4`
-- git HEAD：d408ba5
-- 生成时间：2026-12-28 20:27（星期一）
+- 快照版本：unknown（2026-12-30）
+- 内容指纹：`2e24ae15c824`
+- git HEAD：fb405ae
+- 生成时间：2026-12-30 09:31（星期三）
 - 生成器：`scripts/gen_prompt.py`（PROMPT.md 勿手改，改快照后重新生成）

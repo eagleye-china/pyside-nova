@@ -13,9 +13,11 @@ Item {
     property int padding: NovaTheme.spacingL
 
     // CARF 基础组件 Robustness：padding 极端非法入参钳制，避免 column 负宽 / 负 implicitHeight。
-    readonly property int _pad: Math.max(0, Math.min(root.padding,
-                                                     Math.floor(root.width / 2),
-                                                     Math.floor(root.height / 2)))
+    // 12-30 Dogfooding 反向打磨：仅按宽度钳制（与 NovaCol._gutter 同构），不再依赖 root.height。
+    // 原实现把 _pad 绑到 root.height，当 Section 由内容隐式高度驱动时 root.height=0 → _pad=0 →
+    // column.implicitHeight=0 → root.implicitHeight=0 自锁，NovaCard 内容区整块塌陷。
+    // 高度方向改由 column.height 的 max(0, root.height - _pad*2) 兜底，公开成员签名零变化。
+    readonly property int _pad: Math.max(0, Math.min(root.padding, Math.floor(root.width / 2)))
 
     implicitWidth: 360
     implicitHeight: column.implicitHeight + _pad * 2
